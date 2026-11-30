@@ -282,6 +282,18 @@ def category(pair):
     return "thing"
 
 
+def art_color_gap(ch, limit=45):
+    """11/30: 그림체 문제에서 두 그림체의 색이 크게 다르면(🧤 하늘색↔보라) 한눈에 보인다. 평균 색 거리로 거른다."""
+    def mean(style):
+        a = np.asarray(emoji_img(ch, 48, style=style).convert("RGBA"), dtype=float)
+        m = a[..., 3] > 128
+        return a[..., :3][m].mean(axis=0) if m.any() else np.zeros(3)
+    try:
+        return float(np.linalg.norm(mean("noto") - mean("fluent"))) > limit
+    except Exception:
+        return True
+
+
 def is_face(pair):
     return any(0x1F600 <= ord(c) <= 0x1F64F or c in "☹☺" for c in pair or "")
 
@@ -294,7 +306,8 @@ def pick_answer(rng, n, past, siblings=()):
     prev = [pos(*p) for p in past[:4]]
     # 11/22: 같은 영상 앞 단계와 같은 줄·같은 세로줄 금지 (11/21 B5·B5, 11/22 A1·D1·H1 모두 1줄)
     sib = [pos(*p) for p in siblings]
-    cells = [(i // n, i % n) for i in range(n * n)]
+    # 11/30: 왼쪽 맨 위 칸은 눈이 가장 먼저 가는 자리라 정답에서 뺀다 (11/30 낮 60|80이 A1)
+    cells = [(i // n, i % n) for i in range(1, n * n)]
 
     def far(rc, gap, line):
         y, x = pos(*rc, n)
@@ -395,7 +408,7 @@ def build_rounds(rng, used, recent=(), style="noto", sibling=None, color_hist=()
     # 2단계는 이틀에 한 번꼴로 '그림체 다른 하나 찾기': 같은 그림인데 하나만 다른 그림체(평면/3D)로 그린다
     last2 = recent[0]["rounds"][1] if recent and len(recent[0]["rounds"]) > 1 else None
     if (last2 is None or last2["kind"] != "art") and rng.random() < 0.5:
-        art = [c for c in FLUENT if c not in taken and not is_face(c)]
+        art = [c for c in FLUENT if c not in taken and not is_face(c) and not art_color_gap(c)]
         second = {"kind": "art", "pair": pick(rng, art, used), "n": 7, "label": "2단계 · 보통"}
     else:
         medium = [p for p in styled(MEDIUM) if not taken & emoji_chars(p)]
