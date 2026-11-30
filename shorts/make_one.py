@@ -221,6 +221,9 @@ def make_metadata(rng, date, r):
 def english_default(meta, date):
     """6주차 결정(11/23): 일주일에 한 편, 목~일 첫 숫자 문제는 기본 제목·언어를 영어로 (한국어는 번역).
     해외 조회는 숫자 편에서만, 그것도 해외 시험 노출을 받은 편에서만 났다(research/2026-11-19.md)."""
+    # 12/1(7주차 결정 2): 첫 편(11/27)이 70시간 17회로 정체 → 중단. 해외 사용자는 번역 제목을 이미 본다(research/2026-11-28.md)
+    if True:
+        return meta
     day = datetime.strptime(date, "%Y-%m-%d")
     if meta["rounds"][-1]["kind"] != "number" or day.weekday() < 3:
         return meta

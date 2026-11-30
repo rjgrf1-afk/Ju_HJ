@@ -27,7 +27,7 @@ HISTORY = ROOT / "history.json"
 
 W, H, FPS = 1080, 1920, 30
 SR = 44100
-ROUND_SHOW, ROUND_REVEAL, OUTRO = 5.0, 1.5, 1.0  # 11/26: 아웃트로 1.6 → 1.0초
+ROUND_SHOW, ROUND_REVEAL, OUTRO = 5.0, 1.5, 2.0  # 11/26: 1.6 → 1.0초. 12/1(7주차 결정 1): 구독 요청 줄을 읽을 수 있게 2.0초
 HOOK = 0  # 11/14: 첫 화면 3단계 미리보기(실험 1)는 효과가 없어 영상에서 뺐다. 표지(cover.jpg)로만 쓴다
 BONUS_SHOW, BONUS_REVEAL = 2.5, 1.0  # 11/26: 3.0+1.5 → 2.5+1.0초 (보너스 시작에서 10% 이탈, research/2026-11-21.md). 3단계 뒤 3초 보너스 퀴즈 (10/31부터, quiz_pool.py)
 CHANNEL = "눈썰미 연구소"
@@ -642,14 +642,20 @@ def make_bonus_frames(quiz, bg, theme):
         yield shown
 
 
+def draw_subscribe(d, theme, y):
+    """12/1(7주차 결정 1): 화면에 구독 요청이 한 번도 없었다(research/2026-11-18·11-29.md). 끝 화면에 한 번만 둔다."""
+    d.rounded_rectangle((W // 2 - 400, y - 20, W // 2 + 400, y + 250), radius=40, fill=(0, 0, 0, 150))
+    draw_text(d, (W // 2, y + 50), "매일 저녁 8시 새 문제", 72, theme[2], stroke=6)
+    draw_text(d, (W // 2, y + 150), "구독하고 내일도 도전!", 72, (255, 255, 255), stroke=6)
+    draw_text(d, (W // 2, y + 310), f"{CHANNEL} {HANDLE}", 46, (255, 255, 255), stroke=0)
+
+
 def make_outro_frames(bg, theme):
     base = bg.copy()
     d = ImageDraw.Draw(base)
-    draw_text(d, (W // 2, 760), "몇 단계까지", 120, (255, 255, 255))
-    draw_text(d, (W // 2, 910), "찾았어요?", 120, (255, 255, 255))
-    draw_text(d, (W // 2, 1100), "댓글로 알려주세요", 70, theme[2], stroke=6)
-    draw_text(d, (W // 2, 1200), "어디 숨어 있었는지도!", 56, (255, 255, 255), stroke=5)
-    draw_text(d, (W // 2, 1320), f"{CHANNEL} {HANDLE}", 46, (255, 255, 255), stroke=0)
+    draw_text(d, (W // 2, 700), "몇 단계까지 찾았어요?", 92, (255, 255, 255))
+    draw_text(d, (W // 2, 820), "댓글로 알려주세요", 60, (255, 255, 255), stroke=5)
+    draw_subscribe(d, theme, 1010)
     for _ in range(int(OUTRO * FPS)):
         yield base
 

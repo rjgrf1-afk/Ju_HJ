@@ -110,10 +110,9 @@ def puzzle_frames(r, grid, bg, theme):
 def outro_frames(bg, theme):
     base = bg.copy()
     d = ImageDraw.Draw(base)
-    S.draw_text(d, (S.W // 2, 760), "몇 개 찾았어요?", 120, (255, 255, 255))
-    S.draw_text(d, (S.W // 2, 950), "댓글로 알려주세요", 70, theme[2], stroke=6)
-    S.draw_text(d, (S.W // 2, 1060), "마지막 하나 어디였는지도!", 56, (255, 255, 255), stroke=5)
-    S.draw_text(d, (S.W // 2, 1300), f"{S.CHANNEL} {S.HANDLE}", 46, (255, 255, 255), stroke=0)
+    S.draw_text(d, (S.W // 2, 700), "몇 개 찾았어요?", 100, (255, 255, 255))
+    S.draw_text(d, (S.W // 2, 820), "댓글로 알려주세요", 60, (255, 255, 255), stroke=5)
+    S.draw_subscribe(d, theme, 1010)  # 12/1(7주차 결정 1)
     for _ in range(int(S.OUTRO * S.FPS)):
         yield base
 

@@ -272,6 +272,8 @@ def main():
     ap.add_argument("--date", default=kst_today)
     args = ap.parse_args()
 
+    # 12/1(7주차 결정 2): 긴 영상 세 편 모두 조회 10회 미만 → 구독자 300명이 될 때까지 쉰다
+    raise SystemExit("긴 영상은 12/1 주간 결정으로 잠시 쉽니다(HANDOFF.md 판정 일정)")
     # 11/9 주간 결정: 긴 영상 두 편이 조회 1~2회 → 구독자가 늘 때까지 격주로. 최근 13일 안에 올린 긴 영상이 있으면 건너뛴다
     target = datetime.strptime(args.date, "%Y-%m-%d")
     for m in OUT_DIR.glob("*/metadata.json"):
