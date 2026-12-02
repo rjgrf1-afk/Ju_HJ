@@ -22,15 +22,16 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 from emoji_pool import EASY, HARD, ICON_NAMES, ICON_PAIRS, MEDIUM, MIRROR, NAMES
 
 ROOT = Path(__file__).resolve().parent
-OUT_DIR = ROOT / "output"
-HISTORY = ROOT / "history.json"
+import channel as CHN  # 12/2: 채널별 설정(인도네시아어 두 번째 채널)
+OUT_DIR = ROOT / f"output{CHN.SUFFIX}"
+HISTORY = ROOT / f"history{CHN.SUFFIX}.json"
 
 W, H, FPS = 1080, 1920, 30
 SR = 44100
 ROUND_SHOW, ROUND_REVEAL, OUTRO = 5.0, 1.5, 2.0  # 11/26: 1.6 → 1.0초. 12/1(7주차 결정 1): 구독 요청 줄을 읽을 수 있게 2.0초
 HOOK = 0  # 11/14: 첫 화면 3단계 미리보기(실험 1)는 효과가 없어 영상에서 뺐다. 표지(cover.jpg)로만 쓴다
 BONUS_SHOW, BONUS_REVEAL = 2.5, 1.0  # 11/26: 3.0+1.5 → 2.5+1.0초 (보너스 시작에서 10% 이탈, research/2026-11-21.md). 3단계 뒤 3초 보너스 퀴즈 (10/31부터, quiz_pool.py)
-CHANNEL = "눈썰미 연구소"
+CHANNEL = CHN.NAME
 
 # 쇼츠 UI(우측 버튼, 하단 제목)를 피한 그리드 영역
 GRID_SIZE = 860
@@ -56,7 +57,7 @@ THEMES = [  # (배경 위, 배경 아래, 강조색)
     ((10, 60, 40), (30, 130, 90), (255, 255, 255)),
 ]
 
-HANDLE = "@nunsseulmi_lab"
+HANDLE = CHN.HANDLE
 # 흔한 "상위 1%" 대신 3단계 문제를 구체적으로 말해 주는 제목
 # 영상마다 3단계 소재 이름이 들어가서 제목이 겹치지 않는다
 HOOKS = {
@@ -156,8 +157,8 @@ LOCALES = {
     },
     "id": {
         "label": "인도네시아어",
-        "prefix": "Cari yang beda:",
-        "prefixes": {"number": "Cari angka berbeda:"},  # 11/16: 인도네시아 실제 검색어 (research/2026-11-15.md)
+        "prefix": "Cari yang berbeda!",  # 12/2: 현지 상위 채널 공통 문장 (research/2026-12-01.md)
+        "prefixes": {"number": "Cari angka yang berbeda!"},  # 11/16: 인도네시아 실제 검색어 (research/2026-11-15.md)
         "hooks": {"emoji": "hanya 1 dari {n} {e} ini yang berbeda 👀",
                   "mirror": "hanya 1 dari {n} {e} ini yang terbalik ↔️",
                   "color": "hanya 1 dari {n} kotak ini yang warnanya beda 🎨",
@@ -249,6 +250,7 @@ def emoji_img(ch, size, mirror=False, style="noto"):
 
 
 def draw_text(d, xy, text, size, fill, anchor="mm", stroke=8):
+    text = CHN.T(text)  # 채널 언어로 (한국 채널은 그대로)
     # 얇은 폰트를 같은 색 외곽선으로 굵게 만들고, 아래에 그림자를 깐다
     font, bold = ko_font(size), max(1, size // 45)
     if stroke:
@@ -812,11 +814,11 @@ def main():
     if uploaded.get("videoId") and not args.force:
         raise SystemExit(f"{args.date} 영상은 이미 올렸습니다 ({uploaded['videoId']}). 다시 만들려면 --force")
 
-    rng = random.Random(f"nunsseulmi-{args.date}")
+    rng = random.Random(f"nunsseulmi-{CHN.SEED}{args.date}")
     history = json.loads(HISTORY.read_text()) if HISTORY.exists() else {}
     used = {p for d, ps in history.items() if d != args.date for p in ps}
 
-    sib = ROOT / "output_one" / args.date / "metadata.json"
+    sib = ROOT / f"output_one{CHN.SUFFIX}" / args.date / "metadata.json"
     sibling = json.loads(sib.read_text()) if sib.exists() else None
     if sibling and sibling.get("format") == "spin":
         sibling = None  # 착시 편은 겹칠 그림이 없다
@@ -872,7 +874,7 @@ def main():
     wav.unlink()
     preview.save(out / "preview.png")
 
-    meta = make_metadata(rng, args.date, rounds) | {"bonus": quiz} | uploaded
+    meta = CHN.localize_default(make_metadata(rng, args.date, rounds)) | {"bonus": quiz} | uploaded
     (out / "metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2))
     # 손 업로드 기간에 스튜디오에 붙여 넣기 쉬운 형태
     lines = [f"{args.date[5:].replace('-', '/')} 쇼츠 · 언어별 제목과 설명",

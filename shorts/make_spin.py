@@ -26,7 +26,7 @@ from PIL import Image, ImageDraw
 
 import make_short as S
 
-OUT_DIR = S.ROOT / "output_one"
+OUT_DIR = S.ROOT / f"output_one{S.CHN.SUFFIX}"
 W, H, FPS = S.W, S.H, S.FPS
 TOTAL = 16.0
 PHASES = [(0, 6, None), (6, 9, "cw"), (9, 12, "ccw"), (12, 16, None)]
@@ -247,7 +247,7 @@ def main(date=None, force=False):
     if uploaded.get("videoId") and not force:
         raise SystemExit(f"{date} 낮 영상은 이미 올렸습니다 ({uploaded['videoId']}). 다시 만들려면 --force")
 
-    rng = random.Random(f"nunsseulmi-spin-{date}")
+    rng = random.Random(f"nunsseulmi-spin-{S.CHN.SEED}{date}")
     shape = shape_for(date)
     P = arrow(rng) if shape == "arrow" else figure(rng)
     period = rng.uniform(2.2, 2.8)          # 한 바퀴 도는 시간
@@ -307,7 +307,7 @@ def main(date=None, force=False):
     if proc.wait() != 0:
         raise SystemExit("ffmpeg 인코딩 실패")
     wav.unlink()
-    meta = make_metadata(rng, date, {"period": round(period, 2)}, shape) | uploaded
+    meta = S.CHN.localize_default(make_metadata(rng, date, {"period": round(period, 2)}, shape)) | uploaded
     old.write_text(json.dumps(meta, ensure_ascii=False, indent=2))
     print(f"완료: {mp4} ({TOTAL:.0f}초)  제목: {meta['title']}")
 

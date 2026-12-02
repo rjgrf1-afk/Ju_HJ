@@ -23,14 +23,15 @@ KST = timezone(timedelta(hours=9))
 PUBLISH_HOUR = 18  # 긴 영상(금요일)
 # 11/26: 저녁 쇼츠가 18시 자리에서 11/19~11/25 다섯 번 막혀(낮은 정상) 20시로 옮겨 시험 (research/2026-11-25.md)
 EVENING_HOUR = 20
-ONE_HOUR = 12  # 낮 한 문제 쇼츠 (점심시간)
+import channel as CHN  # 12/2: NS_CHANNEL=id 이면 인도네시아어 채널로 올림
+ONE_HOUR = CHN.ONE_HOUR  # 낮 한 문제 쇼츠 (한국 12시, 인도네시아 채널은 KST 21시 = WIB 19시)
 
 
 def access_token():
     r = requests.post("https://oauth2.googleapis.com/token", data={
         "client_id": os.environ["YT_CLIENT_ID"],
         "client_secret": os.environ["YT_CLIENT_SECRET"],
-        "refresh_token": os.environ["YT_REFRESH_TOKEN"],
+        "refresh_token": os.environ[CHN.TOKEN_ENV],
         "grant_type": "refresh_token",
     }, timeout=30)
     r.raise_for_status()
@@ -48,7 +49,7 @@ def main():
     vis.add_argument("--private", action="store_true", help="비공개로만 올림 (예약 공개 없음)")
     args = ap.parse_args()
 
-    out = ROOT / ("output_long" if args.long else "output_one" if args.one else "output") / args.date
+    out = ROOT / (("output_long" if args.long else "output_one" if args.one else "output") + CHN.SUFFIX) / args.date
     video_file, cover = ("long.mp4", "thumbnail.jpg") if args.long else ("short.mp4", "cover.jpg")
     link = "https://youtu.be/" if args.long else "https://youtube.com/shorts/"
     meta = json.loads((out / "metadata.json").read_text())

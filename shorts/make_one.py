@@ -23,7 +23,7 @@ import make_short as S
 import make_spin
 from emoji_pool import HARD, ICON_NAMES, ICON_PAIRS, MIRROR, NAMES, NUMBER_PAIRS
 
-OUT_DIR = S.ROOT / "output_one"
+OUT_DIR = S.ROOT / f"output_one{S.CHN.SUFFIX}"
 SHOW, REVEAL = 8.0, 3.0
 # 숫자는 말이 필요 없어 해외에서도 통하므로 다른 유형보다 두 배 자주 낸다 (이틀 연속은 안 됨)
 # 11/9 주간 결정: 숫자 문제가 넘기지 않고 본 비율 1위(11/6 연구) → 가중치 2 → 4. 이틀 연속 같은 유형은 막혀 있어 하루걸러 숫자가 된다
@@ -262,7 +262,7 @@ def main():
         raise SystemExit(f"{args.date} 낮 영상은 이미 올렸습니다 ({uploaded['videoId']}). 다시 만들려면 --force")
 
     key = f"{args.date}-one"
-    rng = random.Random(f"nunsseulmi-one-{args.date}")
+    rng = random.Random(f"nunsseulmi-one-{S.CHN.SEED}{args.date}")
     history = json.loads(S.HISTORY.read_text()) if S.HISTORY.exists() else {}
     used = {p for d, ps in history.items() if d != key for p in ps}
     eve = S.OUT_DIR / args.date / "metadata.json"
@@ -293,7 +293,7 @@ def main():
         raise SystemExit("ffmpeg 인코딩 실패")
     wav.unlink()
 
-    meta = english_default(make_metadata(rng, args.date, r), args.date) | uploaded
+    meta = S.CHN.localize_default(english_default(make_metadata(rng, args.date, r), args.date)) | uploaded
     old.write_text(json.dumps(meta, ensure_ascii=False, indent=2))
     history[key] = [r["pair"]] if r["pair"] else []
     S.HISTORY.write_text(json.dumps(dict(sorted(history.items())), ensure_ascii=False, indent=1))

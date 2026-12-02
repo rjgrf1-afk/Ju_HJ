@@ -17,7 +17,8 @@ import requests
 
 from upload import KST, ROOT, access_token
 
-KINDS = (("output", "cover.jpg", "저녁"), ("output_one", "cover.jpg", "낮"), ("output_long", "thumbnail.jpg", "긴 영상"))
+import channel as CHN
+KINDS = ((f"output{CHN.SUFFIX}", "cover.jpg", "저녁"), (f"output_one{CHN.SUFFIX}", "cover.jpg", "낮"), (f"output_long{CHN.SUFFIX}", "thumbnail.jpg", "긴 영상"))
 
 
 def main():

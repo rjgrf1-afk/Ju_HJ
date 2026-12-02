@@ -214,7 +214,7 @@ def build(args, rng, rounds, uploaded, history):
     if proc.wait() != 0:
         raise SystemExit("ffmpeg 인코딩 실패")
     wav.unlink()
-    meta = make_metadata(rng, args.date, r, quiz) | uploaded
+    meta = S.CHN.localize_default(make_metadata(rng, args.date, r, quiz)) | uploaded
     (out / "metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2))
     history[args.date] = [r["pair"]] if r["pair"] else []
     S.HISTORY.write_text(json.dumps(dict(sorted(history.items())), ensure_ascii=False, indent=1))
