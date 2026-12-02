@@ -24,7 +24,7 @@ PUBLISH_HOUR = 18  # 긴 영상(금요일)
 # 11/26: 저녁 쇼츠가 18시 자리에서 11/19~11/25 다섯 번 막혀(낮은 정상) 20시로 옮겨 시험 (research/2026-11-25.md)
 EVENING_HOUR = 20
 import channel as CHN  # 12/2: NS_CHANNEL=id 이면 인도네시아어 채널로 올림
-ONE_HOUR = CHN.ONE_HOUR  # 낮 한 문제 쇼츠 (한국 12시, 인도네시아 채널은 KST 21시 = WIB 19시)
+ONE_HOUR = CHN.ONE_HOUR  # 낮 한 문제 쇼츠 (한국 12시, 인도네시아 채널은 KST 18시 = WIB 16시)
 
 
 def access_token():

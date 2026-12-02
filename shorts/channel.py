@@ -14,8 +14,8 @@ SEED = "" if CH == "ko" else f"{CH}-"
 TOKEN_ENV = "YT_REFRESH_TOKEN" + ("" if CH == "ko" else f"_{CH.upper()}")
 NAME = {"ko": "눈썰미 연구소", "id": "Tes Mata Jeli"}[CH]
 HANDLE = {"ko": "@nunsseulmi_lab", "id": ""}[CH]
-# 낮 한 문제 공개 시각(KST). 인도네시아는 저녁 7시(WIB) = 한국 21시
-ONE_HOUR = {"ko": 12, "id": 21}[CH]
+# 낮 한 문제 공개 시각(KST). 인도네시아는 오후 4시(WIB) = 한국 18시 (12/2 연구: Quiz Catch가 매일 16시 WIB)
+ONE_HOUR = {"ko": 12, "id": 18}[CH]
 
 TEXT = {
     "id": {
