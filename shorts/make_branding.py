@@ -6,9 +6,12 @@ from PIL import Image, ImageDraw
 
 from make_short import CHANNEL, ROOT, background_size, draw_text, emoji_img
 
-OUT = ROOT / "branding"
+import channel as CHN
+OUT = ROOT / f"branding{CHN.SUFFIX}"
 PURPLE = ((24, 16, 64), (88, 28, 135))
 YELLOW = (255, 214, 0)
+if CHN.CH != "ko":  # 12/4: 인도네시아 채널은 청록·주황
+    PURPLE, YELLOW = ((0, 70, 80), (0, 150, 140)), (255, 200, 0)
 
 
 def profile():
