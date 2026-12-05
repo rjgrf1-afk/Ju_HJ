@@ -551,11 +551,21 @@ def make_round_frames(r, grid, ans, bg, theme, show=ROUND_SHOW, reveal_t=ROUND_R
     sd.rectangle((GRID_X, GRID_Y, GRID_X + GRID_SIZE, GRID_Y + GRID_SIZE), fill=(0, 0, 0, 140))
     sd.ellipse((cx - rad, cy - rad, cx + rad, cy + rad), fill=(0, 0, 0, 0))
     reveal.alpha_composite(shade)
+    # 12/5: 정답 칸을 툭 튀어나오게 확대(0→0.25초에 1.0→1.9배, 이후 1.6배로 자리잡음).
+    # 작은 칸이 휴대폰에서 잘 안 보이고, 잘되는 퍼즐 쇼츠들이 정답을 크게 보여 준다(채널 주인 '영상의 질을 더 올려봐')
+    cell = base.crop((int(cx - rad * 0.95), int(cy - rad * 0.95), int(cx + rad * 0.95), int(cy + rad * 0.95)))
     for f in range(int(reveal_t * FPS)):
         im = reveal.copy()
         d = ImageDraw.Draw(im)
-        grow = min(1, f / 6)
-        rr = rad * (1.6 - 0.6 * grow)
+        t = f / FPS
+        zoom = 1 + 0.9 * min(1, t / 0.25) if t < 0.25 else 1.6 + 0.3 * max(0, 1 - (t - 0.25) / 0.15)
+        side = max(8, int(cell.width * zoom))
+        rr = side / 2 + 10
+        d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=(255, 255, 255, 255))
+        big = cell.resize((side, side), Image.LANCZOS)
+        mask = Image.new("L", (side, side), 0)
+        ImageDraw.Draw(mask).ellipse((0, 0, side - 1, side - 1), fill=255)
+        im.paste(big, (int(cx - side / 2), int(cy - side / 2)), mask)
         d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline=(255, 40, 40), width=14)
         # 11/26: '정답! C5'로 위치를 말해 주자 댓글이 4분의 1로 줄어(research/2026-11-26.md) 링만 남긴다
         draw_text(d, (W // 2, bar_y + 150), "정답!", 110, (255, 230, 60))
