@@ -109,3 +109,7 @@
    - `python3 shorts/update_meta.py --date 2026-10-29 --refresh` (저녁 색깔 문제 L2YljQHJNig)
 3. 10/29 저녁 쇼츠(L2YljQHJNig)가 18:00에 public이 됐는지 확인한다. 18시 전이면 18시 넘어서 확인한다. 첫 자동 업로드라 잠김 여부를 꼭 확인한다.
 4. 커밋·push한 뒤, 사용자에게 한글로 짧게 보고한다(옮겨 왔다는 것, 권한 확인 결과, 고친 영상).
+
+## 12/7 토큰 메모
+- 채널 주인이 '기본값' 환경에 YT_REFRESH_TOKEN(한국, 다시 발급)과 YT_REFRESH_TOKEN_ID(인도네시아 Tes Mata Jeli)를 넣음. 세션이 다시 시작돼야 값이 들어옴.
+- 새 세션 첫 일: `python3 -c` 로 두 토큰 각각 channels.list mine=true → 한국 토큰이 UC7DlQBmVmLFcLiquvUfvKLw(눈썰미 연구소)인지, ID 토큰이 다른 채널(Tes Mata Jeli)인지 확인. upload.check_channel이 업로드 직전에도 막아 준다.
