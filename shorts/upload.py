@@ -38,6 +38,20 @@ def access_token():
     return r.json()["access_token"]
 
 
+KO_CHANNEL_ID = "UC7DlQBmVmLFcLiquvUfvKLw"  # 눈썰미 연구소
+
+
+def check_channel(headers):
+    """12/7: 토큰이 엉뚱한 채널 것이면 올리기 전에 멈춘다(한국 영상이 인도네시아 채널로, 또는 그 반대로 가지 않게)."""
+    r = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet", "mine": "true"},
+                     headers=headers, timeout=30).json()
+    items = r.get("items") or []
+    cid = items[0]["id"] if items else None
+    name = items[0]["snippet"]["title"] if items else "?"
+    if (CHN.CH == "ko") != (cid == KO_CHANNEL_ID):
+        raise SystemExit(f"토큰의 채널이 맞지 않아 업로드를 멈춥니다: 채널 설정 {CHN.CH}, 토큰 채널 '{name}'")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default=datetime.now(KST).strftime("%Y-%m-%d"))
@@ -90,6 +104,7 @@ def main():
         parts += ",localizations"
     video = (out / video_file).read_bytes()
     headers = {"Authorization": f"Bearer {access_token()}"}
+    check_channel(headers)
 
     init = requests.post(
         "https://www.googleapis.com/upload/youtube/v3/videos",
