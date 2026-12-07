@@ -593,8 +593,11 @@ def make_hook_frames(grid, bg, theme, n):
 def pick_quiz(date):
     """최근 60일 저녁 쇼츠에 나온 문제는 피한다. 날짜 시드라 다시 만들어도 같은 문제."""
     from quiz_pool import QUIZ
-    seen = {tuple(m["bonus"]) for m in recent_meta(date, days=60) if m.get("bonus")}
-    pool = [q for q in QUIZ if tuple(q) not in seen] or QUIZ
+    recent = [tuple(m["bonus"]) for m in recent_meta(date, days=60) if m.get("bonus")]  # 어제가 맨 앞
+    pool = [q for q in QUIZ if tuple(q) not in set(recent)]
+    if not pool:  # 12/7: 36문제를 다 써서 12/4 문제가 사흘 만에 또 나옴 → 가장 오래전에 쓴 문제들 중에서 고른다
+        age = {q: recent.index(q) for q in reversed(recent)}
+        pool = sorted(QUIZ, key=lambda q: -age.get(tuple(q), 999))[:8]
     return list(random.Random(f"quiz-{date}").choice(pool))
 
 
@@ -806,8 +809,13 @@ def make_metadata(rng, date, rounds):
 
 
 def is_find3_day(date):
-    """11/23부터 하루걸러 '3개 다 찾기'. 11/23(월)이 첫날."""
-    d = datetime.strptime(date, "%Y-%m-%d").toordinal()
+    """11/23부터 하루걸러 '3개 다 찾기'. 11/23(월)이 첫날.
+    12/7 판정: 20시 이후 3개 찾기 중앙 874회 vs 3단계 약 1,000회, 막힌 편 2개(335·461) → 3단계보다 못해
+    주 1회(목요일)로 줄인다. 매일 같은 틀만 쓰면 막히던 일(11/19~21)을 피하려고 완전히 없애지는 않는다."""
+    day = datetime.strptime(date, "%Y-%m-%d")
+    if day >= datetime(2026, 12, 7):
+        return day.weekday() == 3
+    d = day.toordinal()
     return d >= datetime(2026, 11, 23).toordinal() and (d - datetime(2026, 11, 23).toordinal()) % 2 == 0
 
 
