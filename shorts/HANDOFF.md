@@ -113,3 +113,8 @@
 ## 12/7 토큰 메모
 - 채널 주인이 '기본값' 환경에 YT_REFRESH_TOKEN(한국, 다시 발급)과 YT_REFRESH_TOKEN_ID(인도네시아 Tes Mata Jeli)를 넣음. 세션이 다시 시작돼야 값이 들어옴.
 - 새 세션 첫 일: `python3 -c` 로 두 토큰 각각 channels.list mine=true → 한국 토큰이 UC7DlQBmVmLFcLiquvUfvKLw(눈썰미 연구소)인지, ID 토큰이 다른 채널(Tes Mata Jeli)인지 확인. upload.check_channel이 업로드 직전에도 막아 준다.
+
+### 인도네시아 채널 첫 업로드 (12/7)
+- 첫 편: https://youtube.com/shorts/6HRgBUVdGvI (회전 착시·사람, 공개 09:00Z = WIB 16:00). 배너·채널 설명(인도네시아어)·국가 ID·기본 언어 id 설정 완료.
+- 매일 아침 일과에 포함(출근 프롬프트 2~5단계). 착시 편의 영어 보조 문구도 인도네시아어로 바꿈(channel.py TEXT).
+- 표지 지정 403: 새 채널은 전화 인증 전까지 맞춤 썸네일 불가. 채널 주인이 youtube.com/verify에서 인증하면 해결. 프로필 사진(branding_id/profile.png)도 스튜디오에서 채널 주인이 올려야 함.
