@@ -154,9 +154,12 @@ def make_audio(path, date):
         i = int(at * S.SR)
         a[i:i + len(sig)] += sig[: len(a) - i]
 
+    add(S.whoosh(), 0)  # 12/7: 판 등장 효과음
     for s in range(int(SHOW)):
         hi = s >= int(SHOW) - 3  # 마지막 3초는 높은 소리로 재촉
         add(S.tone(1500 if hi else 1000, 0.08, 40, 0.35), s)
+        if hi:
+            add(S.tone(1500, 0.06, 45, 0.25), s + 0.5)
     add(S.tone(880, 0.8, 5, 0.35) + S.tone(1320, 0.8, 6, 0.2), SHOW)
     a = np.clip(a, -1, 1)
     with wave.open(str(path), "wb") as w:

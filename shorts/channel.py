@@ -58,7 +58,7 @@ TEXT = {
         "이제 생각만으로": "Coba sekarang",
         "방향을 바꿔 보세요!": "Balik arahnya di pikiranmu!",
         "처음엔 어느 쪽이었나요? 댓글로!": "Awalnya ke mana? Tulis di komentar!",
-        "매주 수·토 새 착시": "Ilusi baru setiap Rabu & Sabtu",
+        "매주 월·수·토 새 착시": "Ilusi baru Senin, Rabu & Sabtu",
         "구독하고 또 만나요!": "Subscribe ya!",
         "눈썰미 연구소": "Tes Mata Jeli",
         "매일 저녁 6시 · 5초 안에 다른 하나 찾기": "Setiap hari · Cari yang berbeda dalam 5 detik!",

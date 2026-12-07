@@ -461,6 +461,11 @@ def render_grid(r, rng):
     im = Image.new("RGBA", (GRID_SIZE, GRID_SIZE), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle((0, 0, GRID_SIZE - 1, GRID_SIZE - 1), radius=40, fill=(255, 255, 255, 235))
+    # 12/7(8주차 결정 1): 칸마다 옅은 둥근 칸 배경 — 평평한 '표'처럼 보이던 판을 카드처럼 (research/2026-12-06.md)
+    for i in range(n * n):
+        x0, y0 = i % n * cell + cell * 0.04, i // n * cell + cell * 0.04
+        d.rounded_rectangle((x0, y0, x0 + cell * 0.92, y0 + cell * 0.92), radius=int(cell * 0.18),
+                            fill=(236, 239, 245, 255) if (i // n + i % n) % 2 == 0 else (246, 247, 250, 255))
     size = int(cell - pad * 2)
 
     if r["kind"] == "color":
@@ -523,15 +528,32 @@ def header(base, theme, label):
 def make_round_frames(r, grid, ans, bg, theme, show=ROUND_SHOW, reveal_t=ROUND_REVEAL, head=None):
     base = bg.copy()
     (head or header)(base, theme, r["label"])
+    # 12/7(8주차 결정 1): 판 아래 그림자 → 카드가 떠 보이게
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle((GRID_X + 6, GRID_Y + 18, GRID_X + GRID_SIZE + 6, GRID_Y + GRID_SIZE + 18), radius=40, fill=(0, 0, 0, 110))
+    bare = base.copy()  # 튀어나오는 동안엔 그림자 없이
+    base.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)))
     base.alpha_composite(grid, (GRID_X, GRID_Y))
     draw_grid_labels(ImageDraw.Draw(base), r["n"])
 
     show_n = int(show * FPS)
     bar_y = GRID_Y + GRID_SIZE + 70
+    POP = 0.35  # 판이 튀어나오며 등장하는 시간(초)
     for f in range(show_n):
         t = f / FPS
-        im = base.copy()
+        if t < POP:  # 0.6배 → 1.06배 → 1배 (살짝 넘쳤다 자리잡음)
+            k = t / POP
+            sc = 0.6 + 0.46 * math.sin(k * math.pi / 2) if k < 0.8 else 1.06 - 0.06 * (k - 0.8) / 0.2
+            side = int(GRID_SIZE * sc)
+            im = bare.copy()
+            im.alpha_composite(grid.resize((side, side), Image.LANCZOS), (W // 2 - side // 2, GRID_Y + GRID_SIZE // 2 - side // 2))
+        else:
+            im = base.copy()
         d = ImageDraw.Draw(im)
+        left = show - t
+        if left <= 3:  # 12/7: 마지막 3초 — 판 테두리가 빨갛게 깜빡임
+            a = int(120 + 135 * abs(math.sin(t * math.pi * 2)))
+            d.rounded_rectangle((GRID_X - 8, GRID_Y - 8, GRID_X + GRID_SIZE + 8, GRID_Y + GRID_SIZE + 8), radius=46, outline=(255, 60, 60, a), width=10)
         frac = 1 - t / show
         d.rounded_rectangle((GRID_X, bar_y, GRID_X + GRID_SIZE, bar_y + 36), radius=18, fill=(0, 0, 0, 120))
         if frac > 0:
@@ -567,6 +589,13 @@ def make_round_frames(r, grid, ans, bg, theme, show=ROUND_SHOW, reveal_t=ROUND_R
         ImageDraw.Draw(mask).ellipse((0, 0, side - 1, side - 1), fill=255)
         im.paste(big, (int(cx - side / 2), int(cy - side / 2)), mask)
         d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline=(255, 40, 40), width=14)
+        if t < 0.6:  # 12/7: 정답 순간 반짝이 8개가 바깥으로 퍼짐
+            for k in range(8):
+                ang = k * math.pi / 4 + 0.3
+                dist = rr + 20 + 160 * (t / 0.6)
+                px, py, sz = cx + math.cos(ang) * dist, cy + math.sin(ang) * dist, 16 * (1 - t / 0.6) + 4
+                d.polygon([(px, py - sz * 2), (px + sz * 0.5, py - sz * 0.5), (px + sz * 2, py), (px + sz * 0.5, py + sz * 0.5),
+                           (px, py + sz * 2), (px - sz * 0.5, py + sz * 0.5), (px - sz * 2, py), (px - sz * 0.5, py - sz * 0.5)], fill=(255, 230, 80))
         # 11/26: '정답! C5'로 위치를 말해 주자 댓글이 4분의 1로 줄어(research/2026-11-26.md) 링만 남긴다
         draw_text(d, (W // 2, bar_y + 150), "정답!", 110, (255, 230, 60))
         yield im
@@ -678,6 +707,15 @@ def make_outro_frames(bg, theme):
 
 # ---------- 사운드 (직접 합성, 저작권 걱정 없음) ----------
 
+def whoosh(dur=0.35, vol=0.18):
+    """12/7: 판 등장 효과음 — 높아지는 소리 + 옅은 잡음."""
+    t = np.arange(int(SR * dur)) / SR
+    f = 300 + 1500 * (t / dur) ** 2
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5 + np.random.default_rng(7).normal(0, 0.3, len(t))
+    env = np.sin(np.pi * t / dur) ** 2
+    return vol * s * env
+
+
 def tone(freq, dur, decay, vol):
     t = np.arange(int(SR * dur)) / SR
     return vol * np.sin(2 * np.pi * freq * t) * np.exp(-t * decay)
@@ -694,9 +732,12 @@ def make_audio(total, n_rounds, path, bonus=False, date="2026-01-01"):
     add(tone(523.3, 0.3, 8, 0.3) + tone(784.0, 0.3, 8, 0.2), 0.0)  # 첫 화면 알림음
     t0 = HOOK
     for _ in range(n_rounds):
+        add(whoosh(), t0)  # 12/7: 판이 튀어나올 때
         for s in range(int(ROUND_SHOW)):
-            hi = s == int(ROUND_SHOW) - 1
+            hi = s >= int(ROUND_SHOW) - 3
             add(tone(1500 if hi else 1000, 0.08, 40, 0.35), t0 + s)
+            if hi:  # 마지막 3초는 반 박자마다 째깍
+                add(tone(1500, 0.06, 45, 0.25), t0 + s + 0.5)
         ding = tone(880, 0.8, 5, 0.35) + tone(1320, 0.8, 6, 0.2)
         add(ding, t0 + ROUND_SHOW)
         t0 += ROUND_SHOW + ROUND_REVEAL
