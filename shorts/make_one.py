@@ -288,7 +288,7 @@ def main():
     grid, ans = S.render_grid(r, rng)
     for k, frame in enumerate(S.make_round_frames(r, grid, ans, bg, theme, SHOW, REVEAL, header_one)):
         rgb = frame.convert("RGB")
-        if k == 0:  # 표지: 문제 첫 화면 (정답 장면이 표지가 되지 않게)
+        if k == int(0.5 * S.FPS):  # 표지: 판 등장(0.35초)이 끝난 문제 화면 (12/8: 첫 장면은 판이 작게 찍혀 0.5초로)
             rgb.save(out / "cover.jpg", quality=90)
         proc.stdin.write(rgb.tobytes())
     proc.stdin.close()

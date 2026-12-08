@@ -58,6 +58,8 @@ TEXT = {
         "Which way is she spinning?": "Otakmu yang memilih arahnya",
         "Which way is it spinning?": "Otakmu yang memilih arahnya",
         "Now flip it with your mind": "Tips: fokus pada satu bagian",
+        "FIND THE ODD ONE": "TANTANGAN HARI INI",
+        "BONUS QUIZ": "KUIS BONUS",
         "이제 생각만으로": "Coba sekarang",
         "방향을 바꿔 보세요!": "Balik arahnya di pikiranmu!",
         "처음엔 어느 쪽이었나요? 댓글로!": "Awalnya ke mana? Tulis di komentar!",
