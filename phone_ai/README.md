@@ -12,9 +12,27 @@
 ## 진행 상황
 
 1. [x] 학습 데이터 만들기 (`data/`, `dataset/`)
-2. [ ] 학습 (Google Colab 무료 GPU, Qwen2.5-1.5B-Instruct + LoRA)
-3. [ ] `.task` 파일로 변환 (MediaPipe)
-4. [ ] 앱 설정에서 모델 파일 불러오기 (파일 이름에 `qwen` 이 들어가야 한다)
+2. [x] 학습·변환 코드 (`train/`, `juni_train.ipynb`)
+3. [ ] 노트북으로 학습 (Qwen2.5-1.5B-Instruct + LoRA)
+4. [ ] `.task` 파일로 변환 (MediaPipe)
+5. [ ] 앱 설정에서 모델 파일 불러오기 (파일 이름에 `juni` 와 `qwen` 이 들어가야 한다)
+
+## 노트북 돌리기
+
+1.5B 모델을 `.task` 로 바꿀 때 메모리를 약 20GB 쓴다 (이 저장소에서 직접 재 봤다).
+Colab 무료는 12.7GB 라서 학습까지만 되고, **Kaggle 무료(약 29GB)는 처음부터 끝까지 된다.**
+
+**Kaggle (추천)**
+1. https://www.kaggle.com 로그인 → **Create → New Notebook** → **File → Import Notebook** 에서 아래 주소를 넣는다.
+   `https://raw.githubusercontent.com/rjgrf1-afk/Ju_HJ/ccr-ef500182-fwi0gu/phone_ai/juni_train.ipynb`
+2. 오른쪽 설정: **Accelerator → GPU T4 x2**, **Internet → On** (처음 한 번 휴대폰 인증).
+3. 위에서부터 칸을 하나씩 실행한다. 결과물은 오른쪽 **Output → juni** 에 생긴다.
+
+**Colab (학습까지만)**
+1. https://colab.research.google.com/github/rjgrf1-afk/Ju_HJ/blob/ccr-ef500182-fwi0gu/phone_ai/juni_train.ipynb
+2. **런타임 → 런타임 유형 변경 → T4 GPU** 후 1~4단계 실행. 결과는 구글 드라이브 `내 드라이브/juni`.
+
+노트북을 고칠 때는 `train/make_notebook.py` 를 고치고 `python3 train/make_notebook.py` 로 다시 만든다.
 
 ## 폴더
 
@@ -26,6 +44,12 @@
 | `data/check.py` | 만든 데이터를 앱 규칙으로 다시 검사 |
 | `dataset/train.jsonl`, `val.jsonl` | 생성된 데이터. 한 줄에 `{"command": ..., "output": ...}` |
 | `dataset/samples.md` | 종류별 미리보기 |
+| `train/train_lora.py` | LoRA 학습. 긴/짧은 프롬프트와 시작 토큰 유무를 반반 섞는다. `merged/` 를 만든다 |
+| `train/evaluate.py` | 검증 데이터로 채점 (정확히 같은 JSON / 앱이 실행 가능한 JSON) |
+| `train/convert_to_task.py` | TFLite 변환 → 토크나이저 확인 → MediaPipe `.task` 묶기 |
+| `train/verify_task.py` | `.task` 안의 모델과 토크나이저만으로 폰처럼 돌려서 채점 |
+| `train/make_notebook.py` | `juni_train.ipynb` 생성기 |
+| `juni_train.ipynb` | Kaggle/Colab 에서 칸만 차례로 실행하면 학습부터 `.task` 까지 |
 
 ## 데이터 다시 만들기
 
