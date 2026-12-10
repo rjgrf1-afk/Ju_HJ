@@ -1,8 +1,6 @@
-"""폰비서 앱(com.local.phoneassistant 1.0)과 모델 사이의 약속.
+"""폰비서 앱(com.local.phoneassistant 1.0.2)과 모델 사이의 약속.
 
-APK를 분석해서 그대로 옮긴 것들이다.
-주의: PROMPT_BODY 는 APK 1.0 기준이다. 지금 앱에는 nav 가 추가되어 프롬프트도 바뀌었을 수 있다.
-폰비서 세션에서 현재 프롬프트 전문을 받으면 여기를 바꾼다.
+APK 1.0 을 분석한 내용에, 폰비서 세션이 1.0.2 코드에서 뽑아 보내 준 변경점(nav)을 더했다.
 - build_prompt: LocalLlm.buildPrompt 와 같은 문자열을 만든다.
 - extract_json: LocalLlm.interpret 이 쓰는 정규식으로 첫 JSON을 꺼낸다.
 - validate: ActionJson.decode 가 받아들이는 값인지 검사한다.
@@ -28,6 +26,7 @@ Allowed forms:
 {"a":"volume","dir":"up|down|mute"}
 {"a":"flash","on":true}
 {"a":"settings","p":"wifi|bluetooth|internet|display|battery|sound"}
+{"a":"nav","to":"목적지"}
 {"a":"read"}
 {"a":"time"}
 {"a":"none","say":"짧은 한국어 답변"}
@@ -39,6 +38,7 @@ Examples:
 "소리가 너무 커" -> {"a":"volume","dir":"down"}
 "3분 있다가 알려줘" -> {"a":"timer","sec":180}
 "어두워서 안 보여" -> {"a":"flash","on":true}
+"퇴근하자 집까지 안내 부탁" -> {"a":"nav","to":"집"}
 "고마워" -> {"a":"none","say":"천만에요!"}
 Command: \""""
 
@@ -48,20 +48,29 @@ GEMMA_END = "<end_of_turn>"
 
 
 def sanitize(text: str) -> str:
-    """앱이 사용자 말을 프롬프트에 넣기 전에 하는 처리와 같다."""
-    return text.replace('"', "'").replace("\n", " ")[:200]
+    """앱이 사용자 말을 프롬프트에 넣기 전에 하는 처리와 같다 (trim 후 바꾸고 200자 자르기)."""
+    return text.strip().replace('"', "'").replace("\n", " ")[:200]
 
 
 def build_prompt(command: str, model_name: str = "qwen") -> str:
-    """앱이 모델에게 보내는 문자열을 그대로 만든다.
+    """앱이 모델에게 보내는 긴 프롬프트(설명서 + 예시 + 명령)를 그대로 만든다.
 
-    앱은 모델 파일 이름에 'qwen'이 들어 있으면 Qwen(ChatML) 형식,
+    앱은 모델 파일의 표시 이름에 'qwen'이 들어 있으면 Qwen(ChatML) 형식,
     아니면 Gemma 형식을 쓴다. 시스템 메시지는 넣지 않는다.
+    파일 이름은 .task 나 .bin 으로 끝나야 앱이 받아들인다.
     """
     body = PROMPT_BODY + sanitize(command) + '"'
     if "qwen" in (model_name or "").lower():
         return "<|im_start|>user\n" + body + "<|im_end|>\n<|im_start|>assistant\n"
     return "<start_of_turn>user\n" + body + "<end_of_turn>\n<start_of_turn>model\n"
+
+
+def build_prompt_short(command: str) -> str:
+    """짧은 프롬프트: 설명서 없이 명령만 보낸다.
+
+    폰비서 세션이 앱에 넣기로 한 분기(파일 이름에 'juni'가 있을 때)와 같은 형식이다.
+    """
+    return "<|im_start|>user\n" + sanitize(command) + "<|im_end|>\n<|im_start|>assistant\n"
 
 
 def to_json(action: dict) -> str:
@@ -82,6 +91,8 @@ GLOBAL_KEYS = {"back", "home", "recents", "notifications", "lock", "screenshot",
 VOLUME_DIRS = {"up", "down", "mute"}
 SCROLL_DIRS = {"up", "down"}
 SEARCH_ENGINES = {"youtube", "naver", "google"}
+NAV_APPS = {"tmap", "kakaonavi", "naver", "kakaomap", "google"}
+MAX_VALUE = 300  # 앱은 모든 문자열 값을 trim 후 300자로 자른다
 
 
 def _s(obj, key):
@@ -92,8 +103,11 @@ def _s(obj, key):
 def validate(action: dict):
     """앱의 ActionJson.decode 가 이 값을 받아들이면 (True, ""), 아니면 (False, 이유)."""
     a = _s(action, "a").lower()
+    for k, v in action.items():
+        if isinstance(v, str) and len(v.strip()) > MAX_VALUE:
+            return False, f"{k} 가 {MAX_VALUE}자 초과"
     if a == "open":
-        return (bool(_s(action, "app") or _s(action, "pkg")), "app 비어 있음")
+        return (bool(_s(action, "app")), "app 비어 있음")
     if a == "call":
         return (bool(_s(action, "who")), "who 비어 있음")
     if a == "sms":
@@ -123,8 +137,12 @@ def validate(action: dict):
         return (isinstance(action.get("on"), bool), "on 은 true/false")
     if a == "settings":
         return (_s(action, "p").lower() in SETTINGS_PANELS, f"p 값 이상 {action.get('p')}")
-    if a == "nav":  # APK 1.0 이후 추가됨 (폰비서 세션이 알려준 규격)
-        return (bool(_s(action, "to")), "to 비어 있음")
+    if a == "nav":  # 1.0.2 에서 추가. to 가 "" 이면 목적지 없이 내비 앱만 연다
+        if not isinstance(action.get("to"), str):
+            return False, "to 없음"
+        if "via" in action and _s(action, "via") not in NAV_APPS:
+            return False, f"via 값 이상 {action.get('via')}"
+        return True, ""
     if a in ("read", "time"):
         return True, ""
     if a == "none":
