@@ -689,9 +689,10 @@ def make_bonus_frames(quiz, bg, theme):
 
 def draw_subscribe(d, theme, y):
     """12/1(7주차 결정 1): 화면에 구독 요청이 한 번도 없었다(research/2026-11-18·11-29.md). 끝 화면에 한 번만 둔다."""
-    d.rounded_rectangle((W // 2 - 400, y - 20, W // 2 + 400, y + 250), radius=40, fill=(0, 0, 0, 150))
-    draw_text(d, (W // 2, y + 50), "매일 저녁 8시 새 문제", 72, theme[2], stroke=6)
-    draw_text(d, (W // 2, y + 150), "구독하고 내일도 도전!", 72, (255, 255, 255), stroke=6)
+    # 12/14 판정: 1,000회당 0.55명(비교군의 1.9배, 기준 1.0 미달) → 문구를 '친구에게 + 구독 보상'으로 바꿔 2주 더(research/2026-12-10.md)
+    d.rounded_rectangle((W // 2 - 460, y - 20, W // 2 + 460, y + 250), radius=40, fill=(0, 0, 0, 150))
+    draw_text(d, (W // 2, y + 50), "친구한테도 보내 보세요", 68, theme[2], stroke=6)
+    draw_text(d, (W // 2, y + 150), "구독하면 내일은 더 어렵게!", 68, (255, 255, 255), stroke=6)
     draw_text(d, (W // 2, y + 310), f"{CHANNEL} {HANDLE}", 46, (255, 255, 255), stroke=0)
 
 

@@ -297,8 +297,8 @@ def main(date=None, force=False):
         if 12 <= t < 14:
             S.draw_text(d, (W // 2, 1690), "처음엔 어느 쪽이었나요? 댓글로!", 56, (255, 230, 60), stroke=6)
         elif t >= 14:  # 12/1(7주차 결정 1): 조회는 1.7배인데 구독 0 → 마지막 2초에 구독 요청
-            S.draw_text(d, (W // 2, 1650), "매주 월·수·토 새 착시", 60, (255, 230, 60), stroke=6)
-            S.draw_text(d, (W // 2, 1740), "구독하고 또 만나요!", 60, (255, 255, 255), stroke=6)
+            S.draw_text(d, (W // 2, 1650), "친구한테도 보여 주세요", 60, (255, 230, 60), stroke=6)
+            S.draw_text(d, (W // 2, 1740), "구독하면 다음 착시도 바로!", 60, (255, 255, 255), stroke=6)
         rgb = im.convert("RGB")
         if f == 0:
             rgb.save(out / "cover.jpg", quality=90)
