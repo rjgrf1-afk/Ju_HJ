@@ -29,6 +29,8 @@ SHOW, REVEAL = 8.0, 3.0
 # 11/9 주간 결정: 숫자 문제가 넘기지 않고 본 비율 1위(11/6 연구) → 가중치 2 → 4. 이틀 연속 같은 유형은 막혀 있어 하루걸러 숫자가 된다
 KINDS = {"number": 4, "hard": 1, "mirror": 1, "icon": 1, "color": 1}
 LABEL = "FIND THE ODD ONE"
+SPIN_DAYS_ID = (5,)  # 인도네시아 채널 착시는 토요일만 (12/14)
+PLACE_DAYS = (1, 4)  # 한국 채널 화·금 지명 가짜 찾기 (12/14)
 
 SUBJECTS = {
     "number": "{a} 사이에 다른 숫자 하나 🔢",
@@ -63,7 +65,8 @@ ONE_TEXT = {
 }
 
 
-def recent_one(date, days=4):
+def recent_one_all(date, days=4):
+    """낮 자리 영상 metadata(착시 제외, 지명 포함), 어제가 맨 앞."""
     day = datetime.strptime(date, "%Y-%m-%d")
     out = []
     for k in range(1, days + 1):
@@ -73,6 +76,11 @@ def recent_one(date, days=4):
             if m.get("format") != "spin":  # 착시 편(make_spin.py)은 낮 한 문제 기록이 아니다
                 out.append(m)
     return out
+
+
+def recent_one(date, days=4):
+    # 12/14: 지명 편(make_place.py)은 그림 문제 고르기에서 뺀다
+    return [m for m in recent_one_all(date, days) if m.get("format") != "place"]
 
 
 def ink_diff(a, b):
@@ -252,9 +260,16 @@ def main():
     ap.add_argument("--force", action="store_true", help="이미 올린 날짜도 다시 만든다 (올린 영상은 그대로)")
     args = ap.parse_args()
 
-    # 5주차 결정(11/16): 수·토요일 낮 자리는 '회전 방향 착시' 편
-    if datetime.strptime(args.date, "%Y-%m-%d").weekday() in make_spin.SPIN_DAYS:
+    # 5주차 결정(11/16): 수·토요일 낮 자리는 '회전 방향 착시' 편 (8주차: 월·수·토)
+    # 12/14(9주차 결정 1): 인도네시아 채널은 착시가 약해(넘기지 않고 본 비율 23% vs 찾기 37%, research/2026-12-11.md) 토요일만
+    wd = datetime.strptime(args.date, "%Y-%m-%d").weekday()
+    if wd in (SPIN_DAYS_ID if S.CHN.CH == "id" else make_spin.SPIN_DAYS):
         make_spin.main(args.date, args.force)
+        return
+    # 12/14(9주차 결정 2): 한국 채널 화·금 낮 자리는 '지명 가짜 찾기'(research/2026-12-13.md)
+    if S.CHN.CH == "ko" and wd in PLACE_DAYS:
+        import make_place
+        make_place.main(args.date, args.force)
         return
 
     out = OUT_DIR / args.date

@@ -93,7 +93,9 @@ def main():
             "defaultLanguage": meta.get("defaultLanguage", "ko"),
             # 빈 값이면 오디오 언어를 넣지 않는다(말 없는 영상, research/2026-11-23.md)
             # 11/26: 말 없는 영상이라 오디오 언어는 넣지 않는다 (일곱시오분·1分のセカイ도 비워 둠)
-            **({"defaultAudioLanguage": meta["defaultAudioLanguage"]} if meta.get("defaultAudioLanguage") else {}),
+            # 12/14: YouTube가 12/11부터 오디오 언어를 자동으로 채우며 한국 영상에 'en'을 붙였다(research/2026-12-12.md).
+            # 말 없는 영상이라도 채널 언어로 직접 지정해 엇갈림을 막는다
+            "defaultAudioLanguage": meta.get("defaultAudioLanguage") or meta.get("defaultLanguage") or CHN.CH,
         },
         "status": status,
     }

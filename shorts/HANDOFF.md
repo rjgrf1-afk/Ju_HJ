@@ -53,6 +53,8 @@
 - **12/21(월): 화면 품질 개선(8주차 결정 1)** — 12/8~12/20 저녁 3단계·낮 한 문제의 평균 시청률과 넘기지 않고 본 비율이 11/23~12/6보다 높으면 유지(그때 3단계 평균 시청률 약 80%, 낮 약 92%, 넘기지 않고 본 비율 약 42%). 낮으면 연출을 줄임.
 - **12/21(월): 착시 주 3회(월·수·토, 8주차 결정 2)** — 착시 편 평균이 낮 한 문제의 1.5배 이상이고, 편수를 늘려도 편당 조회가 1,500회 이상 유지되면 계속. 아니면 수·토로 되돌림.
 - ~~12/14(월): 구독 요청(7주차 결정 1)~~ → **판정 끝: 문구 바꿔 2주 더.** 12/1~12/12 저녁+착시 0.55명 vs 낮 한 문제 0.29명(1.9배, 1.0 미달). 12/14부터 문구 '친구한테도 보내 보세요 / 구독하면 내일은 더 어렵게!'(착시: '친구한테도 보여 주세요 / 구독하면 다음 착시도 바로!').
+- **12/21(월): 인도네시아 착시 토요일만(9주차 결정 1)** — 12/14~12/20 인도네시아 편당 중앙 조회 2,000회 이상이면 유지. 아니면 3단계(25초) 주 1~2회 시험으로 넘어감.
+- **12/28(월): 지명 가짜 찾기(9주차 결정 2, 한국 낮 화·금, make_place.py)** — 12/15~12/25 지명 편(4편) 1,000회당 순구독이 같은 기간 낮 한 문제의 2배 이상이고 조회가 낮 한 문제 중앙값 이상이면 주 3회로 늘리고 맞춤법 가짜 찾기 추가. 조회가 낮 한 문제의 절반 미만이면 중단. **검수: 칸의 지명이 모두 그 도·시의 실제 이름인지, 가짜가 정말 다른 곳인지 make_place.py 표와 대조.**
 - **12/28(월): 구독 요청 새 문구** — 12/14~12/26 저녁+착시 1,000회당 순구독이 낮 한 문제의 2배 이상이고 0.8명 이상이면 유지·낮에도 넣기. 아니면 요청을 정답 장면으로 옮기는 안(research/2026-12-10.md 3번) 시험.
 - **인도네시아어 두 번째 채널 (12/1 채널 주인 승인 '해보자')**: 근거 research/2026-11-30·12-01.md. 채널 주인 할 일 = 새 채널 개설 + 그 채널을 골라 토큰 발급 + 환경 변수 `YT_REFRESH_TOKEN_ID` 추가(값은 채팅에 붙여 넣지 않음). **채널 주인이 12/5(토) 오후에 새 채널·토큰을 추가하기로 함(평일은 바쁨) — 그 전엔 묻지 말 것. 그 사이 Claude는 전용 색 조합·배너를 준비(research/2026-12-03.md).** **코드 준비 끝(12/2)**: `NS_CHANNEL=id python3 shorts/make_one.py` → 검수 → `NS_CHANNEL=id python3 shorts/upload.py --one --date <날짜>` (KST 18시 = WIB 16시 공개) → `NS_CHANNEL=id python3 shorts/check_covers.py`. 출력 output_one_id/, 기록 history_id.json, 화면 글자 channel.py TEXT. 토큰이 생기면 매일 출근 일과에 이 세 줄을 더하고, 첫 편 전에 토큰의 채널 이름이 한국 채널과 다른지 확인. 저녁 3단계는 보너스 퀴즈가 한국어라 아직 id 채널에 쓰지 않음. (처음 계획: 화면 글자 언어별로 바꾸기, `--channel id`(출력 output_id·output_one_id, history_id.json, 토큰 YT_REFRESH_TOKEN_ID, 같은 문제를 두 채널에 올리지 않게 다른 씨앗), 숫자·이모지 낮 편부터 하루 1~2편. 한국 채널 일과는 그대로.
 - 긴 영상: 12/1부터 쉼(7주차 결정 2). 구독자 300명이 되면 다시 검토.
@@ -68,7 +70,7 @@
   6. 짧은 보고
 - **매일 14:07 오후 연구**: 해외 확장 중심으로 경쟁 채널·수익화를 조사하고 `shorts/research/<날짜>.md`에 쓴 뒤 짧게 보고.
 - **매주 월요일 9:52 주간 보고서**: Artifact 페이지로 게시하고, 그 주 개선을 정해 `experiments.md`에 기록.
-  - 1주차 보고서: https://claude.ai/artifact/EVnBXA1wbRkKwiq4U3qSBG · 3주차: https://claude.ai/artifact/KtTjdku36BmKTBDGc1Dzye · 4주차: https://claude.ai/artifact/QhSBYErHYvWkQ54orwi6QM · 5주차: https://claude.ai/artifact/3qSNifKGFJbTXG6MWKrgGK · 6주차: https://claude.ai/artifact/Y3FupgG6BNHQKKyjCGAj2z · 7주차: https://claude.ai/artifact/FWh7cWiDop8uCQXkSHfAmq
+  - 1주차 보고서: https://claude.ai/artifact/EVnBXA1wbRkKwiq4U3qSBG · 3주차: https://claude.ai/artifact/KtTjdku36BmKTBDGc1Dzye · 4주차: https://claude.ai/artifact/QhSBYErHYvWkQ54orwi6QM · 5주차: https://claude.ai/artifact/3qSNifKGFJbTXG6MWKrgGK · 6주차: https://claude.ai/artifact/Y3FupgG6BNHQKKyjCGAj2z · 7주차: https://claude.ai/artifact/FWh7cWiDop8uCQXkSHfAmq · 8주차: https://claude.ai/artifact/WSH7XaL4Skn6R55bhAsbvG
   - 계획서: https://claude.ai/artifact/BdkbUeqpZrBTNK8Age3jXy
 - **수요일**: (12/1부터 쉼 — make_long.py가 스스로 멈춤) 긴 영상 `make_long.py --date <금요일>` → 검수 → `upload.py --long --date <금요일>` (금 18:00 예약). 11/6 편부터 '쉬움→극악 40문제'(약 10분, 단계별 8·10·12·15초). 11/9부터 격주(make_long.py가 최근 13일 안에 올린 긴 영상이 있으면 스스로 건너뜀, 다음 편 11/20).
 - 작업 브랜치: `ccr-aaca7a09-rdvvku` (이 브랜치에 직접 커밋·push).
