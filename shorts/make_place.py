@@ -97,15 +97,15 @@ def render_place_grid(r):
     return im, (cx, cy, cell * 0.62)
 
 
-ROTATION = ["gyeonggi", "spelling", "seoul", "spelling"]  # 12/17: 지명과 맞춤법을 번갈아
+ROTATION = ["gyeonggi", "ox", "spelling", "seoul", "ox", "spelling"]  # 12/17: 지명·O/X·맞춤법을 주 2회씩
 
 
 def pick_theme(date):
     """ROTATION 순서대로 쓰고, 최근 30일에 쓴 가짜는 다시 쓰지 않는다."""
-    past = [m for m in O.recent_one_all(date, 30) if m.get("format") == "place"]
+    past = [m for m in O.recent_one_all(date, 30) if m.get("format") in ("place", "ox")]
     n = len([m for m in past if m["date"] >= "2026-12-18"])  # 12/18부터 순환 시작(그 전은 지명 1편)
     theme = ROTATION[n % len(ROTATION)]
-    used = {m["rounds"][0]["fake"] for m in past}
+    used = {m["rounds"][0]["fake"] for m in past if m.get("format") == "place"}
     return theme, used
 
 
@@ -166,6 +166,9 @@ def main(date, force=False):
                 if k in ("videoId", "publishAt", "uploadedBy")} if old.exists() else {}
     if uploaded.get("videoId") and not force:
         raise SystemExit(f"{date} 낮 영상은 이미 올렸습니다 ({uploaded['videoId']}). 다시 만들려면 --force")
+    if pick_theme(date)[0] == "ox":  # 12/17: O/X 상식 퀴즈 차례면 make_ox.py로
+        import make_ox
+        return make_ox.main(date, force)
     rng = random.Random(f"nunsseulmi-place-{S.CHN.SEED}{date}")
     eve = S.OUT_DIR / date / "metadata.json"
     r = build(rng, date, json.loads(eve.read_text()) if eve.exists() else None)

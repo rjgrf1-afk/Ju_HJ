@@ -80,7 +80,7 @@ def recent_one_all(date, days=4):
 
 def recent_one(date, days=4):
     # 12/14: 지명 편(make_place.py)은 그림 문제 고르기에서 뺀다
-    return [m for m in recent_one_all(date, days) if m.get("format") != "place"]
+    return [m for m in recent_one_all(date, days) if m.get("format") not in ("place", "ox")]
 
 
 def ink_diff(a, b):
