@@ -34,7 +34,7 @@ THEMES = {
         "fakes": {"당진시": "충청남도", "천안시": "충청남도", "아산시": "충청남도",
                   "원주시": "강원특별자치도", "춘천시": "강원특별자치도", "충주시": "충청북도",
                   "일산시": "없는 시 · 고양시 일산구", "분당시": "없는 시 · 성남시 분당구"},
-        "q": "경기도에 없는 시 하나", "sub": "경기도 시 24개 + 가짜 1개",
+        "q": "경기도에 없는 시 하나", "sub": "경기도 시 15개 + 가짜 1개",
         "title": "경기도에 없는 시 하나, 찾으면 지리 박사 🗺️",
     },
     "seoul": {
@@ -42,7 +42,7 @@ THEMES = {
         # 서울에 같은 이름의 구가 없는 다른 광역시의 구
         "fakes": {"분당구": "경기 성남시", "수지구": "경기 용인시", "일산동구": "경기 고양시", "덕양구": "경기 고양시",
                   "만안구": "경기 안양시", "기흥구": "경기 용인시", "해운대구": "부산", "부평구": "인천", "수성구": "대구"},
-        "q": "서울에 없는 구 하나", "sub": "서울 구 24개 + 가짜 1개",
+        "q": "서울에 없는 구 하나", "sub": "서울 구 15개 + 가짜 1개",
         "title": "서울에 없는 구 하나, 찾으면 서울 박사 🏙️",
     },
 }
@@ -57,7 +57,7 @@ SPELLING = {"설겆이": "설거지", "몇일": "며칠", "금새": "금세", "�
 assert not set(SPELLING) & set(SPELLING.values()) and len(set(SPELLING.values())) == len(SPELLING)
 THEMES["spelling"] = {
     "members": list(SPELLING.values()), "fakes": SPELLING, "pairs": True,
-    "q": "맞춤법이 틀린 말 하나", "sub": "바른 말 24개 + 틀린 말 1개",
+    "q": "맞춤법이 틀린 말 하나", "sub": "바른 말 15개 + 틀린 말 1개",
     "title": "틀린 말 하나, 찾으면 국어 박사 ✍️", "head": "틀린 말을 찾아라!",
 }
 
@@ -90,17 +90,23 @@ THEMES["gyeongnam"] = _prov("경상남도", "경남", [c + "시" for c in ["창�
                             + [g + "군" for g in ["의령", "함안", "창녕", "고성", "남해", "하동", "산청", "함양", "거창", "합천"]],
                             {"구례군": "전라남도", "고령군": "경상북도", "성주군": "경상북도", "기장군": "부산", "울주군": "울산"})
 # 세계의 수도: 수도 이전 중이거나 논란 있는 곳(자카르타·베른·암스테르담·워싱턴 표기 등)은 뺌
-THEMES["capital"] = {"members": ["도쿄", "베이징", "파리", "런던", "로마", "마드리드", "베를린", "모스크바", "카이로", "방콕", "하노이",
-                                 "마닐라", "뉴델리", "오타와", "캔버라", "아테네", "리스본", "빈", "프라하", "바르샤바", "스톡홀름", "오슬로",
-                                 "헬싱키", "더블린", "앙카라", "테헤란", "리야드", "나이로비", "리마", "서울", "브뤼셀", "코펜하겐", "하바나"],
-                     "fakes": {"시드니": "호주 수도는 캔버라", "멜버른": "호주 수도는 캔버라", "이스탄불": "튀르키예 수도는 앙카라",
-                               "상하이": "중국 수도는 베이징", "오사카": "일본 수도는 도쿄", "뉴욕": "미국 수도는 워싱턴 D.C.",
-                               "토론토": "캐나다 수도는 오타와", "밴쿠버": "캐나다 수도는 오타와", "밀라노": "이탈리아 수도는 로마",
-                               "바르셀로나": "스페인 수도는 마드리드", "뭄바이": "인도 수도는 뉴델리", "호찌민": "베트남 수도는 하노이",
-                               "두바이": "UAE 수도는 아부다비", "부산": "한국 수도는 서울"},
-                     "line": "{fake}(×) · {where}",
-                     "q": "수도가 아닌 도시 하나", "sub": "나라의 수도 24개 + 가짜 1개", "head": "가짜 수도를 찾아라!",
-                     "title": "나라의 수도가 아닌 도시 하나, 찾으면 세계 박사 🌏"}
+# 12/17 채널 주인 '수도 어려워, 나라이름-수도 매칭식으로' → 칸마다 '나라 / 수도' 짝, 틀린 짝 1개, 3×3.
+# 수도 이전 중이거나 논란 있는 곳(인도네시아·스위스·네덜란드 등)은 뺌. 틀린 짝은 그 나라에서 가장 유명한 '수도 아닌' 도시.
+CAPITALS = {"한국": "서울", "일본": "도쿄", "중국": "베이징", "프랑스": "파리", "영국": "런던", "이탈리아": "로마",
+            "스페인": "마드리드", "독일": "베를린", "러시아": "모스크바", "이집트": "카이로", "태국": "방콕", "베트남": "하노이",
+            "필리핀": "마닐라", "인도": "뉴델리", "캐나다": "오타와", "호주": "캔버라", "그리스": "아테네", "포르투갈": "리스본",
+            "오스트리아": "빈", "체코": "프라하", "폴란드": "바르샤바", "스웨덴": "스톡홀름", "노르웨이": "오슬로", "핀란드": "헬싱키",
+            "튀르키예": "앙카라", "케냐": "나이로비", "페루": "리마", "벨기에": "브뤼셀", "덴마크": "코펜하겐", "쿠바": "하바나",
+            "뉴질랜드": "웰링턴", "몽골": "울란바토르", "모로코": "라바트", "파키스탄": "이슬라마바드"}
+WRONG = {"호주": "시드니", "튀르키예": "이스탄불", "캐나다": "토론토", "중국": "상하이", "일본": "오사카", "인도": "뭄바이",
+         "베트남": "호찌민", "스페인": "바르셀로나", "이탈리아": "밀라노", "뉴질랜드": "오클랜드", "모로코": "카사블랑카",
+         "파키스탄": "카라치", "독일": "프랑크푸르트", "러시아": "상트페테르부르크"}
+assert all(CAPITALS[k] != v for k, v in WRONG.items())
+THEMES["capital"] = {"members": [f"{k}\n{v}" for k, v in CAPITALS.items()],
+                     "fakes": {f"{k}\n{v}": f"{k} 수도는 {CAPITALS[k]}" for k, v in WRONG.items()},
+                     "same_country": True, "n": 3,
+                     "q": "나라와 수도가 틀린 짝 하나", "sub": "맞는 짝 8개 + 틀린 짝 1개", "head": "틀린 짝을 찾아라!",
+                     "title": "나라와 수도, 틀린 짝 하나 찾으면 세계 박사 🌏"}
 
 for th in THEMES.values():
     assert not set(th["fakes"]) & set(th["members"]), "가짜 후보가 진짜 목록에 있음"
@@ -113,15 +119,21 @@ def josa(word):
     return "은" if "가" <= c <= "힣" and (ord(c) - 0xAC00) % 28 else "는"
 
 TAILS = ["8초 안에 찾으면 상위 1%", "한 번에 찾으면 상위 1%", "점심시간 두뇌 테스트", "가족과 함께 풀어 보세요"]
-N = 5  # 기본 격자 (도 단위 지명은 4×4)
+N = 4  # 12/17 채널 주인 '5×5는 헷갈린다' → 기본 4×4 (나라-수도는 3×3)
 
 
 def place_img(text, size):
-    """칸 하나에 지명을 크게. 글자 수에 맞춰 크기를 줄인다."""
+    """칸 하나에 지명을 크게. 글자 수에 맞춰 크기를 줄인다. '나라\n수도'는 두 줄(나라는 작게)."""
     im = Image.new("RGBA", (240, 240), (0, 0, 0, 0))
-    font = S.ko_font({1: 86, 2: 86, 3: 76, 4: 60}.get(len(text), 50))
     d = ImageDraw.Draw(im)
-    d.text((120, 122), text, font=font, fill=S.ICON_COLOR, anchor="mm", stroke_width=2, stroke_fill=S.ICON_COLOR)
+    if "\n" in text:
+        top, bot = text.split("\n")
+        d.text((120, 78), top, font=S.ko_font(min(44, int(220 / len(top)))), fill=(110, 115, 140), anchor="mm")
+        f = S.ko_font(min(66, int(230 / len(bot))))
+        d.text((120, 150), bot, font=f, fill=S.ICON_COLOR, anchor="mm", stroke_width=2, stroke_fill=S.ICON_COLOR)
+    else:
+        font = S.ko_font({1: 86, 2: 86, 3: 76, 4: 60}.get(len(text), 50))
+        d.text((120, 122), text, font=font, fill=S.ICON_COLOR, anchor="mm", stroke_width=2, stroke_fill=S.ICON_COLOR)
     return im.resize((size, size), Image.LANCZOS)
 
 
@@ -170,6 +182,8 @@ def build(rng, date, evening):
     fakes = [f for f in th["fakes"] if f not in used] or list(th["fakes"])
     fake = rng.choice(fakes)
     pool = [m for m in th["members"] if not (th.get("pairs") and m == th["fakes"][fake])]  # 바른 짝은 칸에 넣지 않음
+    if th.get("same_country"):  # 나라-수도: 틀린 짝의 나라는 다른 칸에 없게
+        pool = [m for m in pool if m.split("\n")[0] != fake.split("\n")[0]]
     n = th.get("n", N)
     members = rng.sample(pool, n * n - 1)
     last_eve = (S.recent_meta(date, days=1) or [None])[0]
@@ -250,8 +264,8 @@ def main(date, force=False):
             th = THEMES[r["theme"]]
             if r["theme"] == "spelling":
                 line = f"{r['fake']}(×) → {r['where']}(○)"
-            elif "line" in th:
-                line = th["line"].format(fake=r["fake"], where=r["where"])
+            elif r["theme"] == "capital":
+                line = f"{r['fake'].split(chr(10))[1]}(×) → {r['where']}"
             else:
                 line = f"{r['fake']}{josa(r['fake'])} {r['where']}"
             S.draw_text(d, (S.W // 2, S.GRID_Y + S.GRID_SIZE + 340), line, min(66, int(960 / max(1, len(line)))), (255, 255, 255), stroke=6)
