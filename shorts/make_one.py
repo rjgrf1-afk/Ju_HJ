@@ -30,7 +30,7 @@ SHOW, REVEAL = 8.0, 3.0
 KINDS = {"number": 4, "hard": 1, "mirror": 1, "icon": 1, "color": 1}
 LABEL = "FIND THE ODD ONE"
 SPIN_DAYS_ID = (5,)  # 인도네시아 채널 착시는 토요일만 (12/14)
-PLACE_DAYS = (1, 4)  # 한국 채널 화·금 지명 가짜 찾기 (12/14)
+PLACE_DAYS = (0, 1, 2, 3, 4, 6)  # 12/17 채널 주인: 지식형을 늘리고 그림·착시는 줄이기 → 토요일 착시 빼고 매일 지명·맞춤법
 
 SUBJECTS = {
     "number": "{a} 사이에 다른 숫자 하나 🔢",

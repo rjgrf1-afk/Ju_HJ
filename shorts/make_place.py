@@ -46,11 +46,26 @@ THEMES = {
         "title": "서울에 없는 구 하나, 찾으면 서울 박사 🏙️",
     },
 }
+# 12/17 채널 주인 '지명 같은 건 좋다, 다른 콘텐츠로 늘려 봐' → 맞춤법 가짜 찾기 (research/2026-12-16.md)
+# 틀린 말 → 바른 말. 표준 표기가 하나뿐인 것만(복수 표준어·뜻이 다른 낱말이 되는 것 제외: 바램·우뢰·금슬 등 뺌)
+SPELLING = {"설겆이": "설거지", "몇일": "며칠", "금새": "금세", "눈꼽": "눈곱", "뵈요": "봬요", "오랫만": "오랜만",
+            "웬지": "왠지", "왠일": "웬일", "역활": "역할", "일부로": "일부러", "구지": "굳이", "깨끗히": "깨끗이",
+            "곰곰히": "곰곰이", "설레이다": "설레다", "갯수": "개수", "떡볶기": "떡볶이", "육계장": "육개장", "찌게": "찌개",
+            "배게": "베개", "무릎쓰다": "무릅쓰다", "짜집기": "짜깁기", "통채로": "통째로", "휴계실": "휴게실",
+            "잠구다": "잠그다", "담구다": "담그다", "치루다": "치르다", "헤메다": "헤매다", "아뭏든": "아무튼",
+            "윗어른": "웃어른", "웃니": "윗니", "쌍동이": "쌍둥이", "닥달": "닦달", "희안하다": "희한하다", "어의없다": "어이없다"}
+assert not set(SPELLING) & set(SPELLING.values()) and len(set(SPELLING.values())) == len(SPELLING)
+THEMES["spelling"] = {
+    "members": list(SPELLING.values()), "fakes": SPELLING, "pairs": True,
+    "q": "맞춤법이 틀린 말 하나", "sub": "바른 말 24개 + 틀린 말 1개",
+    "title": "틀린 말 하나, 찾으면 국어 박사 ✍️", "head": "틀린 말을 찾아라!",
+}
+
 for th in THEMES.values():
     assert not set(th["fakes"]) & set(th["members"]), "가짜 후보가 진짜 목록에 있음"
-    assert len(th["members"]) >= 24
+    assert len(th["members"]) >= 25
 
-TAILS = ["8초 안에 찾으면 지리 박사", "한 번에 찾으면 상위 1%", "점심시간 두뇌 테스트", "어르신도 함께 풀어 보세요"]
+TAILS = ["8초 안에 찾으면 상위 1%", "한 번에 찾으면 상위 1%", "점심시간 두뇌 테스트", "가족과 함께 풀어 보세요"]
 N = 5
 
 
@@ -82,11 +97,14 @@ def render_place_grid(r):
     return im, (cx, cy, cell * 0.62)
 
 
+ROTATION = ["gyeonggi", "spelling", "seoul", "spelling"]  # 12/17: 지명과 맞춤법을 번갈아
+
+
 def pick_theme(date):
-    """테마를 번갈아 쓰고, 최근 30일에 쓴 가짜는 다시 쓰지 않는다."""
+    """ROTATION 순서대로 쓰고, 최근 30일에 쓴 가짜는 다시 쓰지 않는다."""
     past = [m for m in O.recent_one_all(date, 30) if m.get("format") == "place"]
-    last = past[0]["rounds"][0]["theme"] if past else "seoul"
-    theme = "seoul" if last == "gyeonggi" else "gyeonggi"
+    n = len([m for m in past if m["date"] >= "2026-12-18"])  # 12/18부터 순환 시작(그 전은 지명 1편)
+    theme = ROTATION[n % len(ROTATION)]
     used = {m["rounds"][0]["fake"] for m in past}
     return theme, used
 
@@ -96,7 +114,8 @@ def build(rng, date, evening):
     th = THEMES[theme]
     fakes = [f for f in th["fakes"] if f not in used] or list(th["fakes"])
     fake = rng.choice(fakes)
-    members = rng.sample(th["members"], N * N - 1)
+    pool = [m for m in th["members"] if not (th.get("pairs") and m == th["fakes"][fake])]  # 바른 짝은 칸에 넣지 않음
+    members = rng.sample(pool, N * N - 1)
     last_eve = (S.recent_meta(date, days=1) or [None])[0]
     past = [(m["rounds"][-1]["answer_row"] - 1, m["rounds"][-1]["answer_col"] - 1, m["rounds"][-1]["grid"])
             for m in [evening, last_eve] if m]
@@ -112,7 +131,7 @@ def header_place(r):
     def head(base, theme, label):
         d = ImageDraw.Draw(base)
         S.draw_text(d, (S.W // 2, 125), S.CHANNEL, 40, (255, 255, 255, 200), stroke=0)
-        S.draw_text(d, (S.W // 2, 230), "가짜 하나를 찾아라!", 92, (255, 255, 255))
+        S.draw_text(d, (S.W // 2, 230), th.get("head", "가짜 하나를 찾아라!"), 92, (255, 255, 255))
         S.draw_text(d, (S.W // 2, 360), th["q"], 64, theme[2], stroke=6)
         d.rounded_rectangle((S.W // 2 - 270, 455, S.W // 2 + 270, 545), radius=45, fill=(0, 0, 0, 150))
         S.draw_text(d, (S.W // 2, 500), label, 46, (255, 255, 255), stroke=0)
@@ -123,15 +142,17 @@ def make_metadata(rng, date, r):
     th = THEMES[r["theme"]]
     seen = {m["title"] for m in O.recent_one_all(date, 30)}
     tails = [t for t in TAILS if f"【가짜 찾기】 {th['title']} | {t} #shorts" not in seen]
-    title = f"【가짜 찾기】 {th['title']} | {rng.choice(tails or TAILS)} #shorts"
-    desc = [f"{th['sub'].split(' + ')[0]} 사이에 다른 지역 이름이 하나 숨어 있어요. 8초 안에 찾아보세요! 🔍",
-            "찾으셨으면 댓글로 '찾았다'를 남겨 주세요 👇 가족·친구와 TV로 함께 풀어도 좋아요.",
-            f"{S.CHANNEL}에서 매일 낮 12시 한 문제, 저녁 8시 3단계 문제가 올라옵니다.",
-            "", "#shorts #두뇌퀴즈 #지리퀴즈 #치매예방 #눈썰미 #두뇌게임"]
+    title = f"【{'맞춤법 찾기' if r['theme'] == 'spelling' else '가짜 찾기'}】 {th['title']} | {rng.choice(tails or TAILS)} #shorts"
+    spell = r["theme"] == "spelling"
+    what = "틀린 맞춤법이" if spell else "다른 지역 이름이"
+    desc = [f"{th['sub'].split(' + ')[0]} 사이에 {what} 하나 숨어 있어요. 8초 안에 찾아보세요! 🔍",
+            "찾으셨으면 정답 칸(예: B3)을 댓글로 남겨 주세요 👇 가족·친구와 TV로 함께 풀어도 좋아요.",
+            f"{S.CHANNEL}에서 매일 낮 12시 지식 퀴즈, 저녁 8시 3단계 문제가 올라옵니다.",
+            "", "#shorts #두뇌퀴즈 " + ("#맞춤법퀴즈 #우리말" if spell else "#지리퀴즈") + " #치매예방 #눈썰미 #두뇌게임"]
     return {
         "date": date, "format": "place", "title": title[:100], "description": "\n".join(desc),
         "defaultLanguage": "ko", "defaultAudioLanguage": "ko",
-        "tags": ["두뇌퀴즈", "지리퀴즈", "치매예방", "눈썰미", "두뇌게임", "상식퀴즈", "가짜찾기"],
+        "tags": ["두뇌퀴즈", "맞춤법퀴즈" if spell else "지리퀴즈", "치매예방", "눈썰미", "두뇌게임", "상식퀴즈", "가짜찾기"],
         "categoryId": "24", "madeForKids": False, "containsSyntheticMedia": False, "style": "text",
         "rounds": [{"kind": "place", "theme": r["theme"], "fake": r["fake"], "where": r["where"], "grid": N,
                     "cells": r["cells"], "answer_row": r["answer"] // N + 1, "answer_col": r["answer"] % N + 1}],
@@ -167,7 +188,7 @@ def main(date, force=False):
     for k, frame in enumerate(S.make_round_frames(r, grid, ans, bg, theme, O.SHOW, O.REVEAL, header_place(r))):
         if k >= show_n:  # 정답 장면: 어디 지명인지 한 줄
             d = ImageDraw.Draw(frame)
-            line = f"{r['fake']}는 {r['where']}"
+            line = f"{r['fake']}(×) → {r['where']}(○)" if r["theme"] == "spelling" else f"{r['fake']}는 {r['where']}"
             S.draw_text(d, (S.W // 2, S.GRID_Y + S.GRID_SIZE + 340), line, 66 if len(line) <= 13 else 54, (255, 255, 255), stroke=6)
         rgb = frame.convert("RGB")
         if k == int(0.5 * S.FPS):
@@ -179,4 +200,4 @@ def main(date, force=False):
     wav.unlink()
     meta = make_metadata(rng, date, r) | uploaded
     old.write_text(json.dumps(meta, ensure_ascii=False, indent=2))
-    print(f"완료: {mp4} ({O.SHOW + O.REVEAL:.0f}초, 지명)  제목: {meta['title']}  정답: {r['fake']} ({r['where']})")
+    print(f"완료: {mp4} ({O.SHOW + O.REVEAL:.0f}초, {r["theme"]})  제목: {meta['title']}  정답: {r['fake']} ({r['where']})")
