@@ -61,18 +61,65 @@ THEMES["spelling"] = {
     "title": "틀린 말 하나, 찾으면 국어 박사 ✍️", "head": "틀린 말을 찾아라!",
 }
 
+# 12/17 채널 주인 '경기도·서울만 돌리면 질린다' → 도 단위 지명 6곳(4×4) + 세계의 수도 추가.
+# 2026년 12월 행정구역 기준. 가짜는 그 도에 같은 이름이 없는 다른 시·도의 시·군(같은 이름이 여러 도에 있는 '고성' 등은 가짜로 쓰지 않음).
+def _prov(name, short, sigun, fakes):
+    return {"members": sigun, "fakes": fakes, "n": 4,
+            "q": f"{name}가 아닌 곳 하나" if name[-1] in "도" else f"{name}이 아닌 곳 하나",
+            "sub": f"{short} 시·군 15개 + 가짜 1개", "title": f"{name}에 없는 시·군 하나, 찾으면 지리 박사 🗺️"}
+
+
+THEMES["busan"] = {"members": [g + "구" for g in ["중", "서", "동", "영도", "부산진", "동래", "남", "북", "해운대", "사하",
+                                                 "금정", "강서", "연제", "수영", "사상"]] + ["기장군"],
+                   "fakes": {"수성구": "대구", "달서구": "대구", "부평구": "인천", "유성구": "대전", "광산구": "광주", "울주군": "울산", "달성군": "대구"},
+                   "n": 4, "q": "부산에 없는 구·군 하나", "sub": "부산 구·군 15개 + 가짜 1개", "title": "부산에 없는 구·군 하나, 찾으면 부산 박사 🌊"}
+THEMES["chungnam"] = _prov("충청남도", "충남", [c + "시" for c in ["천안", "공주", "보령", "아산", "서산", "논산", "계룡", "당진"]]
+                           + [g + "군" for g in ["금산", "부여", "서천", "청양", "홍성", "예산", "태안"]],
+                           {"진천군": "충청북도", "옥천군": "충청북도", "청주시": "충청북도", "무주군": "전북특별자치도", "세종시": "세종특별자치시"})
+THEMES["gangwon"] = _prov("강원도", "강원", [c + "시" for c in ["춘천", "원주", "강릉", "동해", "태백", "속초", "삼척"]]
+                          + [g + "군" for g in ["홍천", "횡성", "영월", "평창", "정선", "철원", "화천", "양구", "인제", "고성", "양양"]],
+                          {"가평군": "경기도", "연천군": "경기도", "포천시": "경기도", "단양군": "충청북도", "울진군": "경상북도"})
+THEMES["gyeongbuk"] = _prov("경상북도", "경북", [c + "시" for c in ["포항", "경주", "김천", "안동", "구미", "영주", "영천", "상주", "문경", "경산"]]
+                            + [g + "군" for g in ["의성", "청송", "영양", "영덕", "청도", "고령", "성주", "칠곡", "예천", "봉화", "울진", "울릉"]],
+                            {"창녕군": "경상남도", "거창군": "경상남도", "단양군": "충청북도", "영동군": "충청북도", "군위군": "대구 (2023년부터)"})
+THEMES["jeonnam"] = _prov("전라남도", "전남", [c + "시" for c in ["목포", "여수", "순천", "나주", "광양"]]
+                          + [g + "군" for g in ["담양", "곡성", "구례", "고흥", "보성", "화순", "장흥", "강진", "해남", "영암", "무안",
+                                               "함평", "영광", "장성", "완도", "진도", "신안"]],
+                          {"남원시": "전북특별자치도", "고창군": "전북특별자치도", "순창군": "전북특별자치도", "하동군": "경상남도", "남해군": "경상남도"})
+THEMES["gyeongnam"] = _prov("경상남도", "경남", [c + "시" for c in ["창원", "진주", "통영", "사천", "김해", "밀양", "거제", "양산"]]
+                            + [g + "군" for g in ["의령", "함안", "창녕", "고성", "남해", "하동", "산청", "함양", "거창", "합천"]],
+                            {"구례군": "전라남도", "고령군": "경상북도", "성주군": "경상북도", "기장군": "부산", "울주군": "울산"})
+# 세계의 수도: 수도 이전 중이거나 논란 있는 곳(자카르타·베른·암스테르담·워싱턴 표기 등)은 뺌
+THEMES["capital"] = {"members": ["도쿄", "베이징", "파리", "런던", "로마", "마드리드", "베를린", "모스크바", "카이로", "방콕", "하노이",
+                                 "마닐라", "뉴델리", "오타와", "캔버라", "아테네", "리스본", "빈", "프라하", "바르샤바", "스톡홀름", "오슬로",
+                                 "헬싱키", "더블린", "앙카라", "테헤란", "리야드", "나이로비", "리마", "서울", "브뤼셀", "코펜하겐", "하바나"],
+                     "fakes": {"시드니": "호주 수도는 캔버라", "멜버른": "호주 수도는 캔버라", "이스탄불": "튀르키예 수도는 앙카라",
+                               "상하이": "중국 수도는 베이징", "오사카": "일본 수도는 도쿄", "뉴욕": "미국 수도는 워싱턴 D.C.",
+                               "토론토": "캐나다 수도는 오타와", "밴쿠버": "캐나다 수도는 오타와", "밀라노": "이탈리아 수도는 로마",
+                               "바르셀로나": "스페인 수도는 마드리드", "뭄바이": "인도 수도는 뉴델리", "호찌민": "베트남 수도는 하노이",
+                               "두바이": "UAE 수도는 아부다비", "부산": "한국 수도는 서울"},
+                     "line": "{fake}(×) · {where}",
+                     "q": "수도가 아닌 도시 하나", "sub": "나라의 수도 24개 + 가짜 1개", "head": "가짜 수도를 찾아라!",
+                     "title": "나라의 수도가 아닌 도시 하나, 찾으면 세계 박사 🌏"}
+
 for th in THEMES.values():
     assert not set(th["fakes"]) & set(th["members"]), "가짜 후보가 진짜 목록에 있음"
-    assert len(th["members"]) >= 25
+    assert len(th["members"]) >= th.get("n", 5) ** 2 - 1
+
+
+def josa(word):
+    """받침 있으면 '은', 없으면 '는'."""
+    c = word[-1]
+    return "은" if "가" <= c <= "힣" and (ord(c) - 0xAC00) % 28 else "는"
 
 TAILS = ["8초 안에 찾으면 상위 1%", "한 번에 찾으면 상위 1%", "점심시간 두뇌 테스트", "가족과 함께 풀어 보세요"]
-N = 5
+N = 5  # 기본 격자 (도 단위 지명은 4×4)
 
 
 def place_img(text, size):
     """칸 하나에 지명을 크게. 글자 수에 맞춰 크기를 줄인다."""
     im = Image.new("RGBA", (240, 240), (0, 0, 0, 0))
-    font = S.ko_font({2: 86, 3: 76, 4: 60}.get(len(text), 50))
+    font = S.ko_font({1: 86, 2: 86, 3: 76, 4: 60}.get(len(text), 50))
     d = ImageDraw.Draw(im)
     d.text((120, 122), text, font=font, fill=S.ICON_COLOR, anchor="mm", stroke_width=2, stroke_fill=S.ICON_COLOR)
     return im.resize((size, size), Image.LANCZOS)
@@ -97,15 +144,23 @@ def render_place_grid(r):
     return im, (cx, cy, cell * 0.62)
 
 
-ROTATION = ["gyeonggi", "ox", "spelling", "seoul", "ox", "spelling"]  # 12/17: 지명·O/X·맞춤법을 주 2회씩
+ROTATION = ["place", "ox", "spelling", "place", "ox", "spelling"]  # 12/17: 지명·O/X·맞춤법을 주 2회씩
+PLACE_THEMES = ["gyeonggi", "capital", "gyeongbuk", "seoul", "jeonnam", "chungnam", "busan", "gangwon", "gyeongnam"]
 
 
 def pick_theme(date):
-    """ROTATION 순서대로 쓰고, 최근 30일에 쓴 가짜는 다시 쓰지 않는다."""
-    past = [m for m in O.recent_one_all(date, 30) if m.get("format") in ("place", "ox")]
-    n = len([m for m in past if m["date"] >= "2026-12-18"])  # 12/18부터 순환 시작(그 전은 지명 1편)
-    theme = ROTATION[n % len(ROTATION)]
+    """ROTATION 순서대로 종류를 고르고, 지명은 가장 오래 안 쓴 지역으로. 최근 60일에 쓴 가짜는 다시 쓰지 않는다."""
+    past = [m for m in O.recent_one_all(date, 60) if m.get("format") in ("place", "ox")]
+    n = len([m for m in past if m["date"] >= "2026-12-18"])  # 12/18부터 순환 시작
+    kind = ROTATION[n % len(ROTATION)]
     used = {m["rounds"][0]["fake"] for m in past if m.get("format") == "place"}
+    if kind != "place":
+        return kind, used
+    last = {}
+    for m in past:  # 어제가 맨 앞
+        if m.get("format") == "place":
+            last.setdefault(m["rounds"][0]["theme"], m["date"])
+    theme = min(PLACE_THEMES, key=lambda t: (last.get(t, ""), PLACE_THEMES.index(t)))
     return theme, used
 
 
@@ -115,14 +170,15 @@ def build(rng, date, evening):
     fakes = [f for f in th["fakes"] if f not in used] or list(th["fakes"])
     fake = rng.choice(fakes)
     pool = [m for m in th["members"] if not (th.get("pairs") and m == th["fakes"][fake])]  # 바른 짝은 칸에 넣지 않음
-    members = rng.sample(pool, N * N - 1)
+    n = th.get("n", N)
+    members = rng.sample(pool, n * n - 1)
     last_eve = (S.recent_meta(date, days=1) or [None])[0]
     past = [(m["rounds"][-1]["answer_row"] - 1, m["rounds"][-1]["answer_col"] - 1, m["rounds"][-1]["grid"])
             for m in [evening, last_eve] if m]
-    ans = S.pick_answer(rng, N, past)
+    ans = S.pick_answer(rng, n, past)
     cells = members[:ans] + [fake] + members[ans:]
     return {"kind": "place", "theme": theme, "fake": fake, "where": th["fakes"][fake], "cells": cells,
-            "n": N, "answer": ans, "pair": None, "label": th["sub"]}
+            "n": n, "answer": ans, "pair": None, "label": th["sub"]}
 
 
 def header_place(r):
@@ -154,8 +210,8 @@ def make_metadata(rng, date, r):
         "defaultLanguage": "ko", "defaultAudioLanguage": "ko",
         "tags": ["두뇌퀴즈", "맞춤법퀴즈" if spell else "지리퀴즈", "치매예방", "눈썰미", "두뇌게임", "상식퀴즈", "가짜찾기"],
         "categoryId": "24", "madeForKids": False, "containsSyntheticMedia": False, "style": "text",
-        "rounds": [{"kind": "place", "theme": r["theme"], "fake": r["fake"], "where": r["where"], "grid": N,
-                    "cells": r["cells"], "answer_row": r["answer"] // N + 1, "answer_col": r["answer"] % N + 1}],
+        "rounds": [{"kind": "place", "theme": r["theme"], "fake": r["fake"], "where": r["where"], "grid": r["n"],
+                    "cells": r["cells"], "answer_row": r["answer"] // r["n"] + 1, "answer_col": r["answer"] % r["n"] + 1}],
     }
 
 
@@ -191,8 +247,14 @@ def main(date, force=False):
     for k, frame in enumerate(S.make_round_frames(r, grid, ans, bg, theme, O.SHOW, O.REVEAL, header_place(r))):
         if k >= show_n:  # 정답 장면: 어디 지명인지 한 줄
             d = ImageDraw.Draw(frame)
-            line = f"{r['fake']}(×) → {r['where']}(○)" if r["theme"] == "spelling" else f"{r['fake']}는 {r['where']}"
-            S.draw_text(d, (S.W // 2, S.GRID_Y + S.GRID_SIZE + 340), line, 66 if len(line) <= 13 else 54, (255, 255, 255), stroke=6)
+            th = THEMES[r["theme"]]
+            if r["theme"] == "spelling":
+                line = f"{r['fake']}(×) → {r['where']}(○)"
+            elif "line" in th:
+                line = th["line"].format(fake=r["fake"], where=r["where"])
+            else:
+                line = f"{r['fake']}{josa(r['fake'])} {r['where']}"
+            S.draw_text(d, (S.W // 2, S.GRID_Y + S.GRID_SIZE + 340), line, min(66, int(960 / max(1, len(line)))), (255, 255, 255), stroke=6)
         rgb = frame.convert("RGB")
         if k == int(0.5 * S.FPS):
             rgb.save(out / "cover.jpg", quality=90)
