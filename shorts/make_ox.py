@@ -63,12 +63,21 @@ BLUE, RED = (50, 120, 255), (235, 60, 60)
 CARD = (90, 470, S.W - 90, 980)
 
 
+# 12/18 연구: 잘된 상식 편은 제목에 '놀라운 사실 하나'. 'O인데 의외인' 문제를 첫 문제·제목으로 쓴다
+SURPRISE = {"아기는 어른보다\n뼈 개수가 많다", "기린의 목뼈 개수는\n사람과 같다", "금성은 수성보다\n뜨겁다",
+            "문어는\n심장이 3개다", "바나나는\n나무가 아닌 풀에서\n자란다", "코끼리는\n점프를 못 한다",
+            "식물학으로 보면\n토마토는 열매다", "소리는 공기보다\n물속에서\n더 빨리 퍼진다"}
+
+
 def pick(rng, date):
     past = [m for m in O.recent_one_all(date, 60) if m.get("format") == "ox"]
     used = {q for m in past for q in m.get("questions", [])}
     pool = [o for o in OX if o[0] not in used] or OX
+    lead = [o for o in pool if o[0] in SURPRISE] or pool
     for _ in range(200):
-        qs = rng.sample(pool, NQ)
+        first = rng.choice(lead)
+        rest = rng.sample([o for o in pool if o is not first], NQ - 1)
+        qs = [first] + rest
         if len({q[1] for q in qs}) == 2:  # O와 X가 섞이게
             return qs
     return rng.sample(OX, NQ)
