@@ -4,3 +4,5 @@ audio.wav
 # 채널 주인 목소리 녹음·복제 시험 파일은 저장소에 올리지 않음
 voice_*.m4a
 voice_*.wav
+shorts/story/*/voice/
+shorts/output_story/

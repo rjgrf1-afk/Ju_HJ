@@ -136,3 +136,12 @@
 - 설치 메모: torch는 PyPI에서, setuptools<81 필요(워터마크 모듈이 pkg_resources 사용). 결과물에는 들리지 않는 워터마크가 들어감.
 - **12/20 채널 주인 결정: "이 목소리로 가자" — 해설은 이 복제 목소리로 확정.** 참조 구간은 샘플 4.6~17.4초. 샘플 원본은 저장소 밖에 있으니 세션이 바뀌면 채널 주인에게 다시 받아야 함.
 - 새 채널 토큰 환경 변수 이름: `YT_REFRESH_TOKEN_STORY` (NS_CHANNEL=story).
+
+## 12/20 새 채널 '한 사람 이야기' (채널 주인 결정: 이름 '한 사람 이야기', 첫 인물 제프리 힌턴)
+- 만드는 법: `shorts/story/make_story.py` 맨 위 설명 참고. 대본 `shorts/story/<slug>/script.json`(장면 → 줄, big=화면 큰 글씨, icon=Material 아이콘, net=신경망 그림, sources=출처).
+- 목소리: `shorts/story/voice.py`(별도 가상환경, 12/20 해설 목소리 시험 항목 참고). 줄마다 받아쓰기 점수(voice/check.json) 0.9 미만이면 다시 만듦. 숫자는 speak.py가 한글로 풀어 읽힘.
+- 한글 글꼴: 새 컨테이너엔 나눔 글꼴이 없을 수 있음 → `apt-get install -y fonts-nanum fonts-nanum-extra`.
+- 결과 `shorts/output_story/<slug>/`(video.mp4·thumb.jpg·metadata.json)는 용량 때문에 저장소에 올리지 않음(.gitignore). 목소리 파일도 올리지 않음.
+- 사실 확인 원칙: 출처 둘 이상이 맞는 것만 대본에 넣는다. 힌턴 편에서 뺀 것(출처 부족): '2005년 이후 앉지 못함', '군사 연구비가 싫어 캐나다로 감', '경매 때 바닥에 앉음'.
+- 설명란에 'AI 합성 목소리' 고지, 업로드 때 containsSyntheticMedia=true.
+- 2일차(검증·업로드): 영상을 처음부터 끝까지 프레임으로 확인, 대본 사실 재확인, 토큰 `YT_REFRESH_TOKEN_STORY`로 업로드(채널 이름 '한 사람 이야기' 확인 후).
