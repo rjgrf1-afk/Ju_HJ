@@ -176,7 +176,8 @@ TAILS = ["3개 다 맞히면 상식 박사", "어른도 자주 틀려요", "가�
 def make_metadata(rng, date, qs):
     seen = {m["title"] for m in O.recent_one_all(date, 30)}
     tails = [t for t in TAILS if not any(t in s for s in seen)] or TAILS
-    title = f"【O X 퀴즈】 {qs[0][3]}? 외 2문제 🧠 | {rng.choice(tails)} #shorts"
+    # 12/21 주간 결정: 지식형 제목은 머리말 없이 질문으로 끝낸다(research/2026-12-19.md)
+    title = f"{qs[0][3]}, O일까 X일까? 🧠 외 2문제 | {rng.choice(tails)} #shorts"
     desc = ["우리가 흔히 잘못 알고 있는 상식, O일까요 X일까요? 5초 안에 골라 보세요! 🧠",
             "몇 개 맞혔는지 댓글로 남겨 주세요 👇 가족·친구와 함께 풀어도 좋아요.",
             f"{S.CHANNEL}에서 매일 낮 12시 지식 퀴즈, 저녁 8시 3단계 문제가 올라옵니다.",

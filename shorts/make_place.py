@@ -10,6 +10,7 @@
 결과: shorts/output_one/<날짜>/ (format "place")
 """
 import json
+import re
 import random
 import subprocess
 from datetime import datetime
@@ -127,6 +128,21 @@ def josa(word):
     c = word[-1]
     return "은" if "가" <= c <= "힣" and (ord(c) - 0xAC00) % 28 else "는"
 
+def question_title(t, theme):
+    """12/21 주간 결정: 지식형 제목을 질문형으로('가짜 1개 찾으면 지리 박사, 경기도에 없는 시는?').
+    근거 research/2026-12-19.md — 비교 채널에서 '…는?' 질문 제목 편당 3.2만 vs 0.6만, '박사' 4.7만 vs 2.5만."""
+    if theme == "spelling":
+        return "가짜 1개 찾으면 국어 박사, 맞춤법이 틀린 말은? ✍️"
+    if theme == "capital":
+        return "틀린 짝 1개 찾으면 세계 박사, 수도가 아닌 곳은? 🌏"
+    m = re.match(r"(.+?) 하나, 찾으면 (\S+ 박사) (\S+)$", t)
+    if not m:
+        return t
+    last = m.group(1)[-1]
+    eun = "은" if "가" <= last <= "힣" and (ord(last) - 0xAC00) % 28 else "는"
+    return f"가짜 1개 찾으면 {m.group(2)}, {m.group(1)}{eun}? {m.group(3)}"
+
+
 TAILS = ["8초 안에 찾으면 상위 1%", "한 번에 찾으면 상위 1%", "점심시간 두뇌 테스트", "가족과 함께 풀어 보세요"]
 N = 4  # 12/17 채널 주인 '5×5는 헷갈린다' → 기본 4×4 (나라-수도는 3×3)
 
@@ -220,8 +236,9 @@ def header_place(r):
 def make_metadata(rng, date, r):
     th = THEMES[r["theme"]]
     seen = {m["title"] for m in O.recent_one_all(date, 30)}
-    tails = [t for t in TAILS if f"【가짜 찾기】 {th['title']} | {t} #shorts" not in seen]
-    title = f"【{'맞춤법 찾기' if r['theme'] == 'spelling' else '가짜 찾기'}】 {th['title']} | {rng.choice(tails or TAILS)} #shorts"
+    head = question_title(th["title"], r["theme"])
+    tails = [t for t in TAILS if f"{head} | {t} #shorts" not in seen]
+    title = f"{head} | {rng.choice(tails or TAILS)} #shorts"
     spell = r["theme"] == "spelling"
     what = "틀린 맞춤법이" if spell else "다른 지역 이름이"
     desc = [f"{th['sub'].split(' + ')[0]} 사이에 {what} 하나 숨어 있어요. 8초 안에 찾아보세요! 🔍",
