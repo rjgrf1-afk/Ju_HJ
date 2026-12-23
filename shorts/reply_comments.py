@@ -2,9 +2,11 @@
 
   python3 shorts/reply_comments.py --list [--days 7]   # 아직 우리가 답하지 않은 댓글 보기
   python3 shorts/reply_comments.py --post replies.json  # {"댓글ID": "답글", ...} 올리기
+  python3 shorts/reply_comments.py --hide 댓글ID [댓글ID ...]  # 욕설 댓글 숨기기(12/23 채널 주인: '욕댓글은 블러나 지우자')
 
 규칙: 우리 채널 영상의 댓글에만 쓴다(다른 채널 금지). 답글은 Claude가 댓글마다 직접 쓴다(같은 문구 반복 금지).
 링크·개인정보 금지. 욕설·광고·스팸 댓글에는 답하지 않는다. 올린 답글은 replies/<날짜>.json에 남긴다.
+욕설 댓글은 --hide로 '거부'(공개 화면에서 숨김) 처리하고 replies/hidden.json에 남긴다. 거부한 댓글은 YouTube 스튜디오에서 되돌릴 수 있다.
 """
 import argparse
 import json
@@ -57,6 +59,7 @@ def main():
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--days", type=int, default=7)
     ap.add_argument("--post")
+    ap.add_argument("--hide", nargs="+", metavar="COMMENT_ID")
     a = ap.parse_args()
     headers = {"Authorization": f"Bearer {access_token()}"}
     if a.list:
@@ -83,6 +86,18 @@ def main():
             print(f"{cid}: " + ("답글 완료" if ok else f"실패 ({r.status_code}: {r.json().get('error', {}).get('message', '')})"))
             if ok:
                 log[cid] = text
+        log_path.write_text(json.dumps(log, ensure_ascii=False, indent=1))
+
+    if a.hide:
+        LOG_DIR.mkdir(exist_ok=True)
+        log_path = LOG_DIR / "hidden.json"
+        log = json.loads(log_path.read_text()) if log_path.exists() else {}
+        for cid in a.hide:
+            r = requests.post(f"{API}/comments/setModerationStatus", params={"id": cid, "moderationStatus": "rejected"},
+                              headers=headers, timeout=30)
+            print(f"{cid}: " + ("숨김 완료" if r.ok else f"실패 ({r.status_code}: {r.json().get('error', {}).get('message', '')})"))
+            if r.ok:
+                log[cid] = f"{datetime.now(timezone(timedelta(hours=9))):%Y-%m-%d} 욕설"
         log_path.write_text(json.dumps(log, ensure_ascii=False, indent=1))
 
 

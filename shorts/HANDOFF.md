@@ -140,6 +140,9 @@
 - **12/20 채널 주인 결정: "이 목소리로 가자" — 해설은 이 복제 목소리로 확정.** 참조 구간은 샘플 4.6~17.4초. 샘플 원본은 저장소 밖에 있으니 세션이 바뀌면 채널 주인에게 다시 받아야 함.
 - 새 채널 토큰 환경 변수 이름: `YT_REFRESH_TOKEN_STORY` (NS_CHANNEL=story).
 
+## 12/23 채널 주인 지시: 욕설 댓글은 숨기기
+- '욕댓글은 블러나 지우자' → `python3 shorts/reply_comments.py --hide <댓글ID>`로 '거부'(공개 화면에서 숨김, 스튜디오에서 되돌릴 수 있음). 기록은 shorts/replies/hidden.json. 이모지뿐인 댓글·광고는 욕설이 아니면 그대로 둠(광고·스팸은 숨겨도 됨).
+
 ## 12/20 새 채널 '한 사람 이야기' (채널 주인 결정: 이름 '한 사람 이야기', 첫 인물 제프리 힌턴)
 - 만드는 법: `shorts/story/make_story.py` 맨 위 설명 참고. 대본 `shorts/story/<slug>/script.json`(장면 → 줄, big=화면 큰 글씨, icon=Material 아이콘, net=신경망 그림, sources=출처).
 - 목소리: `shorts/story/voice.py`(별도 가상환경, 12/20 해설 목소리 시험 항목 참고). 줄마다 받아쓰기 점수(voice/check.json) 0.9 미만이면 다시 만듦. 숫자는 speak.py가 한글로 풀어 읽힘.
