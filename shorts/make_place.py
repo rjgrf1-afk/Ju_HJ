@@ -204,6 +204,7 @@ def pick_theme(date):
 def build(rng, date, evening):
     theme, used = pick_theme(date)
     th = THEMES[theme]
+    used = used | set((evening or {}).get("fakes", []))  # 같은 날 저녁 '틀린 이름'에 나온 말은 낮 맞춤법에 쓰지 않는다
     fakes = [f for f in th["fakes"] if f not in used] or list(th["fakes"])
     fake = rng.choice(fakes)
     pool = [m for m in th["members"] if not (th.get("pairs") and m == th["fakes"][fake])]  # 바른 짝은 칸에 넣지 않음
@@ -243,7 +244,7 @@ def make_metadata(rng, date, r):
     what = "틀린 맞춤법이" if spell else "다른 지역 이름이"
     desc = [f"{th['sub'].split(' + ')[0]} 사이에 {what} 하나 숨어 있어요. 8초 안에 찾아보세요! 🔍",
             "찾으셨으면 정답 칸(예: B3)을 댓글로 남겨 주세요 👇 가족·친구와 TV로 함께 풀어도 좋아요.",
-            f"{S.CHANNEL}에서 매일 낮 12시 지식 퀴즈, 저녁 8시 3단계 문제가 올라옵니다.",
+            f"{S.CHANNEL}에서 매일 낮 12시 지식 퀴즈, 저녁 8시 틀린 이름 찾기가 올라옵니다.",
             "", "#shorts #두뇌퀴즈 " + ("#맞춤법퀴즈 #우리말" if spell else "#지리퀴즈") + " #치매예방 #눈썰미 #두뇌게임"]
     return {
         "date": date, "format": "place", "title": title[:100], "description": "\n".join(desc),

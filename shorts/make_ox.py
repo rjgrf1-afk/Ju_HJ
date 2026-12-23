@@ -180,7 +180,7 @@ def make_metadata(rng, date, qs):
     title = f"{qs[0][3]}, O일까 X일까? 🧠 외 2문제 | {rng.choice(tails)} #shorts"
     desc = ["우리가 흔히 잘못 알고 있는 상식, O일까요 X일까요? 5초 안에 골라 보세요! 🧠",
             "몇 개 맞혔는지 댓글로 남겨 주세요 👇 가족·친구와 함께 풀어도 좋아요.",
-            f"{S.CHANNEL}에서 매일 낮 12시 지식 퀴즈, 저녁 8시 3단계 문제가 올라옵니다.",
+            f"{S.CHANNEL}에서 매일 낮 12시 지식 퀴즈, 저녁 8시 틀린 이름 찾기가 올라옵니다.",
             "", "#shorts #OX퀴즈 #상식퀴즈 #두뇌퀴즈 #과학상식 #치매예방"]
     return {
         "date": date, "format": "ox", "title": title[:100], "description": "\n".join(desc),

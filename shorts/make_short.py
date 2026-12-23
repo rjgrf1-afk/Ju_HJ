@@ -875,6 +875,12 @@ def main():
     if uploaded.get("videoId") and not args.force:
         raise SystemExit(f"{args.date} 영상은 이미 올렸습니다 ({uploaded['videoId']}). 다시 만들려면 --force")
 
+    # 12/23 채널 주인: '다른 것 하나 찾기'를 대신할 메인 → 12/24부터 '글자가 틀린 이름 3개' (make_names.py). 되돌리려면 이 네 줄만 빼면 된다
+    if CHN.CH == "ko" and args.date >= "2026-12-24":
+        import make_names
+        make_names.main(args.date, uploaded)
+        return
+
     rng = random.Random(f"nunsseulmi-{CHN.SEED}{args.date}")
     history = json.loads(HISTORY.read_text()) if HISTORY.exists() else {}
     used = {p for d, ps in history.items() if d != args.date for p in ps}
