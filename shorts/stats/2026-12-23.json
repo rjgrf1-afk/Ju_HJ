@@ -1,9 +1,9 @@
 {
- "collectedAt": "2026-12-23T09:32:59+09:00",
+ "collectedAt": "2026-12-23T14:12:26+09:00",
  "channel": {
   "subscribers": 79,
-  "videos": 121,
-  "views": 133126
+  "videos": 122,
+  "views": 133334
  },
  "daily": [
   {
@@ -457,20 +457,20 @@
    }
   },
   {
-   "id": "czZu_4A6Ils",
-   "title": "【다른 하나 찾기】 청록 49칸 중 딱 한 칸만 색이 달라요 🎨 | 마지막 문제에서 다들 멈춰요 #shorts",
-   "publishedAt": "2026-11-04T09:00:05Z",
+   "id": "m3mmojg08gM",
+   "title": "【다른 하나 찾기】 66 사이에 다른 숫자 하나 🔢 | 점심시간 눈썰미 테스트 #shorts",
+   "publishedAt": "2026-11-04T03:00:10Z",
    "privacyStatus": "public",
-   "views": 14,
-   "likes": 0,
-   "comments": 0,
+   "views": 1093,
+   "likes": 8,
+   "comments": 2,
    "analytics": {
-    "views": 14,
-    "estimatedMinutesWatched": 2,
-    "averageViewDuration": 22,
-    "averageViewPercentage": 83.43,
-    "likes": 0,
-    "comments": 0,
+    "views": 1093,
+    "estimatedMinutesWatched": 167,
+    "averageViewDuration": 21,
+    "averageViewPercentage": 177.04,
+    "likes": 8,
+    "comments": 1,
     "shares": 0,
     "subscribersGained": 0,
     "subscribersLost": 0
@@ -2183,7 +2183,7 @@
    "privacyStatus": "public",
    "views": 1387,
    "likes": 5,
-   "comments": 2,
+   "comments": 0,
    "analytics": {
     "views": 1387,
     "estimatedMinutesWatched": 168,
@@ -2301,7 +2301,7 @@
    "title": "【착시】 시계 방향? 반시계 방향? 보는 사람마다 달라요 🌀 | 처음엔 어느 쪽이었나요? #shorts",
    "publishedAt": "2026-12-19T03:00:16Z",
    "privacyStatus": "public",
-   "views": 1593,
+   "views": 1596,
    "likes": 0,
    "comments": 0,
    "analytics": {
@@ -2341,7 +2341,7 @@
    "title": "【O X 퀴즈】 아기는 어른보다 뼈가 많다? 외 2문제 🧠 | 3개 다 맞히면 상식 박사 #shorts",
    "publishedAt": "2026-12-20T03:00:08Z",
    "privacyStatus": "public",
-   "views": 1002,
+   "views": 1001,
    "likes": 5,
    "comments": 0,
    "analytics": {
@@ -2361,7 +2361,7 @@
    "title": "【다른 하나 찾기】 웃는 얼굴 64개 중 딱 하나가 달라요 🙂 | 마지막 문제에서 다들 멈춰요 #shorts",
    "publishedAt": "2026-12-20T11:00:00Z",
    "privacyStatus": "public",
-   "views": 1016,
+   "views": 1018,
    "likes": 7,
    "comments": 2,
    "analytics": {
@@ -2381,7 +2381,7 @@
    "title": "【맞춤법 찾기】 틀린 말 하나, 찾으면 국어 박사 ✍️ | 한 번에 찾으면 상위 1% #shorts",
    "publishedAt": "2026-12-21T03:00:08Z",
    "privacyStatus": "public",
-   "views": 583,
+   "views": 637,
    "likes": 1,
    "comments": 0,
    "analytics": {
@@ -2401,7 +2401,7 @@
    "title": "【다른 하나 찾기】 해 아이콘 64개 중 딱 하나가 달라요 👀 | 몇 단계까지 보이세요? #shorts",
    "publishedAt": "2026-12-21T11:00:34Z",
    "privacyStatus": "public",
-   "views": 202,
+   "views": 219,
    "likes": 0,
    "comments": 0,
    "analytics": null
@@ -2411,7 +2411,7 @@
    "title": "가짜 1개 찾으면 서울 박사, 서울에 없는 구는? 🏙️ | 점심시간 두뇌 테스트 #shorts",
    "publishedAt": "2026-12-22T03:00:11Z",
    "privacyStatus": "public",
-   "views": 78,
+   "views": 84,
    "likes": 1,
    "comments": 0,
    "analytics": null
@@ -2421,17 +2421,27 @@
    "title": "【다른 하나 찾기】 주황 네모 36개 중 딱 하나만 색이 달라요 🎨 | 3단계까지 찾을 수 있나요? #shorts",
    "publishedAt": "2026-12-22T11:00:03Z",
    "privacyStatus": "public",
-   "views": 58,
+   "views": 77,
    "likes": 1,
+   "comments": 0,
+   "analytics": null
+  },
+  {
+   "id": "xDyuoSTMKC8",
+   "title": "【다른 하나 찾기】 쥐 64개 중 하나만 좌우가 뒤집혀 있어요 🐀 | 몇 단계까지 보이세요? #shorts",
+   "publishedAt": "2026-12-23T00:32:46Z",
+   "privacyStatus": "private",
+   "views": 0,
+   "likes": 0,
    "comments": 0,
    "analytics": null
   },
   {
    "id": "oY1zk52B5kQ",
    "title": "바나나는 풀에서 자란다, O일까 X일까? 🧠 외 2문제 | 몇 개 맞혔는지 댓글로 #shorts",
-   "publishedAt": "2026-12-23T00:32:38Z",
-   "privacyStatus": "private",
-   "views": 0,
+   "publishedAt": "2026-12-23T03:00:37Z",
+   "privacyStatus": "public",
+   "views": 4,
    "likes": 0,
    "comments": 0,
    "analytics": null
