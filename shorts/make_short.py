@@ -881,7 +881,7 @@ def main():
 
     sib = ROOT / f"output_one{CHN.SUFFIX}" / args.date / "metadata.json"
     sibling = json.loads(sib.read_text()) if sib.exists() else None
-    if sibling and sibling.get("format") == "spin":
+    if sibling and sibling.get("format") in ("spin", "scene"):
         sibling = None  # 착시 편은 겹칠 그림이 없다
     rounds = build_rounds(rng, used, recent_meta(args.date, days=4), style_for(args.date), sibling,
                           color_hist=recent_meta(args.date, days=21))
