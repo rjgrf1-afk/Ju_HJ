@@ -3,7 +3,7 @@ import { PAL, setClock, shape, plane, ink, ellipse, spline, rect, rrect, star, s
 import { person, pram } from './cast.js';
 import * as M from './hinton2.js';
 const W = 1920, H = 1080, BIG = '"Black Han Sans"', SUB = 'Jua', NIGHT = '#2C3A57', NIGHTL = '#3A4B6E';
-const S = .75; // 말과 같은 비율로 그림도 느리게 (12/25 채널 주인: 0.7배속 정도)
+const S = 1; // 그림이 움직이는 빠르기(말 빠르기와 같은 비율)
 let L = [], SHOTS = [], K = i => 0;
 export const ALL_TEXT = l => l.map(x => x.text).join('') + '0123456789노벨물리학상물리학자심리학컴퓨터AI의대부제프리힌턴한사람이야기첫번째월일년영국런던윔블던학자집안조지불참거짓수학자생각하는기계~·?!%→×○' + M.WORDS;
 export const DUR = () => L[L.length - 1].t1 + 4.2;
@@ -11,7 +11,7 @@ const at0 = i => L[i].t0;
 export function setup(lines) {
   L = lines; M.link({ L, pop, at, ground, label, big, medal, neuron, blink, K: i => K(i) });
   const first = [[0, 'cut', stage], [1, 'iris', notPhysicist], [2, 'side', mindMachine], [3, 'iris', godfather], [4, 'up', titleCard], [5, 'side', london], [6, 'up', family], [7, 'iris', boole], [8, 'side', destiny]];
-  SHOTS = [...first, ...M.SHOTS].filter(s => s[0] < L.length).map(([i, m, f]) => [i ? at0(i) - (L[i].scene ? 1.15 : .6) : 0, m, f, i]);
+  SHOTS = [...first, ...M.SHOTS].filter(s => s[0] < L.length).map(([i, m, f]) => [i ? at0(i) - (L[i].scene ? 1.3 : .9) : 0, m, f, i]);
 }
 export function events() {
   const e = SHOTS.slice(1).map(s => ({ t: s[0], type: s[1], line: s[3], scene: L[s[3]].scene ? 1 : 0 })), c = (i, d, type) => i < L.length ? [{ t: at0(i) + d / S, type }] : [];
@@ -139,7 +139,7 @@ function caption(g, T) {
 }
 export function render(g, T) {
   setClock(T); let i = 0; while (i < SHOTS.length - 1 && T >= SHOTS[i + 1][0]) i++;
-  const draw = n => { const st = SHOTS[n][0], t = T - st, len = (SHOTS[n + 1]?.[0] ?? DUR()) - st, z = 1 + .045 * ss(clamp(t / len)); K = j => (L[j].t0 - st) * S; g.save(); g.translate(960, 520); g.scale(z, z); g.translate(-960, -520); SHOTS[n][2](g, t * S, T * .8); g.restore(); };
+  const draw = n => { const st = SHOTS[n][0], t = T - st, len = (SHOTS[n + 1]?.[0] ?? DUR()) - st, z = 1 + .045 * ss(clamp(t / len)); K = j => (L[j].t0 - st) * S; g.save(); g.translate(960, 520); g.scale(z, z); g.translate(-960, -520); SHOTS[n][2](g, t * S, T * .85); g.restore(); };
   const D = .72, t = T - SHOTS[i][0];
   if (i && t < D) { draw(i - 1); const u = ss(t / D), m = SHOTS[i][1]; g.save(); let edge;
     if (m === 'iris') edge = ellipse(960, 520, u * 1160 + 2, u * 1160 + 2, 70); else if (m === 'side') { const x = lerp(W + 260, -260, u); edge = [[x + 130, -20], [W + 400, -20], [W + 400, H + 20], [x - 130, H + 20]]; } else { const y = lerp(H + 60, -60, u); edge = [[-20, y], [W + 20, y - 40], [W + 20, H + 60], [-20, H + 60]]; }

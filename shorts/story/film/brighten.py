@@ -6,11 +6,8 @@ librosa 분석: 높이 126Hz, 에너지 80%가 250Hz 아래, 2kHz 이상이 원�
 """
 import subprocess, sys
 from pathlib import Path
-TEMPO = .75  # 말 빠르기. 쉬는 시간까지 합치면 전체가 처음의 약 0.7배속 (12/25 채널 주인)
+TEMPO = 1.0  # 말 빠르기는 원래대로. 0.75로 늦추면 어눌하게 들린다(12/25 채널 주인) → 여유는 build_lines.py에서 컷 앞 쉼으로 준다
 SRC = Path(__file__).parent.parent / "hinton" / "voice"
-
-
-FASTER = {5: .8, 11: .8, 14: .8}  # 많이 늘리면 뭉개지는 줄만 조금 덜 느리게
 
 
 def chain(semi, k, tempo=TEMPO):
@@ -23,7 +20,7 @@ def chain(semi, k, tempo=TEMPO):
 def run(out, semi=2.0, k=1.0, lines=range(49)):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     for i in lines:
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", SRC / f"{i:03d}.wav", "-af", chain(semi, k, FASTER.get(i, TEMPO)), "-ar", "48000", "-ac", "1", out / f"{i:03d}.wav"], check=True)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", SRC / f"{i:03d}.wav", "-af", chain(semi, k), "-ar", "48000", "-ac", "1", out / f"{i:03d}.wav"], check=True)
 
 
 if __name__ == "__main__":
