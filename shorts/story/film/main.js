@@ -7,5 +7,6 @@ await Promise.all(['80px "Black Han Sans"', '44px Jua'].map(f => document.fonts.
 textures();
 film.setup(lines);
 window.DUR = film.DUR(); window.EV = film.events();
-window.render = t => { g.setTransform(1, 0, 0, 1, 0, 0); film.render(g, t); };
+const THUMB = new URLSearchParams(location.search).has('thumb'); // 썸네일은 ?thumb=1
+window.render = t => { g.setTransform(1, 0, 0, 1, 0, 0); THUMB ? film.thumb(g) : film.render(g, t); };
 window.READY = true;

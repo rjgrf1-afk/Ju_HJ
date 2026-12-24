@@ -37,6 +37,8 @@ export function person(ctx, P) {
   arm(ctx, [-50, -378], P.B || [1.86, 1.68], cd, P.hb || 'open', 1, 70);
   if (P.skirt) { [-20, 24].forEach((fx, i) => { shape(ctx, rect(fx - 8, -70, 16, 56), { fill: PAL.skin, line: 3, seed: 40 + i, grain: 0 }); shape(ctx, spline([[fx - 16, -18], [fx + 6, -22], [fx + 30, -8], [fx + 26, 0], [fx - 16, 0]], true, 5), { fill: PAL.ink, line: 0, off: [0, 0], grain: 0 }); });
     shape(ctx, [[-52, -246], [54, -246], [92, -62], [-88, -62]], { fill: cd, line: 4.4, seed: 44, grain: 0.35 }); }
+  else if (P.walk != null) [1, -1].forEach((d, i) => { const w = Math.sin(P.walk) * .42 * d, kx = Math.sin(w) * 120, fx = Math.sin(w * 1.15) * 235, lift = Math.max(0, Math.cos(P.walk) * d) * 26, hx = i ? 20 : -18, Q = spline([[hx, -246], [hx + kx + 10, -130], [hx + fx, -26 - lift]], false, 8);
+      ink(ctx, Q, 47, { seed: 42 + i, taper: false, wob: .05 }); ink(ctx, move(Q, 3, 2), 39, { seed: 44 + i, taper: false, wob: .04, color: i ? (P.pants || '#4A4038') : '#3A312B' }); const u = hx + fx; shape(ctx, move(spline([[-20, -20], [6, -24], [36, -9], [32, 0], [-20, 0]], true, 5), u, -lift), { fill: PAL.ink, line: 0, off: [0, 0], grain: 0 }); });
   else if (!P.bust) [[[-48, -250], [2, -250], [-4, -24], [-40, -24]], [[-2, -250], [50, -250], [42, -24], [8, -24]]].forEach((L, i) => {
     shape(ctx, L, { fill: P.pants || '#4A4038', line: 4, seed: 42 + i, grain: 0.3, breaks: 0.14 });
     const fx = (L[2][0] + L[3][0]) / 2; shape(ctx, spline([[fx - 20, -20], [fx + 6, -24], [fx + 36, -9], [fx + 32, 0], [fx - 20, 0]], true, 5), { fill: PAL.ink, line: 0, off: [0, 0], grain: 0 });
@@ -54,7 +56,7 @@ export function person(ctx, P) {
   ctx.restore();
 }
 function head(ctx, P) {
-  const old = P.hair === 'silver', col = { silver: SILVER, dark: PAL.hair, brown: PAL.brown, side: '#5A3B2A' }[P.hair || 'dark'], cd = old ? SILVERD : PAL.ink;
+  const old = P.hair === 'silver', col = { silver: SILVER, mid: '#7C7168', dark: PAL.hair, brown: PAL.brown, side: '#5A3B2A' }[P.hair || 'dark'], cd = old ? SILVERD : PAL.ink;
   ctx.save(); ctx.translate(0, -418); ctx.rotate(P.tilt || 0); ctx.scale(P.headS || 1, P.headS || 1); ctx.translate(0, 418);
   // 뒷머리
   shape(ctx, spline(P.long ? [[-8, -582], [-62, -562], [-86, -510], [-84, -440], [-100, -392], [-62, -384], [-36, -420], [-34, -500], [20, -540], [44, -560]]
@@ -119,3 +121,22 @@ export function pram(ctx, x, y, s, t) {
   [-112, 112].forEach((wx, i) => { shape(ctx, ellipse(wx, -44, 46, 46, 36), { fill: PAL.paper, line: 7, seed: 29 + i, grain: 0.1, breaks: 0 }); for (let k = 0; k < 6; k++) ink(ctx, [[wx, -44], [wx + Math.cos(k * 1.047) * 42, -44 + Math.sin(k * 1.047) * 42]], 2.6, { seed: 31 + k, taper: false }); shape(ctx, ellipse(wx, -44, 8, 8, 12), { fill: PAL.coral, line: 2.6, seed: 38 }); });
   ctx.restore();
 }
+
+// 손끝이 화면 어디에 있는지 (소품을 쥐여 줄 때)
+export function handAt(P, which = 'A') { const A = P[which] || (which === 'A' ? [1.28, 1.5] : [1.86, 1.68]), sh = which === 'A' ? [56, -374] : [-50, -378], s = P.s ?? 1, x = sh[0] + Math.cos(A[0]) * 104 + Math.cos(A[1]) * 116, y = sh[1] + Math.sin(A[0]) * 104 + Math.sin(A[1]) * 116; return [P.x + x * s * (P.dir ?? 1), P.y + y * s]; }
+// 표정 있는 컴퓨터. mood: 'plain'|'happy'|'sad'|'evil'
+export function computer(ctx, x, y, s, mood = 'plain', o = {}) {
+  const c = o.face || PAL.mustardL; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  shape(ctx, rrect(-215, -180, 430, 320, 34), { fill: o.body || PAL.paper, line: 6, seed: 5, shade: [{ pts: rect(110, -200, 140, 360), color: PAL.paperD }] }); shape(ctx, rrect(-170, -140, 340, 215, 24), { fill: o.screen || PAL.tealDD, line: 5, seed: 6 });
+  if (o.draw) o.draw(ctx); else {
+    [-62, 62].forEach((ex, i) => mood === 'happy' ? ink(ctx, [[ex - 26, -30], [ex, -58], [ex + 26, -30]], 11, { color: c, seed: 7 + i, taper: false }) : mood === 'evil' ? shape(ctx, [[ex - 30, -62 + (i ? 22 : 0)], [ex + 30, -62 + (i ? 0 : 22)], [ex + 18, -20], [ex - 18, -20]], { fill: c, line: 0, grain: 0 }) : shape(ctx, ellipse(ex, -44, 15, 20, 18), { fill: c, line: 0, grain: 0 }));
+    ink(ctx, spline(mood === 'happy' ? [[-46, 10], [0, 42], [46, 10]] : mood === 'sad' || mood === 'evil' ? [[-40, 38], [0, 14], [40, 38]] : [[-30, 22], [0, 24], [30, 22]], false, 7), 10, { color: c, seed: 9, taper: false }); }
+  shape(ctx, [[-90, 140], [90, 140], [130, 200], [-130, 200]], { fill: PAL.chromeD, line: 5, seed: 10 }); [-150, -110].forEach((bx, i) => shape(ctx, ellipse(bx, 108, 13, 13, 16), { fill: [PAL.coral, PAL.mustard][i], line: 3, seed: 11 }));
+  ctx.restore();
+}
+export function trophy(ctx, x, y, s, fill = PAL.mustard) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  [-1, 1].forEach(d => ink(ctx, spline([[d * 70, -210], [d * 128, -200], [d * 116, -120], [d * 52, -96]], false, 9), 17, { seed: 3 + d, taper: false })); shape(ctx, spline([[-86, -240], [86, -240], [78, -130], [28, -78], [-28, -78], [-78, -130]], true, 7), { fill, line: 6, seed: 5, shade: [{ pts: rect(26, -260, 90, 200), color: PAL.mustardD, alpha: .6 }] });
+  shape(ctx, [[-16, -80], [16, -80], [22, -34], [-22, -34]], { fill: PAL.mustardD, line: 5, seed: 6 }); shape(ctx, rrect(-74, -36, 148, 40, 8), { fill: PAL.brown, line: 5, seed: 7 }); ctx.restore();
+}
+export function gradCap(ctx, x, y, s, r = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(r); ctx.scale(s, s); shape(ctx, [[-62, 0], [62, 0], [54, 50], [-54, 50]], { fill: '#2A3350', line: 5, seed: 3 }); shape(ctx, [[-130, -6], [0, -52], [130, -6], [0, 40]], { fill: '#3B4766', line: 5, seed: 4 }); ink(ctx, spline([[0, -8], [80, 8], [96, 62]], false, 8), 6, { color: PAL.mustard, seed: 5, taper: false }); shape(ctx, [[86, 60], [108, 60], [114, 102], [80, 102]], { fill: PAL.mustard, line: 4, seed: 6 }); ctx.restore(); }
