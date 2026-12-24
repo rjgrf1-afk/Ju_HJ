@@ -10,8 +10,11 @@ TEMPO = .75  # 말 빠르기. 쉬는 시간까지 합치면 전체가 처음의 
 SRC = Path(__file__).parent.parent / "hinton" / "voice"
 
 
-def chain(semi, k):
-    return (f"aresample=48000,rubberband=tempo={TEMPO}:pitch={2 ** (semi / 12):.5f}:formant=preserved:pitchq=quality:transients=smooth,highpass=f=95,"
+FASTER = {5: .8, 11: .8, 14: .8}  # 많이 늘리면 뭉개지는 줄만 조금 덜 느리게
+
+
+def chain(semi, k, tempo=TEMPO):
+    return (f"aresample=48000,rubberband=tempo={tempo}:pitch={2 ** (semi / 12):.5f}:formant=preserved:pitchq=quality:transients=smooth,highpass=f=95,"
             f"bass=g={-6.5 * k:.1f}:f=210:w=0.7,equalizer=f=330:t=q:w=1.1:g={-2.5 * k:.1f},equalizer=f=1700:t=q:w=0.9:g={3.0 * k:.1f},"
             f"equalizer=f=3200:t=q:w=0.9:g={7.5 * k:.1f},treble=g={3.5 * k:.1f}:f=5200:w=0.6,deesser=i=0.35:m=0.5:f=0.5,"
             "acompressor=threshold=-24dB:ratio=2.6:attack=6:release=90:makeup=2")
@@ -20,7 +23,7 @@ def chain(semi, k):
 def run(out, semi=2.0, k=1.0, lines=range(49)):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     for i in lines:
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", SRC / f"{i:03d}.wav", "-af", chain(semi, k), "-ar", "48000", "-ac", "1", out / f"{i:03d}.wav"], check=True)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", SRC / f"{i:03d}.wav", "-af", chain(semi, k, FASTER.get(i, TEMPO)), "-ar", "48000", "-ac", "1", out / f"{i:03d}.wav"], check=True)
 
 
 if __name__ == "__main__":

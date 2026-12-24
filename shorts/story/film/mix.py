@@ -86,11 +86,11 @@ for e in EV:
 # 해설
 vo = np.zeros(N + SR * 4)
 for l in L:
-    y, sr = sf.read(H / "out" / "voice" / f"{l['i']:03d}.wav", dtype="float64"); c = l["cut"]; y = y[c[0]:c[1]]
-    n = int(.02 * SR); y[:n] *= np.linspace(0, 1, n); y[-n:] *= np.linspace(1, 0, n); y *= .12 / np.sqrt(np.mean(y[np.abs(y) > .01] ** 2)); i = int(l["t0"] * SR); vo[i:i + len(y)] += y
-vr = fftconvolve(vo, ir[:, 0] * np.exp(-np.arange(len(ir)) / SR * 9))[:len(vo)]; vo = vo + .05 * vr
+    y, sr = sf.read(H / "out" / "voice" / f"{l['i']:03d}.wav", dtype="float64"); c = l["cut"]; pre = min(c[0], int(.1 * SR)); y = y[c[0] - pre:c[1]]  # 첫소리(ㄴ·ㅁ)가 잘리지 않게 앞을 조금 더
+    n = int(.02 * SR); y[:n] *= np.linspace(0, 1, n); y[-n:] *= np.linspace(1, 0, n); y *= .12 / np.sqrt(np.mean(y[np.abs(y) > .01] ** 2)); i = int(l["t0"] * SR) - pre; vo[i:i + len(y)] += y
+vr = fftconvolve(vo, ir[:, 0] * np.exp(-np.arange(len(ir)) / SR * 9))[:len(vo)]; vo = vo + .025 * vr
 on = np.zeros(len(vo)); [on.__setitem__(slice(max(0, int((l["t0"] - .12) * SR)), int((l["t1"] + .1) * SR)), 1) for l in L]; on = sosfilt(butter(1, 2.5, "low", fs=SR, output="sos"), on).clip(0, 1)
 rms = lambda x: np.sqrt(np.mean(x ** 2)); mus *= .06 / rms(mus[:N])
-mid = np.stack([fl(mus[:, c], [350, 3200], "band") for c in (0, 1)], 1); low = np.stack([fl(mus[:, c], 230, "low") for c in (0, 1)], 1); mus = mus - (.5 * on)[:, None] * mid - (.4 * on)[:, None] * low; mus *= (1 - .42 * on)[:, None]  # 말할 때 목소리 음역만 더 비움
+mid = np.stack([fl(mus[:, c], [350, 3200], "band") for c in (0, 1)], 1); low = np.stack([fl(mus[:, c], 230, "low") for c in (0, 1)], 1); mus = mus - (.5 * on)[:, None] * mid - (.4 * on)[:, None] * low; mus *= (1 - .56 * on)[:, None]  # 말할 때 목소리 음역만 더 비움
 m = vo[:, None] * .95 + mus + fx * .75; m = m[:N]; f = int(.6 * SR); m[-f:] *= np.linspace(1, 0, f)[:, None]
 m = np.tanh(m * 1.1) / 1.1; sf.write(H / "out" / "mix.wav", m, SR); sf.write(H / "out" / "music.wav", mus[:N], SR); sf.write(H / "out" / "voice_only.wav", vo[:N], SR); print("길이", round(DUR, 1), "최대", round(float(np.abs(m).max()), 2))
