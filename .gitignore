@@ -6,3 +6,5 @@ voice_*.m4a
 voice_*.wav
 shorts/story/*/voice/
 shorts/output_story/
+shorts/story/film/out/
+shorts/story/film/stills/

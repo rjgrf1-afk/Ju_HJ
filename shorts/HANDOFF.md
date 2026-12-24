@@ -171,6 +171,13 @@
 ## 12/23 채널 주인 지시: 욕설 댓글은 숨기기
 - '욕댓글은 블러나 지우자' → `python3 shorts/reply_comments.py --hide <댓글ID>`로 '거부'(공개 화면에서 숨김, 스튜디오에서 되돌릴 수 있음). 기록은 shorts/replies/hidden.json. 이모지뿐인 댓글·광고는 욕설이 아니면 그대로 둠(광고·스팸은 숨겨도 됨).
 
+## 12/24 '한 사람 이야기' 새 화면 (채널 주인: '깃허브 레모 오퍼스카에서 자료 가져와서 영상 만들어보자')
+- 출처: github.com/lemomo-ai/lemo-opuscar(영상 스타일 99개). 이곳으로 만든 영상은 수익용도 우리 것, 출처 표시 불필요(LICENSE 'FILMS YOU MAKE'). **코드는 MIT, 설명 문서(*.md)는 비상업 재배포 조건 → 우리 저장소는 공개이므로 그쪽 문서는 절대 올리지 않기.** 받는 곳: /home/user/lemomo-ai/lemo-opuscar(새 컨테이너면 다시 clone, npm i).
+- 고른 스타일: midcentury-toon(50년대 만화풍). 그림 생성 서비스·토큰·비용 없이 코드로만 그림 → 12/20의 '화면 품질' 문제와 허깅페이스 토큰 문제가 함께 풀림.
+- 우리 코드 `shorts/story/film/`: engine/toon.js(MIT, 그쪽 것), cast.js(인물: 머리·안경·옷·표정·팔 각도 선택, 유모차), hinton.js(장면), build_lines.py(목소리 길이 → 시각), mix.py(직접 만든 재즈 + 효과음 + 해설), 글꼴 Jua·Black Han Sans(OFL).
+- 만드는 순서: build_lines.py → `node core/render/events.mjs <film>` → `video.mjs <film> --fps 24 --workers 4 --out <film>/out/video.mp4`(46초에 3분, 6분이면 약 25분) → mix.py → ffmpeg loudnorm −15. 환경 변수 PLAYWRIGHT_CHROME=chrome-headless-shell. 한 장면 확인은 still.mjs.
+- 지금 상태: 힌턴 편 해설 0~8번 줄(46.5초) 견본 완성. 채널 주인 확인 뒤 나머지 40줄(장면 약 30개)을 같은 방식으로.
+
 ## 12/20 새 채널 '한 사람 이야기' (채널 주인 결정: 이름 '한 사람 이야기', 첫 인물 제프리 힌턴)
 - 만드는 법: `shorts/story/make_story.py` 맨 위 설명 참고. 대본 `shorts/story/<slug>/script.json`(장면 → 줄, big=화면 큰 글씨, icon=Material 아이콘, net=신경망 그림, sources=출처).
 - 목소리: `shorts/story/voice.py`(별도 가상환경, 12/20 해설 목소리 시험 항목 참고). 줄마다 받아쓰기 점수(voice/check.json) 0.9 미만이면 다시 만듦. 숫자는 speak.py가 한글로 풀어 읽힘.
