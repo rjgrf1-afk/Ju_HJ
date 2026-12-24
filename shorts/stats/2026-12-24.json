@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-24T01:56:57+09:00",
+ "collectedAt": "2026-12-24T09:32:33+09:00",
  "channel": {
   "subscribers": 79,
   "videos": 123,
@@ -15,7 +15,7 @@
   },
   {
    "day": "2026-12-19",
-   "views": 2277,
+   "views": 2261,
    "engagedViews": 1012,
    "subscribersGained": 3,
    "subscribersLost": 0
@@ -26,6 +26,13 @@
    "engagedViews": 940,
    "subscribersGained": 5,
    "subscribersLost": 2
+  },
+  {
+   "day": "2026-12-21",
+   "views": 687,
+   "engagedViews": 221,
+   "subscribersGained": 1,
+   "subscribersLost": 0
   }
  ],
  "videos": [
@@ -470,22 +477,22 @@
    }
   },
   {
-   "id": "3kNrfiV8GA0",
-   "title": "【다른 하나 찾기】 마이크 아이콘 64개 중 딱 하나가 달라요 👀 | 8초 안에 찾으면 상위 1% #shorts",
-   "publishedAt": "2026-11-05T03:00:18Z",
+   "id": "czZu_4A6Ils",
+   "title": "【다른 하나 찾기】 청록 49칸 중 딱 한 칸만 색이 달라요 🎨 | 마지막 문제에서 다들 멈춰요 #shorts",
+   "publishedAt": "2026-11-04T09:00:05Z",
    "privacyStatus": "public",
-   "views": 1167,
-   "likes": 19,
-   "comments": 5,
+   "views": 14,
+   "likes": 0,
+   "comments": 0,
    "analytics": {
-    "views": 1167,
-    "estimatedMinutesWatched": 101,
-    "averageViewDuration": 11,
-    "averageViewPercentage": 97.18,
-    "likes": 19,
-    "comments": 3,
-    "shares": 1,
-    "subscribersGained": 1,
+    "views": 14,
+    "estimatedMinutesWatched": 2,
+    "averageViewDuration": 22,
+    "averageViewPercentage": 83.43,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 0,
     "subscribersLost": 0
    }
   },
@@ -1038,10 +1045,10 @@
    "likes": 3,
    "comments": 0,
    "analytics": {
-    "views": 2346,
+    "views": 2347,
     "estimatedMinutesWatched": 296,
     "averageViewDuration": 18,
-    "averageViewPercentage": 109.96,
+    "averageViewPercentage": 109.86,
     "likes": 3,
     "comments": 0,
     "shares": 1,
@@ -1338,10 +1345,10 @@
    "likes": 2,
    "comments": 0,
    "analytics": {
-    "views": 1624,
+    "views": 1629,
     "estimatedMinutesWatched": 360,
     "averageViewDuration": 29,
-    "averageViewPercentage": 173.59,
+    "averageViewPercentage": 173.35,
     "likes": 2,
     "comments": 0,
     "shares": 0,
@@ -2058,10 +2065,10 @@
    "likes": 3,
    "comments": 0,
    "analytics": {
-    "views": 1314,
+    "views": 1316,
     "estimatedMinutesWatched": 118,
     "averageViewDuration": 13,
-    "averageViewPercentage": 115.48,
+    "averageViewPercentage": 115.38999999999999,
     "likes": 3,
     "comments": 0,
     "shares": 0,
@@ -2158,7 +2165,7 @@
    "likes": 6,
    "comments": 1,
    "analytics": {
-    "views": 1003,
+    "views": 1002,
     "estimatedMinutesWatched": 145,
     "averageViewDuration": 22,
     "averageViewPercentage": 85.23,
@@ -2198,7 +2205,7 @@
    "likes": 5,
    "comments": 0,
    "analytics": {
-    "views": 1004,
+    "views": 1005,
     "estimatedMinutesWatched": 153,
     "averageViewDuration": 18,
     "averageViewPercentage": 71.99,
@@ -2218,7 +2225,7 @@
    "likes": 2,
    "comments": 0,
    "analytics": {
-    "views": 1124,
+    "views": 1125,
     "estimatedMinutesWatched": 104,
     "averageViewDuration": 13,
     "averageViewPercentage": 110.98000000000002,
@@ -2238,7 +2245,7 @@
    "likes": 11,
    "comments": 0,
    "analytics": {
-    "views": 1035,
+    "views": 1034,
     "estimatedMinutesWatched": 191,
     "averageViewDuration": 25,
     "averageViewPercentage": 121.76,
@@ -2278,10 +2285,10 @@
    "likes": 7,
    "comments": 0,
    "analytics": {
-    "views": 620,
-    "estimatedMinutesWatched": 106,
+    "views": 621,
+    "estimatedMinutesWatched": 107,
     "averageViewDuration": 20,
-    "averageViewPercentage": 80.07,
+    "averageViewPercentage": 80.12,
     "likes": 7,
     "comments": 0,
     "shares": 0,
@@ -2298,10 +2305,10 @@
    "likes": 0,
    "comments": 0,
    "analytics": {
-    "views": 1568,
-    "estimatedMinutesWatched": 210,
+    "views": 1583,
+    "estimatedMinutesWatched": 211,
     "averageViewDuration": 19,
-    "averageViewPercentage": 113.87,
+    "averageViewPercentage": 113.33,
     "likes": 0,
     "comments": 0,
     "shares": 0,
@@ -2318,10 +2325,10 @@
    "likes": 13,
    "comments": 0,
    "analytics": {
-    "views": 991,
+    "views": 994,
     "estimatedMinutesWatched": 201,
     "averageViewDuration": 21,
-    "averageViewPercentage": 83.32,
+    "averageViewPercentage": 83.3,
     "likes": 12,
     "comments": 0,
     "shares": 0,
@@ -2338,10 +2345,10 @@
    "likes": 5,
    "comments": 0,
    "analytics": {
-    "views": 1013,
+    "views": 1006,
     "estimatedMinutesWatched": 166,
     "averageViewDuration": 16,
-    "averageViewPercentage": 64.83,
+    "averageViewPercentage": 64.86,
     "likes": 5,
     "comments": 0,
     "shares": 0,
@@ -2358,11 +2365,11 @@
    "likes": 7,
    "comments": 2,
    "analytics": {
-    "views": 969,
-    "estimatedMinutesWatched": 189,
+    "views": 1017,
+    "estimatedMinutesWatched": 197,
     "averageViewDuration": 22,
-    "averageViewPercentage": 88.09,
-    "likes": 6,
+    "averageViewPercentage": 88.3,
+    "likes": 7,
     "comments": 1,
     "shares": 1,
     "subscribersGained": 4,
@@ -2374,18 +2381,18 @@
    "title": "【맞춤법 찾기】 틀린 말 하나, 찾으면 국어 박사 ✍️ | 한 번에 찾으면 상위 1% #shorts",
    "publishedAt": "2026-12-21T03:00:08Z",
    "privacyStatus": "public",
-   "views": 683,
-   "likes": 1,
+   "views": 685,
+   "likes": 2,
    "comments": 0,
    "analytics": {
-    "views": 71,
-    "estimatedMinutesWatched": 5,
+    "views": 497,
+    "estimatedMinutesWatched": 38,
     "averageViewDuration": 11,
-    "averageViewPercentage": 93.15,
-    "likes": 0,
+    "averageViewPercentage": 98.16,
+    "likes": 1,
     "comments": 0,
     "shares": 0,
-    "subscribersGained": 0,
+    "subscribersGained": 1,
     "subscribersLost": 0
    }
   },
@@ -2394,27 +2401,47 @@
    "title": "【다른 하나 찾기】 해 아이콘 64개 중 딱 하나가 달라요 👀 | 몇 단계까지 보이세요? #shorts",
    "publishedAt": "2026-12-21T11:00:34Z",
    "privacyStatus": "public",
-   "views": 233,
+   "views": 235,
    "likes": 0,
    "comments": 0,
-   "analytics": null
+   "analytics": {
+    "views": 152,
+    "estimatedMinutesWatched": 20,
+    "averageViewDuration": 21,
+    "averageViewPercentage": 83.58,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 0,
+    "subscribersLost": 0
+   }
   },
   {
    "id": "j1LGBSIbTdA",
    "title": "가짜 1개 찾으면 서울 박사, 서울에 없는 구는? 🏙️ | 점심시간 두뇌 테스트 #shorts",
    "publishedAt": "2026-12-22T03:00:11Z",
    "privacyStatus": "public",
-   "views": 114,
-   "likes": 1,
+   "views": 134,
+   "likes": 2,
    "comments": 0,
-   "analytics": null
+   "analytics": {
+    "views": 25,
+    "estimatedMinutesWatched": 2,
+    "averageViewDuration": 11,
+    "averageViewPercentage": 92.5,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 0,
+    "subscribersLost": 0
+   }
   },
   {
    "id": "kx_WKAZn6LM",
    "title": "【다른 하나 찾기】 주황 네모 36개 중 딱 하나만 색이 달라요 🎨 | 3단계까지 찾을 수 있나요? #shorts",
    "publishedAt": "2026-12-22T11:00:03Z",
    "privacyStatus": "public",
-   "views": 98,
+   "views": 105,
    "likes": 2,
    "comments": 0,
    "analytics": null
@@ -2424,7 +2451,7 @@
    "title": "바나나는 풀에서 자란다, O일까 X일까? 🧠 외 2문제 | 몇 개 맞혔는지 댓글로 #shorts",
    "publishedAt": "2026-12-23T03:00:37Z",
    "privacyStatus": "public",
-   "views": 68,
+   "views": 74,
    "likes": 0,
    "comments": 0,
    "analytics": null
@@ -2434,7 +2461,17 @@
    "title": "【다른 하나 찾기】 쥐 64개 중 하나만 좌우가 뒤집혀 있어요 🐀 | 몇 단계까지 보이세요? #shorts",
    "publishedAt": "2026-12-23T11:00:17Z",
    "privacyStatus": "public",
-   "views": 53,
+   "views": 56,
+   "likes": 0,
+   "comments": 0,
+   "analytics": null
+  },
+  {
+   "id": "TrrPzc0lorI",
+   "title": "가짜 1개 찾으면 국어 박사, 맞춤법이 틀린 말은? ✍️ | 한 번에 찾으면 상위 1% #shorts",
+   "publishedAt": "2026-12-24T00:32:15Z",
+   "privacyStatus": "private",
+   "views": 0,
    "likes": 0,
    "comments": 0,
    "analytics": null
@@ -2443,8 +2480,8 @@
  "countries28d": [
   {
    "country": "KR",
-   "views": 53563,
-   "engagedViews": 21558
+   "views": 54209,
+   "engagedViews": 21764
   },
   {
    "country": "US",
@@ -2576,27 +2613,27 @@
   {
    "ageGroup": "age25-34",
    "gender": "female",
-   "viewerPercentage": 5.8
+   "viewerPercentage": 5.7
   },
   {
    "ageGroup": "age25-34",
    "gender": "male",
-   "viewerPercentage": 14.4
+   "viewerPercentage": 14.3
   },
   {
    "ageGroup": "age35-44",
    "gender": "female",
-   "viewerPercentage": 14.5
+   "viewerPercentage": 14.6
   },
   {
    "ageGroup": "age35-44",
    "gender": "male",
-   "viewerPercentage": 18.2
+   "viewerPercentage": 18.4
   },
   {
    "ageGroup": "age45-54",
    "gender": "female",
-   "viewerPercentage": 8.8
+   "viewerPercentage": 8.7
   },
   {
    "ageGroup": "age45-54",

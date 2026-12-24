@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-24",
+  "format": "place",
+  "title": "가짜 1개 찾으면 국어 박사, 맞춤법이 틀린 말은? ✍️ | 한 번에 찾으면 상위 1% #shorts",
+  "description": "바른 말 15개 사이에 틀린 맞춤법이 하나 숨어 있어요. 8초 안에 찾아보세요! 🔍\n찾으셨으면 정답 칸(예: B3)을 댓글로 남겨 주세요 👇 가족·친구와 TV로 함께 풀어도 좋아요.\n눈썰미 연구소에서 매일 낮 12시 지식 퀴즈, 저녁 8시 틀린 이름 찾기가 올라옵니다.\n\n#shorts #두뇌퀴즈 #맞춤법퀴즈 #우리말 #치매예방 #눈썰미 #두뇌게임",
+  "defaultLanguage": "ko",
+  "defaultAudioLanguage": "ko",
+  "tags": [
+    "두뇌퀴즈",
+    "맞춤법퀴즈",
+    "치매예방",
+    "눈썰미",
+    "두뇌게임",
+    "상식퀴즈",
+    "가짜찾기"
+  ],
+  "categoryId": "24",
+  "madeForKids": false,
+  "containsSyntheticMedia": false,
+  "style": "text",
+  "rounds": [
+    {
+      "kind": "place",
+      "theme": "spelling",
+      "fake": "설겆이",
+      "where": "설거지",
+      "grid": 4,
+      "cells": [
+        "며칠",
+        "희한하다",
+        "육개장",
+        "잠그다",
+        "설겆이",
+        "봬요",
+        "역할",
+        "곰곰이",
+        "왠지",
+        "헤매다",
+        "무릅쓰다",
+        "아무튼",
+        "웬일",
+        "휴게실",
+        "통째로",
+        "웃어른"
+      ],
+      "answer_row": 2,
+      "answer_col": 1
+    }
+  ],
+  "videoId": "TrrPzc0lorI",
+  "publishAt": "2026-12-24T03:00:00Z",
+  "uploadedBy": "api"
+}
