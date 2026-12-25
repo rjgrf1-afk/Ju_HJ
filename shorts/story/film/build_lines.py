@@ -11,10 +11,11 @@ sc = json.loads((S / "script.json").read_text())["scenes"]; first, T, hold = set
 for s in sc: first.add(len(T)); T += [l["t"] for l in s["lines"]]; hold += [l.get("hold", 0) for l in s["lines"]]
 src = (H / "hinton2.js").read_text(); src = src[src.index("export const SHOTS"):src.index("export const CUES")]
 shots = set(range(9)) | {int(x) for x in re.findall(r"\[(\d+), '", src)}
+E = H / "out" / "voice" / "ends.json"; END = json.loads(E.read_text()) if E.exists() else {}  # ends.py가 찾은 말끝(뒤에 붙은 숨소리 자르기)
 N = int(sys.argv[1]) if len(sys.argv) > 1 else len(T); t, out, talk = LEAD, [], 0
 for i, x in enumerate(T[:N]):
     y, sr = sf.read(H / "out" / "voice" / f"{i:03d}.wav", dtype="float32"); on = np.where(np.abs(y) > .02)[0]
-    a, b = max(0, on[0] - int(.05 * sr)), min(len(y), on[-1] + int(.16 * sr)); d = (b - a) / sr; talk += d
+    a, b = max(0, on[0] - int(.05 * sr)), min(len(y), on[-1] + int(.16 * sr), int(END.get(f"{i:03d}", 1e6) * sr)); d = (b - a) / sr; talk += d
     if i: t += (SCENE if i in first else CUT if i in shots else GAP) + HOLD * hold[i - 1]
     e = [round(float(np.sqrt(np.mean(y[a + k:a + k + sr // 12] ** 2))), 4) for k in range(0, b - a, sr // 12)]
     out.append({"i": i, "text": x, "scene": int(i in first and i > 0), "t0": round(float(t), 3), "t1": round(float(t + d), 3), "cut": [int(a), int(b)], "env": e}); t += d

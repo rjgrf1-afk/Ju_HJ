@@ -15,7 +15,7 @@ export function setup(lines) {
 }
 export function events() {
   const e = SHOTS.slice(1).map(s => ({ t: s[0], type: s[1], line: s[3], scene: L[s[3]].scene ? 1 : 0 })), c = (i, d, type) => i < L.length ? [{ t: at0(i) + d / S, type }] : [];
-  return [...e, { t: .5, type: 'thump' }, ...[[0, 2.6, 'ding'], [1, 1.9, 'stamp'], [2, .5, 'pop'], [2, 1.9, 'pop'], [3, .9, 'ding'], [4, 1.6, 'stamp'], [5, 1.6, 'pop'], [6, .2, 'pop'], [6, .6, 'pop'], [6, 1, 'pop'], [6, 1.4, 'pop'], [7, 2.2, 'click'], [7, 2.9, 'click'], [7, 4.4, 'ding'], [8, 2.4, 'ding'], ...M.CUES].flatMap(x => c(...x))].sort((p, q) => p.t - q.t);
+  return [...e, { t: .5, type: 'thump' }, ...[[0, 1.3, 'ding'], [1, 1.45, 'pop'], [1, 2.2, 'stamp'], [2, .5, 'pop'], [2, 2.3, 'pop'], [3, .8, 'ding'], [3, 3.9, 'stamp'], [4, 1.5, 'pop'], [4, 2.1, 'stamp'], [4, 2.6, 'stamp'], [5, .9, 'pop'], [6, .15, 'pop'], [6, .45, 'pop'], [6, .75, 'pop'], [6, 1.05, 'pop'], [6, 1.35, 'stamp'], [7, 1, 'click'], [7, 1.4, 'click'], [7, 3.2, 'ding'], [8, 2, 'ding'], ...M.CUES].flatMap(x => c(...x))].sort((p, q) => p.t - q.t);
 }
 const talk = T => { const l = L.find(x => T >= x.t0 && T < x.t1); return l ? clamp((l.env[Math.floor((T - l.t0) * 12)] || 0) * 9) : 0; };
 const blink = (T, k = 0) => ((T + k) % 3.7) < .12 ? 1 : 0;
@@ -47,16 +47,16 @@ function stage(g, t, T) {
   [-1, 1].forEach(d => { // 막
     const q = eo(seg(t, 0, .9)), x = d < 0 ? 0 : W, w = lerp(960, 250, q); const pts = [[x, -20], [x - d * w, -20], ...spline([[x - d * w, 0], [x - d * w * .82, 420], [x - d * w * .45, 760], [x, 900]], false, 8)];
     shape(g, pts, { fill: PAL.coral, line: 6, seed: 8 + d, shade: [1, 2, 3].map(k => ({ pts: [[x - d * w * (.25 * k), -20], [x - d * w * (.25 * k + .09), -20], [x - d * w * .12 * k, 900], [x - d * w * .09 * k, 900]], color: PAL.coralD, alpha: .6 })) }); });
-  at(g, 960, 755, pop(t, 1.3, .4), () => { shape(g, [[-560, -70], [560, -70], [520, 0], [560, 70], [-560, 70], [-520, 0]], { fill: PAL.mustard, line: 6, seed: 12 }); text(g, '2024 노벨 물리학상', 0, 36, { font: `100px ${BIG}`, align: 'center', plate: PAL.paper, off: [5, 5] }); });
+  at(g, 960, 755, pop(t, K(0) + 1.3, .4), () => { shape(g, [[-560, -70], [560, -70], [520, 0], [560, 70], [-560, 70], [-520, 0]], { fill: PAL.mustard, line: 6, seed: 12 }); text(g, '2024 노벨 물리학상', 0, 36, { font: `100px ${BIG}`, align: 'center', plate: PAL.paper, off: [5, 5] }); });
   for (let i = 0; i < 9; i++) { // 객석
-    const x = 80 + i * 222, y = 1010 + (i % 2) * 34 - Math.abs(Math.sin(T * 5 + i)) * (t > 3.4 ? 14 : 0); shape(g, ellipse(x, y, 74, 82, 34), { fill: [NIGHT, '#4B3A35', '#35505A'][i % 3], line: 4, seed: 20 + i }); shape(g, ellipse(x, y + 150, 130, 92, 34), { fill: ['#4B3A35', '#35505A', NIGHT][i % 3], line: 4, seed: 40 + i }); }
+    const x = 80 + i * 222, y = 1010 + (i % 2) * 34 - Math.abs(Math.sin(T * 5 + i)) * (t > K(0) + 2.4 ? 14 : 0); shape(g, ellipse(x, y, 74, 82, 34), { fill: [NIGHT, '#4B3A35', '#35505A'][i % 3], line: 4, seed: 20 + i }); shape(g, ellipse(x, y + 150, 130, 92, 34), { fill: ['#4B3A35', '#35505A', NIGHT][i % 3], line: 4, seed: 40 + i }); }
 }
 // 2. 물리학자가 아니었다
 function notPhysicist(g, t, T) {
   ground(g, PAL.mustardL, PAL.mustard); const l = K(1);
   at(g, 560, 420, 1 + .03 * Math.sin(T * 2), () => { shape(g, ellipse(0, 0, 285, 285, 64), { fill: PAL.paper, line: 5, seed: 3 }); atom(g, 0, 0, 215, { w: 6, rot: T * .25 }); });
-  label(g, '물리학자', 560, 735, pop(t, .2), { px: 74, rot: -.03 });
-  const k = seg(t, l + 1.85, l + 2.02); if (k > 0) at(g, 560, 450, lerp(2.3, 1, eo(k)), () => { [[[-235, -235], [235, 235]], [[235, -235], [-235, 235]]].forEach((p, i) => { ink(g, p, 62, { seed: 6 + i, taper: false, breaks: 0, wob: .25 }); ink(g, p, 48, { color: PAL.coral, seed: 8 + i, taper: false, breaks: .05, wob: .25 }); }); });
+  label(g, '물리학자', 560, 735, pop(t, l + 1.45), { px: 74, rot: -.03 });
+  const k = seg(t, l + 2.2, l + 2.37); if (k > 0) at(g, 560, 450, lerp(2.3, 1, eo(k)), () => { [[[-235, -235], [235, 235]], [[235, -235], [-235, 235]]].forEach((p, i) => { ink(g, p, 62, { seed: 6 + i, taper: false, breaks: 0, wob: .25 }); ink(g, p, 48, { color: PAL.coral, seed: 8 + i, taper: false, breaks: .05, wob: .25 }); }); });
   const shock = k > 0; person(g, { x: 1370, y: 930, s: 1.36, dir: -1, hair: 'silver', glasses: true, suit: 'navy', face: shock ? 'happy' : 'wow', blink: blink(T), A: shock ? [twos(.35 + Math.sin(T * 6) * .05), -.55] : [1.0, 2.75], B: shock ? [2.6, 3.9] : [1.9, 1.7], ha: shock ? 'open' : 'point', tilt: shock ? .05 : -.04 });
   if (!shock) at(g, 1560, 190, pop(t, .8), () => big(g, '?', 0, 0, 200, 1, { plate: PAL.coral })); 
 }
@@ -66,28 +66,30 @@ function mindMachine(g, t, T) {
   at(g, 400, 400, pop(t, .15), () => { // 뇌
     shape(g, spline([[-210, 20], [-190, -90], [-110, -160], [0, -185], [120, -160], [200, -80], [215, 30], [150, 105], [60, 115], [30, 175], [-30, 170], [-40, 115], [-140, 105]], true, 9), { fill: PAL.coralL, line: 6, seed: 4, shade: [{ pts: [[60, -220], [260, -220], [260, 220], [40, 220]], color: PAL.coral, alpha: .35 }] });
     [[[-186, -20], [-150, -62], [-112, -30], [-128, 14], [-84, 40], [-52, 8]], [[-138, -132], [-92, -96], [-104, -58]], [[-34, -178], [-52, -128], [-12, -98], [-34, -50], [8, -22], [40, -52]], [[70, -166], [46, -118], [92, -92], [80, -46], [128, -28]], [[168, -112], [134, -82], [166, -46], [196, -26]], [[202, 34], [160, 16], [128, 44], [84, 22], [60, 60], [16, 40], [-8, 78]], [[-160, 74], [-120, 70], [-96, 96]], [[96, 96], [120, 72]]].forEach((p, i) => ink(g, spline(p, false, 9), 6, { seed: 12 + i })); });
-  at(g, 1520, 400, pop(t, 1.6), () => { // 표정 있는 컴퓨터
+  at(g, 1520, 400, pop(t, 2.9), () => { // 표정 있는 컴퓨터
     shape(g, rrect(-215, -180, 430, 320, 34), { fill: PAL.paper, line: 6, seed: 5, shade: [{ pts: rect(110, -200, 140, 360), color: PAL.paperD }] }); shape(g, rrect(-170, -140, 340, 215, 24), { fill: PAL.tealDD, line: 5, seed: 6 });
-    const on = t > 2.7; [-62, 62].forEach((x, i) => on ? ink(g, [[x - 26, -30], [x, -58], [x + 26, -30]], 11, { color: PAL.mustardL, seed: 7 + i, taper: false }) : shape(g, ellipse(x, -44, 15, 20, 18), { fill: PAL.mustardL, line: 0, grain: 0 })); ink(g, spline(on ? [[-46, 10], [0, 42], [46, 10]] : [[-30, 22], [0, 24], [30, 22]], false, 7), 10, { color: PAL.mustardL, seed: 9, taper: false });
+    const on = t > 3.9; [-62, 62].forEach((x, i) => on ? ink(g, [[x - 26, -30], [x, -58], [x + 26, -30]], 11, { color: PAL.mustardL, seed: 7 + i, taper: false }) : shape(g, ellipse(x, -44, 15, 20, 18), { fill: PAL.mustardL, line: 0, grain: 0 })); ink(g, spline(on ? [[-46, 10], [0, 42], [46, 10]] : [[-30, 22], [0, 24], [30, 22]], false, 7), 10, { color: PAL.mustardL, seed: 9, taper: false });
     shape(g, [[-90, 140], [90, 140], [130, 200], [-130, 200]], { fill: PAL.chromeD, line: 5, seed: 10 }); [-150, -110].forEach((x, i) => shape(g, ellipse(x, 108, 13, 13, 16), { fill: [PAL.coral, PAL.mustard][i], line: 3, seed: 11 })); });
-  label(g, '심리학', 400, 690, pop(t, .5), { px: 66 }); label(g, '컴퓨터', 1520, 690, pop(t, 1.9), { px: 66 });
-  const u = eo(seg(t, 2.1, 2.9)); [0, 1, 2].forEach(i => { const P = spline([[610, 330 + i * 70], [800, 150 + i * 55], [1120, 150 + i * 55], [1300, 330 + i * 70]], false, 14); ink(g, P, 6, { upto: u, seed: 14 + i, breaks: .1 }); if (u >= 1) for (let k = 0; k < 2; k++) { const q = P[Math.floor(((T * .75 + i * .2 + k * .5) % 1) * (P.length - 1))]; shape(g, ellipse(q[0], q[1], 15, 15, 16), { fill: [PAL.mustard, PAL.coral, PAL.teal][i], line: 3.4, seed: 17, grain: 0 }); } });
-  person(g, { x: 950, y: 1010, s: 1.12, hair: 'silver', glasses: true, suit: 'green', tie: PAL.mustard, face: 'smile', blink: blink(T, 1), look: [twos(Math.sin(T * 1.6)) * 4, 0], A: [t > 2 ? -.35 : 1.2, t > 2 ? -.75 : 1.4], B: [t > .5 ? 3.5 : 1.9, t > .5 ? 3.95 : 1.7] });
+  label(g, '심리학', 400, 690, pop(t, 1.4), { px: 66 }); label(g, '컴퓨터', 1520, 690, pop(t, 3.2), { px: 66 });
+  const u = eo(seg(t, 3.3, 4)); [0, 1, 2].forEach(i => { const P = spline([[610, 330 + i * 70], [800, 150 + i * 55], [1120, 150 + i * 55], [1300, 330 + i * 70]], false, 14); ink(g, P, 6, { upto: u, seed: 14 + i, breaks: .1 }); if (u >= 1) for (let k = 0; k < 2; k++) { const q = P[Math.floor(((T * .75 + i * .2 + k * .5) % 1) * (P.length - 1))]; shape(g, ellipse(q[0], q[1], 15, 15, 16), { fill: [PAL.mustard, PAL.coral, PAL.teal][i], line: 3.4, seed: 17, grain: 0 }); } });
+  person(g, { x: 950, y: 1010, s: 1.12, hair: 'silver', glasses: true, suit: 'green', tie: PAL.mustard, face: 'smile', blink: blink(T, 1), look: [twos(Math.sin(T * 1.6)) * 4, 0], A: [t > 2.9 ? -.35 : 1.2, t > 2.9 ? -.75 : 1.4], B: [t > 1.3 ? 3.5 : 1.9, t > 1.3 ? 3.95 : 1.7] });
 }
 // 4. AI의 대부
 function godfather(g, t, T) {
+  const k = K(3);
   plane(g, rect(-200, -200, 2400, 1500), PAL.coral); rays(g, 960, 620, 34, 1600, PAL.coralL, { rot: -T * .06, alpha: .5 });
-  person(g, { x: 1390, y: 1360, s: 2.15, dir: -1, bust: true, hair: 'silver', glasses: true, suit: 'navy', tie: PAL.mustard, face: t > 1.2 ? 'happy' : 'smile', blink: blink(T), A: [.55, twos(-1.15 + Math.sin(T * 5) * .08)], B: [1.9, 1.7], ha: 'open' });
-  big(g, 'AI의', 560, 330, 250, pop(t, .55), { plate: PAL.mustard, fill: PAL.paper, off: [0, 14], rot: -.04 }); big(g, '대부', 590, 620, 370, pop(t, .95, .4), { plate: PAL.ink, fill: PAL.mustardL, off: [12, 14], rot: -.04 });
+  person(g, { x: 1390, y: 1360, s: 2.15, dir: -1, bust: true, hair: 'silver', glasses: true, suit: 'navy', tie: PAL.mustard, face: t > k + 2.9 ? 'think' : t > k + .8 ? 'happy' : 'smile', blink: blink(T), A: [.55, twos(-1.15 + Math.sin(T * 5) * .08)], B: [1.9, 1.7], ha: 'open' });
+  big(g, 'AI의', 560, 330, 250, pop(t, k), { plate: PAL.mustard, fill: PAL.paper, off: [0, 14], rot: -.04 }); big(g, '대부', 590, 620, 370, pop(t, k + .8, .4), { plate: PAL.ink, fill: PAL.mustardL, off: [12, 14], rot: -.04 });
   [[180, 160, 60], [980, 190, 44], [240, 860, 50], [900, 850, 66]].forEach(([x, y, r], i) => sparkle(g, x, y, r * (.65 + .35 * Math.sin(T * 4 + i * 2)), { fill: PAL.paper, rot: T * .4 }));
+  at(g, 1735, 215, .84 * pop(t, k + 3.9), () => { shape(g, [[0, -120], [135, 110], [-135, 110]], { fill: PAL.mustard, line: 9, seed: 5 }); text(g, '!', 0, 84, { font: `170px ${BIG}`, align: 'center' }); }, Math.sin(T * 6) * .05);
 }
 // 5. 제목
 function titleCard(g, t, T) {
   ground(g, PAL.paper, PAL.paperD, 890); rays(g, 560, 500, 28, 1500, PAL.paperD, { rot: T * .04, alpha: .55 });
   at(g, 560, 510, pop(t, .1, .45), () => { shape(g, ellipse(0, 0, 372, 412, 70), { fill: PAL.mustard, line: 7, seed: 3 }); shape(g, ellipse(0, 0, 326, 366, 70), { fill: PAL.teal, line: 5, seed: 4 });
     g.save(); path(g, ellipse(0, 0, 322, 362, 70)); g.clip(); person(g, { x: -14, y: 880, s: 1.72, bust: true, hair: 'silver', glasses: true, suit: 'navy', face: 'smile', blink: blink(T), look: [twos(Math.sin(T * 1.3)) * 4, 0], A: [1.3, 1.5], B: [1.9, 1.7] }); g.restore(); });
-  label(g, '한 사람 이야기 · 첫 번째', 1370, 290, pop(t, .5), { px: 54, fill: PAL.teal, ink: PAL.paper });
-  const k = K(4); big(g, '제프리', 1370, 490, 210, pop(t, k + 1.5, .35), { plate: PAL.coral }); big(g, '힌턴', 1370, 720, 260, pop(t, k + 1.75, .35), { plate: PAL.mustard });
+  label(g, '한 사람 이야기 · 첫 번째', 1370, 290, pop(t, K(4) + 1.5), { px: 54, fill: PAL.teal, ink: PAL.paper });
+  const k = K(4); big(g, '제프리', 1370, 490, 210, pop(t, k + 2.1, .35), { plate: PAL.coral }); big(g, '힌턴', 1370, 720, 260, pop(t, k + 2.6, .35), { plate: PAL.mustard });
 }
 // 6. 1947년 12월 런던
 function london(g, t, T) {
@@ -99,26 +101,26 @@ function london(g, t, T) {
   plane(g, spline([[-200, 868], [300, 838], [900, 866], [1500, 836], [2150, 862], [2150, 1200], [-200, 1200]], true, 8), PAL.white);
   person(g, { x: 480, y: 912, s: 1.0, hair: 'dark', suit: 'brown', tie: PAL.teal, face: 'happy', blink: 0, A: [.5, .1], B: [1.9, 1.7], ha: 'open' }); person(g, { x: 1390, y: 912, s: .94, dir: -1, hair: 'brown', long: true, skirt: true, suit: 'plum', tie: null, face: 'smile', blink: blink(T, 2), A: [.6, .1], B: [1.9, 1.7] });
   pram(g, 930, 905, 1.0, T);
-  const k = K(5); at(g, 960, 168, pop(t, k + 1.5, .4), () => { shape(g, rrect(-390, -118, 780, 236, 26), { fill: PAL.paper, line: 6, seed: 5 }); shape(g, rrect(-390, -118, 780, 70, 24), { fill: PAL.coral, line: 5, seed: 6 }); text(g, '영국 런던 · 윔블던', 0, -66, { font: `46px ${SUB}`, align: 'center', fill: PAL.paper }); text(g, '1947년 12월 6일', 0, 70, { font: `96px ${BIG}`, align: 'center', plate: PAL.mustard, off: [5, 5] }); }, -.02);
+  const k = K(5); at(g, 960, 168, pop(t, k + .9, .4), () => { shape(g, rrect(-390, -118, 780, 236, 26), { fill: PAL.paper, line: 6, seed: 5 }); shape(g, rrect(-390, -118, 780, 70, 24), { fill: PAL.coral, line: 5, seed: 6 }); text(g, '영국 런던 · 윔블던', 0, -66, { font: `46px ${SUB}`, align: 'center', fill: PAL.paper }); text(g, '1947년 12월 6일', 0, 70, { font: `96px ${BIG}`, align: 'center', plate: PAL.mustard, off: [5, 5] }); }, -.02);
   for (let i = 0; i < 90; i++) { const v = 60 + hash(i, 2) * 90, y = (hash(i, 3) * 1200 + T * v) % 1150 - 30, x = hash(i, 1) * 2000 - 40 + Math.sin(T + i) * 24; shape(g, ellipse(x, y, 4 + hash(i, 5) * 6, 4 + hash(i, 5) * 6, 10), { fill: PAL.white, line: 0, grain: 0, off: [0, 0] }); }
 }
 // 7. 학자 집안 액자
 function family(g, t, T) {
   ground(g, PAL.avocadoL, PAL.avocado, 900); for (let i = 0; i < 24; i++) sparkle(g, 60 + (i % 8) * 262, 120 + Math.floor(i / 8) * 270 + (i % 2) * 60, 20, { fill: PAL.avocado, alpha: .55 });
   const k = K(6), C = [['dark', 'brown', PAL.teal, 1, 1], ['silver', 'plum', PAL.mustard, 1, 0], ['side', 'grey', PAL.coralL, 0, 1], ['brown', 'green', PAL.blue, 1, 0]];
-  C.forEach(([hair, suit, bg, gl, wh], i) => at(g, 300 + i * 440, 440 + (i % 2) * 46, pop(t, k + .15 + i * .4, .4), () => { ink(g, [[0, -330], [0, -262]], 4, { taper: false }); shape(g, rrect(-178, -262, 356, 470, 14), { fill: PAL.mustardD, line: 6, seed: 5 + i }); shape(g, rrect(-142, -226, 284, 398, 8), { fill: bg, line: 4, seed: 15 + i });
+  C.forEach(([hair, suit, bg, gl, wh], i) => at(g, 300 + i * 440, 440 + (i % 2) * 46, pop(t, k + .15 + i * .3, .4), () => { ink(g, [[0, -330], [0, -262]], 4, { taper: false }); shape(g, rrect(-178, -262, 356, 470, 14), { fill: PAL.mustardD, line: 6, seed: 5 + i }); shape(g, rrect(-142, -226, 284, 398, 8), { fill: bg, line: 4, seed: 15 + i });
     g.save(); path(g, rrect(-140, -224, 280, 394, 8)); g.clip(); person(g, { x: -14 * (i % 2 ? -1 : 1), y: 690, s: 1.5, dir: i % 2 ? -1 : 1, bust: true, hair, suit, long: i === 3, glasses: !!gl, whiskers: !!wh, tie: [PAL.coral, PAL.teal, PAL.mustard, PAL.coral][i], face: ['smile', 'think', 'smile', 'happy'][i], blink: blink(T, i * .9) }); g.restore(); }, Math.sin(T * 1.5 + i) * .012));
-  big(g, '학자 집안', 960, 835, 120, pop(t, k + 1.8), { plate: PAL.mustardL });
+  big(g, '학자 집안', 960, 835, 120, pop(t, k + 1.35), { plate: PAL.mustardL });
 }
 // 8. 조지 불: 참과 거짓 스위치
 function boole(g, t, T) {
   ground(g, PAL.blue, PAL.blueD, 900); const k = K(7);
-  person(g, { x: 430, y: 1015, s: 1.36, hair: 'side', whiskers: true, suit: 'plum', tie: PAL.ink, face: t > k + 4.3 ? 'happy' : 'smile', blink: blink(T), A: [t > k + 1.9 ? -.12 : 1.1, t > k + 1.9 ? twos(-.3 + Math.sin(T * 6) * .07) : 1.4], B: [1.9, 1.7], ha: 'point' });
+  person(g, { x: 430, y: 1015, s: 1.36, hair: 'side', whiskers: true, suit: 'plum', tie: PAL.ink, face: t > k + 3.2 ? 'happy' : 'smile', blink: blink(T), A: [t > k + .8 ? -.12 : 1.1, t > k + .8 ? twos(-.3 + Math.sin(T * 6) * .07) : 1.4], B: [1.9, 1.7], ha: 'point' });
   shape(g, rrect(800, 90, 1010, 670, 40), { fill: PAL.paper, line: 7, seed: 5, shade: [{ pts: rect(1560, 60, 300, 760), color: PAL.paperD }] });
-  [['참', 1050, 2.2, PAL.teal, '1'], ['거짓', 1540, 2.9, PAL.coral, '0']].forEach(([s, x, d, c, n], i) => { const u = eo(seg(t, k + d, k + d + .14)); big(g, s, x, 225, 110, pop(t, k + .3 + i * .15)); shape(g, rrect(x - 70, 310, 140, 250, 70), { fill: u > .5 ? c : PAL.chromeD, line: 6, seed: 7 + i }); shape(g, ellipse(x, lerp(490, 380, u), 58, 58, 40), { fill: PAL.white, line: 5, seed: 9 + i }); big(g, n, x, 665, 150, pop(t, k + d + .1), { plate: c }); });
+  [['참', 1050, 1, PAL.teal, '1'], ['거짓', 1540, 1.4, PAL.coral, '0']].forEach(([s, x, d, c, n], i) => { const u = eo(seg(t, k + d, k + d + .14)); big(g, s, x, 225, 110, pop(t, k + .3 + i * .15)); shape(g, rrect(x - 70, 310, 140, 250, 70), { fill: u > .5 ? c : PAL.chromeD, line: 6, seed: 7 + i }); shape(g, ellipse(x, lerp(490, 380, u), 58, 58, 40), { fill: PAL.white, line: 5, seed: 9 + i }); big(g, n, x, 665, 150, pop(t, k + d + .1), { plate: c }); });
   [860, 1750].forEach(x => [130, 715].forEach((y, i) => shape(g, ellipse(x, y, 11, 11, 14), { fill: PAL.chrome, line: 3, seed: 3 + i })));
-  label(g, '수학자 조지 불', 430, 120, pop(t, k + 3.9), { px: 62, fill: PAL.mustard }); 
-  if (t > k + 3.3) for (let i = 0; i < 22; i++) { const x = (i * 96 + T * 150) % 2110 - 90; text(g, hash(i, 4) > .5 ? '1' : '0', x, 858, { font: `74px ${BIG}`, align: 'center', fill: hash(i, 4) > .5 ? PAL.mustardL : PAL.blueL, alpha: seg(t, k + 3.3, k + 3.9) * (x < 830 ? 0 : .95) }); }
+  label(g, '수학자 조지 불', 430, 120, pop(t, k + 3.2), { px: 62, fill: PAL.mustard }); 
+  if (t > k + 1.8) for (let i = 0; i < 22; i++) { const x = (i * 96 + T * 150) % 2110 - 90; text(g, hash(i, 4) > .5 ? '1' : '0', x, 858, { font: `74px ${BIG}`, align: 'center', fill: hash(i, 4) > .5 ? PAL.mustardL : PAL.blueL, alpha: seg(t, k + 1.8, k + 2.4) * (x < 830 ? 0 : .95) }); }
 }
 // 9. 별자리가 된 신경망을 올려다보는 아이
 function destiny(g, t, T) {
