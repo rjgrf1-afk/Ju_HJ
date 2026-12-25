@@ -91,6 +91,6 @@ for l in L:
 vr = fftconvolve(vo, ir[:, 0] * np.exp(-np.arange(len(ir)) / SR * 9))[:len(vo)]; vo = vo + .025 * vr
 on = np.zeros(len(vo)); [on.__setitem__(slice(max(0, int((l["t0"] - .12) * SR)), int((l["t1"] + .1) * SR)), 1) for l in L]; on = sosfilt(butter(1, 1.2, "low", fs=SR, output="sos"), on).clip(0, 1)
 rms = lambda x: np.sqrt(np.mean(x ** 2)); mus *= .06 / rms(mus[:N])
-mid = np.stack([fl(mus[:, c], [350, 3200], "band") for c in (0, 1)], 1); low = np.stack([fl(mus[:, c], 230, "low") for c in (0, 1)], 1); mus = mus - (.5 * on)[:, None] * mid - (.4 * on)[:, None] * low; mus *= (.76 - .32 * on)[:, None]  # 말할 때 목소리 음역만 더 비움
+mid = np.stack([fl(mus[:, c], [350, 3200], "band") for c in (0, 1)], 1); low = np.stack([fl(mus[:, c], 230, "low") for c in (0, 1)], 1); mus = mus - (.6 * on)[:, None] * mid - (.4 * on)[:, None] * low; mus *= (.76 - .46 * on)[:, None]  # 말할 때 목소리 음역만 더 비움
 m = vo[:, None] * .95 + mus + fx * .75; m = m[:N]; f = int(.6 * SR); m[-f:] *= np.linspace(1, 0, f)[:, None]
 m = np.tanh(m * 1.1) / 1.1; sf.write(H / "out" / "mix.wav", m, SR); sf.write(H / "out" / "music.wav", mus[:N], SR); sf.write(H / "out" / "voice_only.wav", vo[:N], SR); print("길이", round(DUR, 1), "최대", round(float(np.abs(m).max()), 2))

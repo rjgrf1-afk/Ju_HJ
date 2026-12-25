@@ -198,3 +198,4 @@
 
 - 12/25 목소리·전개 공부(리뷰엉이·신비한 건축사전·부산핫플): `research/voice-study.md`. 채널 주인이 견본 셋 중 고르면 힌턴 편 대본을 '문제→막힘→뒤집기→해결'과 말하듯 하는 말투로 고치고 전 줄을 다시 녹음한다.
 - **12/25 채널 주인 확정('딱이다')**: '한 사람 이야기' 목소리 = 견본 3번(억양 크게: exaggeration 1.2·cfg .45·temp .75, `story/record.py`) + 칼칼함 없앤 음색(`film/brighten.py` PSOLA +2반음). 대본은 말하듯('~거든요·~죠'), 줄마다 speed·hold로 완급. 입버릇 '여기서 멈췄다면, 이 이야기는 없었겠죠.' 다음 편도 이 설정 그대로.
+- 12/25 새 목소리로 힌턴 편 완성본(4분 44초, −15 LUFS) 다시 만들어 채널 주인에게 보냄. 확인 대기. 순서: `record.py` → `brighten.py out/voice` → `ends.py`(말끝 군소리 자르기) → `build_lines.py` → 낱말 시각(out/voice/words.json)에 맞춰 그림·CUES 시각 조정 → events → `mix.py`(새 목소리가 부드러워 말할 때 음악을 더 낮춤: .76−.46) → 렌더. 올리기는 '한 사람 이야기' 채널 개설·전화 인증·YT_REFRESH_TOKEN_STORY 뒤에.
