@@ -1,91 +1,520 @@
 {
-  "slug": "hinton",
-  "person": "제프리 힌턴",
-  "title": "모두가 안 된다던 길을 끝까지 걸은 남자 | 제프리 힌턴 이야기",
-  "thumb": {"big": "AI의 대부", "small": "모두가 틀렸다고 했다", "icon": "neurology"},
-  "scenes": [
-    {"chapter": "노벨상을 받은 심리학자", "label": "2024년 10월", "bg": "night", "actors": [{"who": "hinton", "age": "old", "x": 620, "pose": "cheer"}], "icon": "emoji_events",
-     "lines": [
-      {"t": "2024년 10월, 노벨 물리학상 수상자가 발표됩니다.", "big": "노벨 물리학상"},
-      {"t": "그런데 이름이 불린 사람은 물리학자가 아니었습니다."},
-      {"t": "대학에서 심리학을 공부했고, 평생 컴퓨터에게 배우는 법을 가르쳐 온 사람."},
-      {"t": "사람들은 그를 'AI의 대부'라고 부릅니다.", "big": "AI의 대부"},
-      {"t": "오늘의 한 사람, 제프리 힌턴의 이야기입니다.", "big": "제프리 힌턴"}]},
-    {"chapter": "생각하는 기계의 집안", "label": "1947년 · 영국 런던", "bg": "warm", "actors": [{"who": "a", "x": 470, "pose": "stand"}, {"who": "hinton", "age": "baby", "x": 640, "pose": "cheer", "scale": 0.5}, {"who": "b", "x": 810, "pose": "wave"}], "icon": "home",
-     "lines": [
-      {"t": "제프리 힌턴은 1947년 12월 6일, 영국 런던의 윔블던에서 태어났습니다.", "big": "1947년 12월 6일"},
-      {"t": "그의 집안에는 이름난 학자가 많았습니다."},
-      {"t": "조상 중에는 컴퓨터의 기본이 되는 '참과 거짓의 논리'를 만든 수학자 조지 불도 있습니다.", "big": "조지 불", "icon": "calculate"},
-      {"t": "어쩌면 생각하는 기계를 만드는 일은, 처음부터 그의 운명이었는지도 모릅니다."}]},
-    {"chapter": "뇌는 어떻게 배울까", "label": "1970년대", "bg": "blue", "actors": [{"who": "hinton", "age": "young", "x": 600, "pose": "think"}], "icon": "psychology",
-     "lines": [
-      {"t": "젊은 힌턴은 한 가지 질문에 사로잡힙니다."},
-      {"t": "뇌는 도대체 어떻게 배우는 걸까?", "big": "뇌는 어떻게 배울까?"},
-      {"t": "그는 케임브리지 대학교에서 실험심리학을 공부해 1970년에 졸업합니다.", "big": "케임브리지 · 1970", "icon": "school"},
-      {"t": "그리고 에든버러 대학교에서 인공지능을 연구해, 1978년에 박사 학위를 받습니다.", "big": "에든버러 · 1978", "icon": "school"}]},
-    {"chapter": "인공 신경망", "label": "아이디어", "bg": "mint", "actors": [{"who": "hinton", "age": "young", "x": 420, "pose": "talk"}], "net": true,
-     "lines": [
-      {"t": "그가 붙잡은 생각은 이것이었습니다."},
-      {"t": "뇌는 수많은 신경세포가 서로 연결된 그물이다.", "big": "연결된 그물"},
-      {"t": "그렇다면 컴퓨터 안에도 이런 그물을 만들면, 기계도 스스로 배울 수 있지 않을까?"},
-      {"t": "이것을 '인공 신경망'이라고 부릅니다.", "big": "인공 신경망"}]},
-    {"chapter": "아무도 믿지 않았다", "label": "1970~80년대", "bg": "gray", "actors": [{"who": "hinton", "age": "young", "x": 420, "pose": "stand"}, {"who": "a", "x": 900, "pose": "talk", "flip": true}, {"who": "c", "x": 1080, "pose": "talk", "flip": true}], "icon": "forum",
-     "lines": [
-      {"t": "하지만 당시 많은 학자들은 이 생각을 믿지 않았습니다."},
-      {"t": "신경망은 잘 안 된다, 시간 낭비다, 라는 말을 오랫동안 들어야 했죠.", "big": "\"시간 낭비야\""},
-      {"t": "그래도 힌턴은 멈추지 않았습니다."}]},
-    {"chapter": "볼츠만 머신과 오차 역전파", "label": "1980년대", "bg": "mint", "actors": [{"who": "hinton", "age": "young", "x": 420, "pose": "talk"}], "net": "back",
-     "lines": [
-      {"t": "그는 동료들과 함께 물리학의 원리를 빌려 온 신경망, '볼츠만 머신'을 만듭니다.", "big": "볼츠만 머신"},
-      {"t": "훗날 노벨 물리학상으로 이어지는 연구가 바로 이것입니다."},
-      {"t": "그리고 1986년, 동료 데이비드 러멜하트, 로널드 윌리엄스와 함께 학술지 네이처에 논문을 발표합니다.", "big": "1986 · 네이처"},
-      {"t": "틀린 답을 내면, 틀린 만큼 거꾸로 거슬러 올라가며 연결을 조금씩 고치는 방법."},
-      {"t": "바로 '오차 역전파'입니다.", "big": "오차 역전파"},
-      {"t": "이 방법을 처음 떠올린 사람이 힌턴만은 아니었지만, 이 논문 덕분에 신경망은 다시 주목받게 됩니다."}]},
-    {"chapter": "캐나다 토론토로", "label": "1987년 · 캐나다 토론토", "bg": "warm", "actors": [{"who": "hinton", "age": "mid", "x": 620, "pose": "wave"}], "icon": "flight",
-     "lines": [
-      {"t": "1987년, 힌턴은 미국 카네기멜런 대학교를 떠나 캐나다 토론토 대학교로 자리를 옮깁니다.", "big": "토론토 대학교"},
-      {"t": "그리고 그곳에서 수십 년 동안, 유행과 상관없이 신경망 연구를 이어 갑니다."}]},
-    {"chapter": "2012년, 알렉스넷", "label": "2012년", "bg": "night", "actors": [{"who": "b", "x": 380, "pose": "cheer", "scale": 0.9}, {"who": "hinton", "age": "old", "x": 560, "pose": "cheer"}, {"who": "c", "x": 740, "pose": "cheer", "scale": 0.9}], "icon": "photo_camera",
-     "lines": [
-      {"t": "그리고 2012년, 모든 것이 바뀝니다.", "big": "2012년"},
-      {"t": "힌턴은 제자 알렉스 크리젭스키, 일리야 수츠케버와 함께, 사진 속 물체를 알아맞히는 대회 '이미지넷'에 나갑니다.", "big": "이미지넷 대회"},
-      {"t": "게임용 그래픽 카드로 훈련시킨 그들의 신경망, '알렉스넷'은 다른 팀들을 큰 차이로 따돌리고 1위를 차지합니다.", "big": "1위", "icon": "emoji_events"},
-      {"t": "세상이 드디어 신경망의 힘을 알아본 순간이었습니다."}]},
-    {"chapter": "세 사람 회사의 경매", "label": "2012~2013년", "bg": "gold", "actors": [{"who": "b", "x": 380, "pose": "stand", "scale": 0.9}, {"who": "hinton", "age": "old", "x": 560, "pose": "talk"}, {"who": "c", "x": 740, "pose": "stand", "scale": 0.9}], "icon": "gavel",
-     "lines": [
-      {"t": "얼마 뒤 힌턴과 두 제자는 직원이 세 명뿐인 작은 회사를 세웁니다."},
-      {"t": "그러자 세계적인 기술 기업들이 이 회사를 사겠다며 경매에 뛰어듭니다.", "big": "경매 시작"},
-      {"t": "값은 계속 올라 약 4400만 달러에 이르렀고, 회사는 결국 구글로 가게 됩니다.", "big": "약 4400만 달러"},
-      {"t": "힌턴은 구글에서 일하면서도, 토론토 대학교에서 연구를 이어 갔습니다."}]},
-    {"chapter": "딥러닝의 시대", "label": "2010년대", "bg": "blue", "actors": [{"who": "hinton", "age": "old", "x": 420, "pose": "talk"}], "net": true,
-     "lines": [
-      {"t": "신경망을 여러 층으로 깊게 쌓은 '딥러닝'은 이후 음성 인식과 번역, 그리고 오늘날의 AI 챗봇으로 이어집니다.", "big": "딥러닝"},
-      {"t": "2018년, 힌턴은 요슈아 벤지오, 얀 르쿤과 함께 '컴퓨터 분야의 노벨상'이라 불리는 튜링상을 받습니다.", "big": "2018 튜링상", "icon": "workspace_premium"}]},
-    {"chapter": "구글을 떠나다", "label": "2023년", "bg": "gray", "actors": [{"who": "hinton", "age": "old", "x": 620, "pose": "think"}], "icon": "warning",
-     "lines": [
-      {"t": "그런데 2023년, 힌턴은 뜻밖의 결정을 내립니다."},
-      {"t": "약 10년 동안 일한 구글을 떠난 것입니다.", "big": "구글을 떠나다"},
-      {"t": "이유는 AI의 위험에 대해 자유롭게 말하고 싶어서였습니다.", "big": "AI의 위험"},
-      {"t": "자신이 평생 키워 온 기술이 생각보다 훨씬 빨리 강해지고 있다는 걱정 때문이었죠."}]},
-    {"chapter": "노벨 물리학상", "label": "2024년", "bg": "gold", "actors": [{"who": "a", "x": 420, "pose": "cheer", "age": "old"}, {"who": "hinton", "age": "old", "x": 620, "pose": "cheer"}], "icon": "military_tech",
-     "lines": [
-      {"t": "그리고 2024년, 힌턴은 존 홉필드와 함께 노벨 물리학상을 받습니다.", "big": "2024 노벨 물리학상"},
-      {"t": "인공 신경망으로 기계가 배울 수 있게 한 기초를 놓은 공로였습니다."}]},
-    {"chapter": "한 사람의 질문", "label": "오늘", "bg": "night", "actors": [{"who": "hinton", "age": "old", "x": 620, "pose": "stand"}], "icon": "lightbulb",
-     "lines": [
-      {"t": "모두가 안 된다고 할 때도, 그는 수십 년 동안 같은 질문을 붙잡았습니다."},
-      {"t": "그리고 그 질문은 결국 세상을 바꿨습니다.", "big": "세상을 바꾼 질문"},
-      {"t": "그런데 지금 그는, 자신이 만든 기술을 조심하라고 말합니다."},
-      {"t": "여러분은 어떻게 생각하시나요? 댓글로 들려주세요.", "icon": "chat"},
-      {"t": "다음 이야기에서 또 만나요. 한 사람 이야기였습니다.", "big": "한 사람 이야기"}]}
-  ],
-  "sources": [
-    "https://www.cs.toronto.edu/~hinton/bio.html",
-    "https://thecanadianencyclopedia.ca/en/article/geoffrey-hinton",
-    "https://www.nobelprize.org/prizes/physics/2024/press-release/",
-    "https://amturing.acm.org/award_winners/hinton_4791679",
-    "https://csd.cmu.edu/news/former-cmu-professor-shares-2018-turing-award-for-deep-learning",
-    "https://www.ucl.ac.uk/about/search-faces-ucl/intelligent-futures-geoffrey-hinton-godfather-turned-critic-ai"
-  ]
+ "slug": "hinton",
+ "person": "제프리 힌턴",
+ "title": "모두가 안 된다던 길을 끝까지 걸은 남자 | 제프리 힌턴 이야기",
+ "thumb": {
+  "big": "AI의 대부",
+  "small": "모두가 틀렸다고 했다",
+  "icon": "neurology"
+ },
+ "scenes": [
+  {
+   "chapter": "노벨상을 받은 심리학자",
+   "label": "2024년 10월",
+   "bg": "night",
+   "actors": [
+    {
+     "who": "hinton",
+     "age": "old",
+     "x": 620,
+     "pose": "cheer"
+    }
+   ],
+   "icon": "emoji_events",
+   "lines": [
+    {
+     "t": "2024년 10월, 노벨 물리학상 발표장.",
+     "big": "노벨 물리학상",
+     "speed": 1.07
+    },
+    {
+     "t": "그런데, 이름이 불린 사람은 물리학자가 아니었습니다!",
+     "speed": 1.0
+    },
+    {
+     "t": "대학에서는 심리학을 배웠고, 평생 컴퓨터를 가르친 사람이었죠.",
+     "speed": 1.07
+    },
+    {
+     "t": "'AI의 대부'. 그런데 이 사람, 자기가 만든 AI를 조심하라고 경고합니다.",
+     "big": "AI의 대부",
+     "speed": 1.0
+    },
+    {
+     "t": "도대체 왜 그럴까요? 오늘의 한 사람, 제프리 힌턴입니다.",
+     "big": "제프리 힌턴",
+     "speed": 1.0,
+     "hold": 1
+    }
+   ]
+  },
+  {
+   "chapter": "생각하는 기계의 집안",
+   "label": "1947년 · 영국 런던",
+   "bg": "warm",
+   "actors": [
+    {
+     "who": "a",
+     "x": 470,
+     "pose": "stand"
+    },
+    {
+     "who": "hinton",
+     "age": "baby",
+     "x": 640,
+     "pose": "cheer",
+     "scale": 0.5
+    },
+    {
+     "who": "b",
+     "x": 810,
+     "pose": "wave"
+    }
+   ],
+   "icon": "home",
+   "lines": [
+    {
+     "t": "1947년 12월, 영국 런던. 힌턴은 조금 특별한 집안에서 태어납니다.",
+     "big": "1947년 12월 6일",
+     "speed": 1.07
+    },
+    {
+     "t": "집안에 이름난 학자가 한둘이 아니었거든요.",
+     "speed": 1.07
+    },
+    {
+     "t": "컴퓨터의 뿌리가 된 '참과 거짓의 논리', 그걸 만든 수학자 조지 불이 바로 그의 조상입니다.",
+     "big": "조지 불",
+     "icon": "calculate",
+     "speed": 1.07
+    },
+    {
+     "t": "생각하는 기계를 만드는 일, 어쩌면 태어날 때부터 정해져 있었는지도 모르죠.",
+     "speed": 1.07
+    }
+   ]
+  },
+  {
+   "chapter": "뇌는 어떻게 배울까",
+   "label": "1970년대",
+   "bg": "blue",
+   "actors": [
+    {
+     "who": "hinton",
+     "age": "young",
+     "x": 600,
+     "pose": "think"
+    }
+   ],
+   "icon": "psychology",
+   "lines": [
+    {
+     "t": "젊은 힌턴은 이상한 질문 하나에 꽂힙니다.",
+     "speed": 1.07
+    },
+    {
+     "t": "뇌는, 도대체 어떻게 배우는 걸까?",
+     "big": "뇌는 어떻게 배울까?",
+     "speed": 1.0,
+     "hold": 1
+    },
+    {
+     "t": "답을 찾으려고 케임브리지 대학교에서 실험심리학을 공부하고, 1970년에 졸업하죠.",
+     "big": "케임브리지 · 1970",
+     "icon": "school",
+     "speed": 1.07
+    },
+    {
+     "t": "다음은 인공지능이었습니다. 에든버러 대학교에서 연구해, 1978년에 박사가 됩니다.",
+     "big": "에든버러 · 1978",
+     "icon": "school",
+     "speed": 1.07
+    }
+   ]
+  },
+  {
+   "chapter": "인공 신경망",
+   "label": "아이디어",
+   "bg": "mint",
+   "actors": [
+    {
+     "who": "hinton",
+     "age": "young",
+     "x": 420,
+     "pose": "talk"
+    }
+   ],
+   "net": true,
+   "lines": [
+    {
+     "t": "그가 붙잡은 생각은, 의외로 단순했습니다.",
+     "speed": 1.07
+    },
+    {
+     "t": "뇌는, 신경세포가 서로 연결된 거대한 그물이거든요.",
+     "big": "연결된 그물",
+     "speed": 1.07
+    },
+    {
+     "t": "그럼 컴퓨터 안에 이런 그물을 만들면? 기계도 스스로 배우지 않을까?",
+     "speed": 1.07
+    },
+    {
+     "t": "이게 바로, '인공 신경망'입니다.",
+     "big": "인공 신경망",
+     "speed": 1.0,
+     "hold": 1
+    }
+   ]
+  },
+  {
+   "chapter": "아무도 믿지 않았다",
+   "label": "1970~80년대",
+   "bg": "gray",
+   "actors": [
+    {
+     "who": "hinton",
+     "age": "young",
+     "x": 420,
+     "pose": "stand"
+    },
+    {
+     "who": "a",
+     "x": 900,
+     "pose": "talk",
+     "flip": true
+    },
+    {
+     "who": "c",
+     "x": 1080,
+     "pose": "talk",
+     "flip": true
+    }
+   ],
+   "icon": "forum",
+   "lines": [
+    {
+     "t": "그런데 문제가 있었습니다. 많은 학자들이 이 생각을 믿지 않았거든요.",
+     "speed": 1.07
+    },
+    {
+     "t": "그건 안 된다, 시간 낭비다. 이 말을 정말 오랫동안 들어야 했습니다.",
+     "big": "\"시간 낭비야\"",
+     "speed": 1.07
+    },
+    {
+     "t": "여기서 멈췄다면, 이 이야기는 없었겠죠.",
+     "speed": 1.0,
+     "hold": 1
+    }
+   ]
+  },
+  {
+   "chapter": "볼츠만 머신과 오차 역전파",
+   "label": "1980년대",
+   "bg": "mint",
+   "actors": [
+    {
+     "who": "hinton",
+     "age": "young",
+     "x": 420,
+     "pose": "talk"
+    }
+   ],
+   "net": "back",
+   "lines": [
+    {
+     "t": "힌턴은 동료들과 물리학에서 힌트를 얻습니다. 그렇게 나온 게, '볼츠만 머신'이죠.",
+     "big": "볼츠만 머신",
+     "speed": 1.07
+    },
+    {
+     "t": "바로 이 연구가, 훗날 노벨 물리학상으로 돌아옵니다.",
+     "speed": 1.07
+    },
+    {
+     "t": "그리고 1986년. 러멜하트, 윌리엄스와 함께 학술지 네이처에 논문 한 편을 냅니다.",
+     "big": "1986 · 네이처",
+     "speed": 1.07
+    },
+    {
+     "t": "방법은 이렇습니다. 답이 틀리면, 거꾸로 되짚어 가면서 연결을 조금씩 고치는 겁니다.",
+     "speed": 1.07
+    },
+    {
+     "t": "이름하여, '오차 역전파'.",
+     "big": "오차 역전파",
+     "speed": 1.0,
+     "hold": 1
+    },
+    {
+     "t": "힌턴이 맨 처음 떠올린 건 아니었어요. 하지만 이 논문 덕분에, 신경망은 다시 주목받기 시작합니다.",
+     "speed": 1.07
+    }
+   ]
+  },
+  {
+   "chapter": "캐나다 토론토로",
+   "label": "1987년 · 캐나다 토론토",
+   "bg": "warm",
+   "actors": [
+    {
+     "who": "hinton",
+     "age": "mid",
+     "x": 620,
+     "pose": "wave"
+    }
+   ],
+   "icon": "flight",
+   "lines": [
+    {
+     "t": "1987년, 힌턴은 미국을 떠나 캐나다 토론토 대학교로 갑니다.",
+     "big": "토론토 대학교",
+     "speed": 1.07
+    },
+    {
+     "t": "유행이 바뀌어도, 관심이 식어도, 수십 년을 신경망 하나에 매달렸죠.",
+     "speed": 1.07
+    }
+   ]
+  },
+  {
+   "chapter": "2012년, 알렉스넷",
+   "label": "2012년",
+   "bg": "night",
+   "actors": [
+    {
+     "who": "b",
+     "x": 380,
+     "pose": "cheer",
+     "scale": 0.9
+    },
+    {
+     "who": "hinton",
+     "age": "old",
+     "x": 560,
+     "pose": "cheer"
+    },
+    {
+     "who": "c",
+     "x": 740,
+     "pose": "cheer",
+     "scale": 0.9
+    }
+   ],
+   "icon": "photo_camera",
+   "lines": [
+    {
+     "t": "그리고 2012년. 모든 게 뒤집힙니다!",
+     "big": "2012년",
+     "speed": 1.0,
+     "hold": 1
+    },
+    {
+     "t": "힌턴은 두 제자, 크리젭스키와 수츠케버를 데리고 사진 맞히기 대회, '이미지넷'에 나갑니다.",
+     "big": "이미지넷 대회",
+     "speed": 1.07
+    },
+    {
+     "t": "무기는 게임용 그래픽 카드. 결과는요? '알렉스넷'이 큰 차이로 1위를 해 버립니다!",
+     "big": "1위",
+     "icon": "emoji_events",
+     "speed": 1.07
+    },
+    {
+     "t": "세상이 드디어, 신경망의 힘을 알아본 순간이었습니다.",
+     "speed": 1.0,
+     "hold": 1
+    }
+   ]
+  },
+  {
+   "chapter": "세 사람 회사의 경매",
+   "label": "2012~2013년",
+   "bg": "gold",
+   "actors": [
+    {
+     "who": "b",
+     "x": 380,
+     "pose": "stand",
+     "scale": 0.9
+    },
+    {
+     "who": "hinton",
+     "age": "old",
+     "x": 560,
+     "pose": "talk"
+    },
+    {
+     "who": "c",
+     "x": 740,
+     "pose": "stand",
+     "scale": 0.9
+    }
+   ],
+   "icon": "gavel",
+   "lines": [
+    {
+     "t": "얼마 뒤 힌턴은 두 제자와 회사를 차립니다. 직원은 딱 세 명.",
+     "speed": 1.07
+    },
+    {
+     "t": "그런데 이 작은 회사를 두고, 세계적인 기업들이 경매를 벌입니다.",
+     "big": "경매 시작",
+     "speed": 1.07
+    },
+    {
+     "t": "값은 오르고 또 올라서, 약 4400만 달러. 주인공은 구글이었습니다.",
+     "big": "약 4400만 달러",
+     "speed": 1.0
+    },
+    {
+     "t": "힌턴은 구글에서 일하면서도, 토론토 대학교에서 연구를 놓지 않았죠.",
+     "speed": 1.07
+    }
+   ]
+  },
+  {
+   "chapter": "딥러닝의 시대",
+   "label": "2010년대",
+   "bg": "blue",
+   "actors": [
+    {
+     "who": "hinton",
+     "age": "old",
+     "x": 420,
+     "pose": "talk"
+    }
+   ],
+   "net": true,
+   "lines": [
+    {
+     "t": "신경망을 여러 층으로 깊게 쌓은 '딥러닝'. 음성 인식도, 번역도, 지금 쓰는 AI 챗봇도 여기서 이어집니다.",
+     "big": "딥러닝",
+     "speed": 1.07
+    },
+    {
+     "t": "힌턴은 벤지오, 르쿤과 함께 2018년 튜링상을 받습니다. '컴퓨터 분야의 노벨상'이라 불리는 상이죠.",
+     "big": "2018 튜링상",
+     "icon": "workspace_premium",
+     "speed": 1.07
+    }
+   ]
+  },
+  {
+   "chapter": "구글을 떠나다",
+   "label": "2023년",
+   "bg": "gray",
+   "actors": [
+    {
+     "who": "hinton",
+     "age": "old",
+     "x": 620,
+     "pose": "think"
+    }
+   ],
+   "icon": "warning",
+   "lines": [
+    {
+     "t": "그런데 2023년, 뜻밖의 소식이 전해집니다.",
+     "speed": 1.07
+    },
+    {
+     "t": "10년을 일한 구글을, 스스로 떠난 겁니다.",
+     "big": "구글을 떠나다",
+     "speed": 1.0,
+     "hold": 1
+    },
+    {
+     "t": "이유는 하나. AI의 위험을 자유롭게 말하고 싶어서였습니다.",
+     "big": "AI의 위험",
+     "speed": 1.07
+    },
+    {
+     "t": "평생 키운 기술이, 생각보다 훨씬 빨리 강해지고 있었거든요.",
+     "speed": 1.0,
+     "hold": 1
+    }
+   ]
+  },
+  {
+   "chapter": "노벨 물리학상",
+   "label": "2024년",
+   "bg": "gold",
+   "actors": [
+    {
+     "who": "a",
+     "x": 420,
+     "pose": "cheer",
+     "age": "old"
+    },
+    {
+     "who": "hinton",
+     "age": "old",
+     "x": 620,
+     "pose": "cheer"
+    }
+   ],
+   "icon": "military_tech",
+   "lines": [
+    {
+     "t": "그리고 2024년. 힌턴은 존 홉필드와 함께 노벨 물리학상을 받습니다.",
+     "big": "2024 노벨 물리학상",
+     "speed": 1.07
+    },
+    {
+     "t": "기계가 스스로 배우는 길을 연 공로였죠.",
+     "speed": 1.07
+    }
+   ]
+  },
+  {
+   "chapter": "한 사람의 질문",
+   "label": "오늘",
+   "bg": "night",
+   "actors": [
+    {
+     "who": "hinton",
+     "age": "old",
+     "x": 620,
+     "pose": "stand"
+    }
+   ],
+   "icon": "lightbulb",
+   "lines": [
+    {
+     "t": "다들 안 된다고 할 때, 힌턴은 같은 질문을 놓지 않았습니다.",
+     "speed": 1.07
+    },
+    {
+     "t": "그 질문 하나가, 결국 세상을 바꿨습니다.",
+     "big": "세상을 바꾼 질문",
+     "speed": 1.0,
+     "hold": 1
+    },
+    {
+     "t": "그런 그가 지금, 자기가 만든 기술을 조심하라고 말합니다.",
+     "speed": 1.0
+    },
+    {
+     "t": "여러분은 어떻게 생각하시나요? 댓글로 들려주세요.",
+     "icon": "chat",
+     "speed": 1.07
+    },
+    {
+     "t": "다음 이야기에서 또 만나요. 한 사람 이야기였습니다.",
+     "big": "한 사람 이야기",
+     "speed": 1.07
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.cs.toronto.edu/~hinton/bio.html",
+  "https://thecanadianencyclopedia.ca/en/article/geoffrey-hinton",
+  "https://www.nobelprize.org/prizes/physics/2024/press-release/",
+  "https://amturing.acm.org/award_winners/hinton_4791679",
+  "https://csd.cmu.edu/news/former-cmu-professor-shares-2018-turing-award-for-deep-learning",
+  "https://www.ucl.ac.uk/about/search-faces-ucl/intelligent-futures-geoffrey-hinton-godfather-turned-critic-ai"
+ ]
 }
