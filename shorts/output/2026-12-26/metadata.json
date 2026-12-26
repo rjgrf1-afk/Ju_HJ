@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-26",
+  "format": "names",
+  "title": "틀린 새 이름 3개, 다 찾으셨나요? 🔍 | 3개 다 찾으면 눈썰미 박사 #shorts",
+  "description": "누구나 아는 새 이름 16개 중 3개는 글자가 살짝 틀렸어요. 11초 안에 모두 찾아보세요! 🔍\n몇 개 찾으셨는지 댓글로 남겨 주세요 👇\n눈썰미 연구소에서 매일 저녁 8시에 새 문제가 올라옵니다.\n\n#shorts #틀린이름찾기 #맞춤법 #두뇌퀴즈 #눈썰미테스트 #치매예방",
+  "defaultLanguage": "ko",
+  "defaultAudioLanguage": "ko",
+  "tags": [
+    "틀린이름찾기",
+    "가짜찾기",
+    "맞춤법퀴즈",
+    "두뇌퀴즈",
+    "상식퀴즈",
+    "치매예방",
+    "눈썰미",
+    "새"
+  ],
+  "categoryId": "24",
+  "madeForKids": false,
+  "containsSyntheticMedia": false,
+  "style": "text",
+  "topic": "bird",
+  "cells": [
+    "뻐꾸기",
+    "딱따구리",
+    "종달새",
+    "백로",
+    "까마귀",
+    "참새",
+    "기러기",
+    "꾀꼴이",
+    "갈메기",
+    "꿩",
+    "비둘기",
+    "거위",
+    "오리",
+    "두루미",
+    "닭",
+    "부엉히"
+  ],
+  "fakes": [
+    "꾀꼴이",
+    "갈메기",
+    "부엉히"
+  ],
+  "rights": [
+    "꾀꼬리",
+    "갈매기",
+    "부엉이"
+  ],
+  "answers": [
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "rounds": [
+    {
+      "kind": "names",
+      "grid": 4,
+      "answer_row": 2,
+      "answer_col": 4
+    },
+    {
+      "kind": "names",
+      "grid": 4,
+      "answer_row": 3,
+      "answer_col": 1
+    },
+    {
+      "kind": "names",
+      "grid": 4,
+      "answer_row": 4,
+      "answer_col": 4
+    }
+  ],
+  "videoId": "gzuraJisYmo",
+  "publishAt": "2026-12-26T11:00:00Z",
+  "uploadedBy": "api"
+}
