@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-27",
+  "format": "names",
+  "title": "늘 보던 김치 이름, 이 중 틀린 3개는? 🔍 | 몇 개 보이세요? #shorts",
+  "description": "누구나 아는 김치 이름 16개 중 3개는 글자가 살짝 틀렸어요. 11초 안에 모두 찾아보세요! 🔍\n몇 개 찾으셨는지 댓글로 남겨 주세요 👇\n눈썰미 연구소에서 매일 저녁 8시에 새 문제가 올라옵니다.\n\n#shorts #틀린이름찾기 #맞춤법 #두뇌퀴즈 #눈썰미테스트 #치매예방",
+  "defaultLanguage": "ko",
+  "defaultAudioLanguage": "ko",
+  "tags": [
+    "틀린이름찾기",
+    "가짜찾기",
+    "맞춤법퀴즈",
+    "두뇌퀴즈",
+    "상식퀴즈",
+    "치매예방",
+    "눈썰미",
+    "김치"
+  ],
+  "categoryId": "24",
+  "madeForKids": false,
+  "containsSyntheticMedia": false,
+  "style": "text",
+  "topic": "kimchi",
+  "cells": [
+    "부추김치",
+    "동치메",
+    "오이김치",
+    "석박지",
+    "총각김치",
+    "오이소박이",
+    "양배추김치",
+    "깍두기",
+    "백김치",
+    "묵은지",
+    "나막김치",
+    "파김치",
+    "갓김치",
+    "열무김치",
+    "얼갈이김치",
+    "물김치"
+  ],
+  "fakes": [
+    "동치메",
+    "석박지",
+    "나막김치"
+  ],
+  "rights": [
+    "동치미",
+    "섞박지",
+    "나박김치"
+  ],
+  "answers": [
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      3,
+      3
+    ]
+  ],
+  "rounds": [
+    {
+      "kind": "names",
+      "grid": 4,
+      "answer_row": 1,
+      "answer_col": 2
+    },
+    {
+      "kind": "names",
+      "grid": 4,
+      "answer_row": 1,
+      "answer_col": 4
+    },
+    {
+      "kind": "names",
+      "grid": 4,
+      "answer_row": 3,
+      "answer_col": 3
+    }
+  ],
+  "videoId": "EnGvZrYFTyo",
+  "publishAt": "2026-12-27T11:00:00Z",
+  "uploadedBy": "api"
+}

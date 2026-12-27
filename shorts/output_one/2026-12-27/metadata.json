@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-27",
+  "format": "ox",
+  "title": "금성은 수성보다 뜨겁다, O일까 X일까? 🧠 외 2문제 | 가족과 함께 풀어 보세요 #shorts",
+  "description": "우리가 흔히 잘못 알고 있는 상식, O일까요 X일까요? 5초 안에 골라 보세요! 🧠\n몇 개 맞혔는지 댓글로 남겨 주세요 👇 가족·친구와 함께 풀어도 좋아요.\n눈썰미 연구소에서 매일 낮 12시 지식 퀴즈, 저녁 8시 틀린 이름 찾기가 올라옵니다.\n\n#shorts #OX퀴즈 #상식퀴즈 #두뇌퀴즈 #과학상식 #치매예방",
+  "defaultLanguage": "ko",
+  "defaultAudioLanguage": "ko",
+  "tags": [
+    "OX퀴즈",
+    "상식퀴즈",
+    "두뇌퀴즈",
+    "과학상식",
+    "잘못된상식",
+    "치매예방",
+    "눈썰미"
+  ],
+  "categoryId": "24",
+  "madeForKids": false,
+  "containsSyntheticMedia": false,
+  "style": "text",
+  "questions": [
+    "금성은 수성보다\n뜨겁다",
+    "달은 스스로\n빛을 낸다",
+    "만리장성은 우주에서\n맨눈으로 보인다"
+  ],
+  "answers": [
+    "O",
+    "X",
+    "X"
+  ],
+  "rounds": [
+    {
+      "kind": "ox",
+      "grid": 0,
+      "answer_row": 0,
+      "answer_col": 0
+    }
+  ],
+  "videoId": "Amam37v1uYA",
+  "publishAt": "2026-12-27T03:00:00Z",
+  "uploadedBy": "api"
+}
