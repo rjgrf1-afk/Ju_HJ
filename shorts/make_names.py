@@ -31,6 +31,9 @@ TOTAL = THINK + 3 * EACH + END
 
 T = lambda s: s.split()
 TOPICS = {
+    # 12/28 10주차 결정: 같은 방식의 도시 이름 편이 비교 채널 세 곳에서 중앙 6만 회 이상(research/2026-12-25.md). 소속(도)은 묻지 않아 행정통합과 무관
+    "city": {"ko": "도시", "icon": "📍", "names": T("수원시 성남시 의정부시 안양시 부천시 평택시 동두천시 안산시 고양시 구리시 남양주시 파주시 이천시 김포시 용인시 춘천시 원주시 강릉시 동해시 태백시 속초시 삼척시 청주시 충주시 제천시 전주시 군산시 익산시 남원시 김제시 포항시 경주시 김천시 안동시 구미시 상주시 문경시 창원시 진주시 통영시 김해시 밀양시 거제시 양산시 제주시 서귀포시"),
+             "wrong": {"의정뷰시": "의정부시", "남양쥬시": "남양주시", "동두쳔시": "동두천시", "태벡시": "태백시", "삼쳑시": "삼척시", "재천시": "제천시", "밀량시": "밀양시", "굼산시": "군산시", "포향시": "포항시", "김쳔시": "김천시", "서귀표시": "서귀포시", "상쥬시": "상주시"}},
     "mountain": {"ko": "산", "icon": "🌲", "names": T("설악산 한라산 지리산 북한산 속리산 치악산 월악산 계룡산 덕유산 내장산 오대산 소백산 태백산 주왕산 무등산 관악산 도봉산 청계산 팔공산 가야산 마이산 마니산 월출산 두륜산 인왕산"),
                  "wrong": {"송리산": "속리산", "치약산": "치악산", "게룡산": "계룡산", "네장산": "내장산", "무둥산": "무등산", "월축산": "월출산", "더규산": "덕유산", "관약산": "관악산", "설학산": "설악산"}},
     "greens": {"ko": "나물·채소", "icon": "🥬", "names": T("시금치 고사리 콩나물 숙주나물 도라지 취나물 냉이 달래 쑥갓 미나리 깻잎 상추 부추 열무 배추 양배추 더덕 두릅 씀바귀 고들빼기 애호박 우엉 연근 토란 마늘종"),
@@ -68,6 +71,7 @@ TOPICS = {
     "play": {"ko": "옛날 놀이", "icon": "🧩", "names": T("윷놀이 연날리기 제기차기 팽이치기 딱지치기 널뛰기 그네뛰기 구슬치기 공기놀이 줄넘기 숨바꼭질 술래잡기 말뚝박기 사방치기 비석치기 강강술래 줄다리기 씨름 투호 땅따먹기 쥐불놀이 닭싸움"),
              "wrong": {"윳놀이": "윷놀이", "숨박꼭질": "숨바꼭질", "강강술레": "강강술래", "술레잡기": "술래잡기", "재기차기": "제기차기", "널띄기": "널뛰기", "말뚝밖기": "말뚝박기", "쥐뿔놀이": "쥐불놀이", "그내뛰기": "그네뛰기"}},
 }
+LAND = ("city", "mountain", "island", "line2", "heritage")  # 땅·유적 이름: 다른 소재보다 2~3배 잘됨(research/2026-12-24.md 3절) → 하루걸러 낸다
 for _k, _t in TOPICS.items():
     _bad = set(_t["wrong"]) & {n for t in TOPICS.values() for n in t["names"]}
     assert not _bad, (_k, _bad)                                   # 가짜가 다른 주제의 진짜 이름이면 안 됨
@@ -95,8 +99,9 @@ def build(rng, date):
     last = {}
     for m in past:
         last.setdefault(m["topic"], m["date"])
-    oldest = min(last.get(k, "") for k in TOPICS)
-    topic = rng.choice([k for k in TOPICS if last.get(k, "") == oldest])  # 가장 오래 안 쓴 주제
+    group = [k for k in TOPICS if (k in LAND) != bool(past and past[0]["topic"] in LAND)]  # 직전 편이 땅 이름이 아니면 이번은 땅 이름
+    oldest = min(last.get(k, "") for k in group)
+    topic = next((k for k in LAND if k in group and last.get(k, "") == oldest), None) or rng.choice([k for k in group if last.get(k, "") == oldest])  # 가장 오래 안 쓴 주제
     t = TOPICS[topic]
     used = {w for m in past for w in m["fakes"]}
     pool = [w for w in t["wrong"] if w not in used]
@@ -110,6 +115,10 @@ def build(rng, date):
         if len(fakes) == 3:
             break
     good = rng.sample([n for n in t["names"] if n not in rights], N * N - 3)
+    for w in fakes:  # 글자 수가 혼자 다른 칸은 눈에 띄므로, 같은 길이의 바른 이름을 하나는 넣는다
+        same = [n for n in t["names"] if len(n) == len(w) and n not in rights and n not in good]
+        if same and all(len(n) != len(w) for n in good):
+            good[rng.randrange(len(good))] = rng.choice(same)
     while True:  # 가짜끼리 붙어 있지 않게
         pos = sorted(rng.sample(range(N * N), 3))
         if all(max(abs(a // N - b // N), abs(a % N - b % N)) > 1 for a in pos for b in pos if a < b):

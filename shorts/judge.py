@@ -59,6 +59,14 @@ def table(videos, an, meta, a, b):
         print(f"{k:<16}{len(l):>3}  {S.median(v['views'] for v in l):>7,.0f}  {sum(v['likes'] for v in l) / tv * 1000:>8.1f}  {sub}"
               + ("" if len(l) >= MIN_N else "   (편수 부족)") + (f"   (분석 {len(x)}편만)" if len(x) < len(l) else ""))
 
+    print("참고(판정 기준 아님): 공개 3일 넘은 편 중 300회 미만 = 시험 노출을 못 받은 편, 3,000회 이상 = 통과한 편 (research/2026-12-26.md)")
+    old = (date.today() - timedelta(3)).isoformat()
+    for k in ("[낮 전체]", "[저녁 전체]"):
+        l = [v["views"] for v in g.get(k, []) if v["publishedAt"][:10] <= old]
+        ok = [x for x in l if x >= 300]
+        if l:
+            print(f"  {k} {len(l)}편: 300 미만 {len(l) - len(ok)} · 3,000 이상 {sum(x >= 3000 for x in l)} · 노출받은 편 중앙 {S.median(ok) if ok else 0:,.0f}")
+
 
 def main():
     ap = argparse.ArgumentParser()
