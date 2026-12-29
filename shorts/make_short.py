@@ -41,7 +41,6 @@ EMOJI_FONT = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
 KO_FONTS = [
     "/usr/share/fonts/truetype/nanum/NanumGothicExtraBold.ttf",
     "/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf",
-    "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
     "C:/Windows/Fonts/malgunbd.ttf",
 ]
 
@@ -173,6 +172,10 @@ LOCALES = {
         "tags": ["#cariyangbeda", "#tebakgambar", "#asahotak", "#tesmata"],
     },
 }
+
+
+if Path("/usr/share/fonts/truetype").exists() and not any(Path(p).exists() for p in KO_FONTS):  # 12/29: 새 컨테이너에서 다른 글씨체로 만들어진 것을 막는다
+    raise SystemExit("한글 글꼴이 없습니다: apt-get install -y fonts-nanum 을 먼저 실행하세요")
 
 
 def ko_font(size):

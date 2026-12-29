@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-29",
+  "format": "names",
+  "title": "도시 이름 16개 중 글자가 틀린 3개는? 🔍 | 몇 개 보이세요? #shorts",
+  "description": "누구나 아는 도시 이름 16개 중 3개는 글자가 살짝 틀렸어요. 11초 안에 모두 찾아보세요! 🔍\n몇 개 찾으셨는지 댓글로 남겨 주세요 👇\n눈썰미 연구소에서 매일 저녁 8시에 새 문제가 올라옵니다.\n\n#shorts #틀린이름찾기 #맞춤법 #두뇌퀴즈 #눈썰미테스트 #치매예방",
+  "defaultLanguage": "ko",
+  "defaultAudioLanguage": "ko",
+  "tags": [
+    "틀린이름찾기",
+    "가짜찾기",
+    "맞춤법퀴즈",
+    "두뇌퀴즈",
+    "상식퀴즈",
+    "치매예방",
+    "눈썰미",
+    "도시"
+  ],
+  "categoryId": "24",
+  "madeForKids": false,
+  "containsSyntheticMedia": false,
+  "style": "text",
+  "topic": "city",
+  "cells": [
+    "동해시",
+    "밀량시",
+    "성남시",
+    "남원시",
+    "전주시",
+    "통영시",
+    "진주시",
+    "강릉시",
+    "남양주시",
+    "안동시",
+    "용인시",
+    "김제시",
+    "춘천시",
+    "의정뷰시",
+    "파주시",
+    "태벡시"
+  ],
+  "fakes": [
+    "밀량시",
+    "의정뷰시",
+    "태벡시"
+  ],
+  "rights": [
+    "밀양시",
+    "의정부시",
+    "태백시"
+  ],
+  "answers": [
+    [
+      1,
+      2
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "rounds": [
+    {
+      "kind": "names",
+      "grid": 4,
+      "answer_row": 1,
+      "answer_col": 2
+    },
+    {
+      "kind": "names",
+      "grid": 4,
+      "answer_row": 4,
+      "answer_col": 2
+    },
+    {
+      "kind": "names",
+      "grid": 4,
+      "answer_row": 4,
+      "answer_col": 4
+    }
+  ],
+  "videoId": "U0Tfi6jzj3k",
+  "publishAt": "2026-12-29T11:00:00Z",
+  "uploadedBy": "api"
+}
