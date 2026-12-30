@@ -111,10 +111,10 @@ THEMES["capital"] = {"members": [f"{k}\n{v}" for k, v in CAPITALS.items()],
                      "q": "나라와 수도가 틀린 짝 하나", "sub": "맞는 짝 8개 + 틀린 짝 1개", "head": "틀린 짝을 찾아라!",
                      "title": "나라와 수도, 틀린 짝 하나 찾으면 세계 박사 🌏"}
 
-# 12/20: 2026-07-01 광주·전남이 '전남광주통합특별시'로 통합(전라남도 명칭 폐지, 경향신문·뉴시스).
-# 대구·경북, 대전·충남도 같은 날 통합을 추진했으나 실제 출범을 확인하지 못함 → 확인될 때까지
-# 이 지역이 들어간 테마·가짜·정답 줄은 쓰지 않는다(정답이 틀리면 치명적). 확인되면 새 명칭으로 고쳐 되살린다.
-UNVERIFIED = ("전라남도", "경상북도", "충청남도", "대구", "대전", "광주", "세종")
+# 2026-07-01 광주·전남이 '전남광주통합특별시'로 통합돼 전라남도·광주광역시 이름이 없어짐(경향신문·뉴시스) → 이 지역이 들어간 테마·가짜·정답 줄은 쓰지 않는다.
+# 대구·경북, 대전·충남은 통합되지 않음: 특별법이 2026-02 국회 법사위에서 보류됐고, 2026년 12월에도 '이철우 경북도지사'(12/22 도정성과 발표)·
+# '박수현 충남도지사'(12/3 예산 회견)로 보도됨 → 12/30 되살림(research/2026-12-30.md). 행정구역 변동은 매주 월요일 다시 확인.
+UNVERIFIED = ("전라남도", "광주")
 for _k in list(THEMES):
     THEMES[_k]["fakes"] = {f: w for f, w in THEMES[_k]["fakes"].items() if not any(u in w for u in UNVERIFIED)}
 
@@ -182,7 +182,7 @@ def render_place_grid(r):
 
 
 ROTATION = ["place", "ox", "spelling", "place", "ox", "spelling"]  # 12/17: 지명·O/X·맞춤법을 주 2회씩
-PLACE_THEMES = ["gyeonggi", "capital", "seoul", "busan", "gangwon", "gyeongnam"]  # 12/20: 전남·경북·충남은 행정통합 확인 전까지 뺌
+PLACE_THEMES = ["gyeonggi", "capital", "seoul", "busan", "gangwon", "gyeongnam", "gyeongbuk", "chungnam"]  # 전남은 이름이 없어져 뺌(위 설명)
 
 
 def pick_theme(date):
