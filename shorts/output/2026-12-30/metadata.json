@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-30",
+  "format": "names",
+  "title": "부엌 물건 이름 16개 중 글자가 틀린 3개는? 🔍 | 3개 다 찾으면 눈썰미 박사 #shorts",
+  "description": "누구나 아는 부엌 물건 이름 16개 중 3개는 글자가 살짝 틀렸어요. 11초 안에 모두 찾아보세요! 🔍\n몇 개 찾으셨는지 댓글로 남겨 주세요 👇\n눈썰미 연구소에서 매일 저녁 8시에 새 문제가 올라옵니다.\n\n#shorts #틀린이름찾기 #맞춤법 #두뇌퀴즈 #눈썰미테스트 #치매예방",
+  "defaultLanguage": "ko",
+  "defaultAudioLanguage": "ko",
+  "tags": [
+    "틀린이름찾기",
+    "가짜찾기",
+    "맞춤법퀴즈",
+    "두뇌퀴즈",
+    "상식퀴즈",
+    "치매예방",
+    "눈썰미",
+    "부엌 물건"
+  ],
+  "categoryId": "24",
+  "madeForKids": false,
+  "containsSyntheticMedia": false,
+  "style": "text",
+  "topic": "kitchen",
+  "cells": [
+    "프라이팬",
+    "밥솥",
+    "국자",
+    "숫가락",
+    "도마",
+    "가마솥",
+    "절구",
+    "양푼",
+    "주젼자",
+    "찜통",
+    "강판",
+    "뚝빼기",
+    "냄비",
+    "맷돌",
+    "쟁반",
+    "항아리"
+  ],
+  "fakes": [
+    "숫가락",
+    "주젼자",
+    "뚝빼기"
+  ],
+  "rights": [
+    "숟가락",
+    "주전자",
+    "뚝배기"
+  ],
+  "answers": [
+    [
+      1,
+      4
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      4
+    ]
+  ],
+  "rounds": [
+    {
+      "kind": "names",
+      "grid": 4,
+      "answer_row": 1,
+      "answer_col": 4
+    },
+    {
+      "kind": "names",
+      "grid": 4,
+      "answer_row": 3,
+      "answer_col": 1
+    },
+    {
+      "kind": "names",
+      "grid": 4,
+      "answer_row": 3,
+      "answer_col": 4
+    }
+  ],
+  "videoId": "Am2RgWM0pWI",
+  "publishAt": "2026-12-30T11:00:00Z",
+  "uploadedBy": "api"
+}

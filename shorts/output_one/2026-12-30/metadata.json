@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-30",
+  "format": "scene",
+  "title": "분명히 봤는데… 없었던 것은 무엇일까요? 🕵️ | 몇 번인지 댓글로 #shorts",
+  "description": "그림을 5초만 보고 기억해 보세요. 셋 중 그림에 없었던 것은 몇 번일까요? 🕵️\n몇 번을 골랐는지 댓글로 남겨 주세요 👇\n눈썰미 연구소에서 매일 낮 12시와 저녁 8시에 새 문제가 올라옵니다.\n\n#shorts #눈썰미테스트 #관찰력테스트 #기억력테스트 #두뇌게임 #치매예방",
+  "defaultLanguage": "ko",
+  "defaultAudioLanguage": "ko",
+  "tags": [
+    "눈썰미테스트",
+    "관찰력테스트",
+    "기억력테스트",
+    "달라진곳찾기",
+    "두뇌게임",
+    "치매예방",
+    "눈썰미"
+  ],
+  "categoryId": "24",
+  "madeForKids": false,
+  "containsSyntheticMedia": false,
+  "style": "fluent",
+  "scene": "farm",
+  "mode": "witness",
+  "seconds": 14.0,
+  "objects": [
+    "오리",
+    "개",
+    "버섯",
+    "소",
+    "당근",
+    "다람쥐",
+    "염소",
+    "튤립",
+    "나무",
+    "돼지",
+    "닭",
+    "말",
+    "고양이",
+    "나비",
+    "풍선",
+    "벌"
+  ],
+  "answer": "2번 옥수수",
+  "choices": [
+    "닭",
+    "옥수수",
+    "나무"
+  ],
+  "rounds": [
+    {
+      "kind": "scene",
+      "grid": 0,
+      "answer_row": 0,
+      "answer_col": 0
+    }
+  ],
+  "videoId": "wbvUhZv7Uww",
+  "publishAt": "2026-12-30T03:00:00Z",
+  "uploadedBy": "api"
+}
