@@ -128,6 +128,16 @@ def josa(word):
     c = word[-1]
     return "은" if "가" <= c <= "힣" and (ord(c) - 0xAC00) % 28 else "는"
 
+SPELL_TITLES = ["가짜 1개 찾으면 국어 박사, 맞춤법이 틀린 말은? ✍️", "매일 쓰는 말 16개, 혼자 맞춤법이 틀린 것은? ✍️",
+                "바른 말 사이에 숨은 틀린 말은? 찾으면 맞춤법 박사 ✍️", "헷갈리는 맞춤법 16개, 딱 하나 틀린 말은? ✍️"]
+
+
+def spell_title(date):
+    """맞춤법 편은 1주일에 두 번쯤이라 제목 앞부분이 계속 같아진다(12/24·12/28) → 가장 오래 안 쓴 제목으로(거의 같은 제목은 덜 퍼짐, research/2026-11-05.md)."""
+    past = [m["title"] for m in O.recent_one_all(date, 60)]  # 어제가 맨 앞
+    return max(SPELL_TITLES, key=lambda h: next((i for i, t in enumerate(past) if t.startswith(h)), 999))
+
+
 def question_title(t, theme):
     """12/21 주간 결정: 지식형 제목을 질문형으로('가짜 1개 찾으면 지리 박사, 경기도에 없는 시는?').
     근거 research/2026-12-19.md — 비교 채널에서 '…는?' 질문 제목 편당 3.2만 vs 0.6만, '박사' 4.7만 vs 2.5만."""
@@ -237,7 +247,7 @@ def header_place(r):
 def make_metadata(rng, date, r):
     th = THEMES[r["theme"]]
     seen = {m["title"] for m in O.recent_one_all(date, 30)}
-    head = question_title(th["title"], r["theme"])
+    head = spell_title(date) if r["theme"] == "spelling" else question_title(th["title"], r["theme"])
     tails = [t for t in TAILS if f"{head} | {t} #shorts" not in seen]
     title = f"{head} | {rng.choice(tails or TAILS)} #shorts"
     spell = r["theme"] == "spelling"
