@@ -1,0 +1,88 @@
+{
+  "date": "2027-01-02",
+  "format": "names",
+  "title": "섬 이름 16개 중 글자가 틀린 3개는? 🔍 | 3개 다 찾으면 눈썰미 박사 #shorts",
+  "description": "누구나 아는 섬 이름 16개 중 3개는 글자가 살짝 틀렸어요. 11초 안에 모두 찾아보세요! 🔍\n몇 개 찾으셨는지 댓글로 남겨 주세요 👇\n눈썰미 연구소에서 매일 저녁 8시에 새 문제가 올라옵니다.\n\n#shorts #틀린이름찾기 #맞춤법 #두뇌퀴즈 #눈썰미테스트 #치매예방",
+  "defaultLanguage": "ko",
+  "defaultAudioLanguage": "ko",
+  "tags": [
+    "틀린이름찾기",
+    "가짜찾기",
+    "맞춤법퀴즈",
+    "두뇌퀴즈",
+    "상식퀴즈",
+    "치매예방",
+    "눈썰미",
+    "섬"
+  ],
+  "categoryId": "24",
+  "madeForKids": false,
+  "containsSyntheticMedia": false,
+  "style": "text",
+  "topic": "island",
+  "cells": [
+    "백영도",
+    "울릉도",
+    "윌미도",
+    "연평도",
+    "가파도",
+    "영종도",
+    "안면도",
+    "오동도",
+    "선유도",
+    "보길도",
+    "흙산도",
+    "청산도",
+    "추자도",
+    "거제도",
+    "대부도",
+    "거문도"
+  ],
+  "fakes": [
+    "백영도",
+    "윌미도",
+    "흙산도"
+  ],
+  "rights": [
+    "백령도",
+    "월미도",
+    "흑산도"
+  ],
+  "answers": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      3,
+      3
+    ]
+  ],
+  "rounds": [
+    {
+      "kind": "names",
+      "grid": 4,
+      "answer_row": 1,
+      "answer_col": 1
+    },
+    {
+      "kind": "names",
+      "grid": 4,
+      "answer_row": 1,
+      "answer_col": 3
+    },
+    {
+      "kind": "names",
+      "grid": 4,
+      "answer_row": 3,
+      "answer_col": 3
+    }
+  ],
+  "videoId": "FWPa1rEI7qg",
+  "publishAt": "2027-01-02T11:00:00Z",
+  "uploadedBy": "api"
+}
